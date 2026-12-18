@@ -1,0 +1,13 @@
+{
+  "scenario": "E02",
+  "dataset": "COLLAB",
+  "method": "UniImb",
+  "seed": 3,
+  "max_epochs": 200,
+  "stop_epoch": 124,
+  "best_epoch": 123,
+  "macro_f1": 0.6727519995272018,
+  "micro_f1": 0.6843421710855427,
+  "seconds": 65.57873090000066,
+  "lappe_skipped": true
+}

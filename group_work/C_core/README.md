@@ -64,3 +64,15 @@
     .venv/Scripts/python.exe group_work/C_core/compare_budgets.py
 
 该补充实验共 33 次训练。输出保存在 runs/epochs_200 中，50 轮结果继续保留供对照，两批训练的划分一致性由 compare_budgets.py 核验。
+
+## 第二批 200 轮补充实验
+
+在第一批 33 次补跑的基础上，继续选择原始 50 轮结果与论文差距次大的三个场景（COLLAB E02、NCI1 E01、REDDIT-BINARY E01）。使用相同的 3 个种子、200 轮上限及对应基线。
+
+    .venv/Scripts/python.exe -u group_work/C_core/run_core.py --dataset COLLAB --scenarios E02 --epochs 200 --seeds 1 2 3 --methods UniImb GIN
+    .venv/Scripts/python.exe -u group_work/C_core/run_core.py --dataset NCI1 --scenarios E01 --epochs 200 --seeds 1 2 3 --methods UniImb GIN GIN-up
+    .venv/Scripts/python.exe -u group_work/C_core/run_core.py --dataset REDDIT-BINARY --scenarios E01 --epochs 200 --seeds 1 2 3 --methods UniImb GIN GIN-up
+    .venv/Scripts/python.exe group_work/C_core/summarize.py --epochs 200 --all
+    .venv/Scripts/python.exe group_work/C_core/compare_budgets.py
+
+本批次计划新增 24 次训练，两批总计 57 次 200 轮上限训练。各场景仍与原版 50 轮使用相同的样本索引。

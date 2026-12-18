@@ -16,6 +16,9 @@ TARGETS = [
     ("COLLAB", "E03"),
     ("NCI1", "E02"),
     ("IMDB-MULTI", "E03"),
+    ("COLLAB", "E02"),
+    ("NCI1", "E01"),
+    ("REDDIT-BINARY", "E01"),
 ]
 
 def read_csv(path):
@@ -35,7 +38,7 @@ def main():
     comparison=[]
     total=0
     for dataset, scenario in TARGETS:
-        methods=["UniImb","GIN"]+(["GIN-up"] if scenario=="E03" else [])
+        methods=["UniImb","GIN"]+(["GIN-up"] if scenario!="E02" else [])
         for method in methods:
             stopped=[]
             for seed in (1,2,3):
@@ -64,14 +67,14 @@ def main():
                     row[f"{metric}_paper"]=paper
                     row[f"{metric}_distance_200_pp"]=row[f"{metric}_200_mean"]-paper
             comparison.append(row)
-    assert total==33
+    assert total==57
     folder=RUNS/"epochs_200"/"all_datasets"
     fields=list(dict.fromkeys(k for r in comparison for k in r))
     with (folder/"budget_comparison.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=fields)
         writer.writeheader();writer.writerows(comparison)
     uni=[r for r in comparison if r["method"]=="UniImb"]
-    fig,axes=plt.subplots(1,2,figsize=(11,4.8),layout="constrained",sharey=True)
+    fig,axes=plt.subplots(1,2,figsize=(14,4.8),layout="constrained",sharey=True)
     x=range(len(uni))
     for ax,m in zip(axes,("macro","micro")):
         ax.bar([i-.24 for i in x],[r[f"{m}_50_mean"] for r in uni],.24,
@@ -84,12 +87,12 @@ def main():
         ax.set_title(m.title()+"-F1")
         ax.set_ylim(0,100); ax.grid(axis="y",alpha=.25)
     axes[0].set_ylabel("F1 (%)")
-    axes[1].legend(loc="upper right",fontsize=9)
+    axes[0].legend(loc="upper left",fontsize=9)
     fig.suptitle("Targeted longer training | UniImb, 3 seeds")
     fig.savefig(folder/"budget_comparison.png",dpi=180)
     plt.close(fig)
     lines=["# C 成员 200 轮补充实验","",
-           "在 RTX 4060 Laptop 8GB（CUDA）上，对 50 轮实验中 Macro-F1 与论文差距最大的四个场景进行补充训练。每个场景保持原有数据划分、模型与随机种子，训练轮数上限增加到 200，使用官方早停流程。共 33 次补充训练，含 UniImb 与本地 GIN / GIN-up（拓扑不平衡场景只使用 GIN）。","",
+           "在 RTX 4060 Laptop 8GB（CUDA）上，对 50 轮实验中 Macro-F1 与论文差距最大的七个场景分两批进行补充训练。每个场景保持原有数据划分、模型与随机种子，训练轮数上限增加到 200，使用官方早停流程。共 57 次补充训练，含 UniImb 与本地 GIN / GIN-up（拓扑不平衡场景只使用 GIN）。","",
            "## UniImb 结果比较","","| 数据集 | 场景 | 50 轮 Macro-F1 | 200 轮 Macro-F1 | 论文 Macro-F1 | 50 轮 Micro-F1 | 200 轮 Micro-F1 | 论文 Micro-F1 |",
            "|---|---|---:|---:|---:|---:|---:|---:|"]
     def fmt(row,metric,budget):
@@ -97,6 +100,8 @@ def main():
     for r in uni:
         lines.append(f"| {r['dataset']} | {r['scenario']} | {fmt(r,'macro',50)} | {fmt(r,'macro',200)} | {r['macro_paper']:.2f} | {fmt(r,'micro',50)} | {fmt(r,'micro',200)} | {r['micro_paper']:.2f} |")
     lines+=["","![训练轮数对比](runs/epochs_200/all_datasets/budget_comparison.png)","","## 观察",""]
+    lines.append(f"七个补充场景中，{sum(r['macro_change_pp']>0 for r in uni)} 个场景的 Macro-F1 提高。")
+    lines.append("")
     for r in uni:
         sign="提高" if r["macro_change_pp"]>=0 else "降低"
         lines.append(f"- {r['dataset']} {r['scenario']} 的 Macro-F1 {sign} {abs(r['macro_change_pp']):.2f} 个百分点，200 轮实际平均停止轮数为 {r['mean_stop_epoch_200']:.1f}。")
@@ -112,9 +117,9 @@ def main():
         lines+=["",f"D&D E03 三个种子的指标均与始终预测类别 1 的情况精确一致。测试集类别 1 共 {counts[1]}/{sum(counts)} 个样本，说明延长训练仍未缓解该场景的退化。"]
     rare=load(run_path(200,"IMDB-MULTI","E03","UniImb",1)/"split.json")["train"]["class_counts"]
     lines+=["",f"IMDB-MULTI E03 的训练集各类别实际样本数为 {rare}。极少的尾类独立样本限制了模型可获得的类别信息，重复训练后仍需考虑少数类过拟合。","",
-             "本轮对照使用相同的 3 个种子和数据划分，所有 33 次实验均验证过与 50 轮版索引一致。原文为 20 次重复，官方默认最大 1000 轮。结果应当作为延长训练的补充证据。","",
+             "本轮对照使用相同的 3 个种子和数据划分，所有 57 次实验均验证过与 50 轮版索引一致。原文为 20 次重复，官方默认最大 1000 轮。结果应当作为延长训练的补充证据。","",
              "## 原始结果","","- runs/epochs_200/all_datasets/budget_comparison.csv 包含每个方法的 50、200 轮统计和相应变化。",
-             "- runs/epochs_200/all_datasets/per_seed.csv 包含本轮全部 33 次独立训练记录。",
+             "- runs/epochs_200/all_datasets/per_seed.csv 包含两批全部 57 次独立训练记录。",
              "- 每次训练的配置、样本索引、逐轮验证日志与结果 JSON 保存在对应种子文件夹。"]
     (ROOT/"C成员200轮补充实验说明.md").write_text("\n".join(lines)+"\n",encoding="utf-8-sig")
     print(f"Verified {total} additional runs and matching splits")
