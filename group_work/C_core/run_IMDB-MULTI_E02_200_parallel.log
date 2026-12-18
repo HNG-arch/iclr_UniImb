@@ -1,0 +1,100 @@
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of IMDB-MULTI...
+Loading precomputed random walk position encodings for IMDB-MULTI...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for IMDB-MULTI:
+Average #Nodes per Graph: 13.00
+Average #Edges per Graph: 65.94
+Node Feature Dimension: 1
+Average Node Degree: 10.14
+Data(y=[1500], num_nodes=19502, adj_t=[1500], x=[19502, 1], avg_degree=[1500], pos_enc=[19502, 16])
+tensor([0, 1, 2])
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 1 1 val 0.2597222222222222 best 1
+E02 UniImb 1 10 val 0.2803657694962043 best 7
+E02 UniImb 1 20 val 0.37894964163620876 best 17
+E02 UniImb 1 30 val 0.3337817925555769 best 26
+E02 UniImb 1 40 val 0.47097911862457215 best 26
+E02 UniImb 1 50 val 0.35482784178963683 best 43
+E02 UniImb 1 60 val 0.47247079253792273 best 43
+E02 UniImb 1 70 val 0.38922101449275365 best 43
+E02 UniImb 1 80 val 0.34413988883322594 best 43
+E02 UniImb 1 90 val 0.3893015698601568 best 43
+E02 UniImb 1 100 val 0.3808339304034449 best 43
+{"scenario": "E02", "dataset": "IMDB-MULTI", "method": "UniImb", "seed": 1, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 43, "macro_f1": 0.42197917894224285, "micro_f1": 0.4741666666666667, "seconds": 28.32193879999977, "lappe_skipped": true}
+E02 GIN 1 1 val 0.16666666666666666 best 1
+E02 GIN 1 10 val 0.33166109253065773 best 4
+E02 GIN 1 20 val 0.316849992029332 best 12
+E02 GIN 1 30 val 0.2820348165616708 best 12
+E02 GIN 1 40 val 0.30493052067637705 best 12
+E02 GIN 1 50 val 0.24398113675850086 best 47
+E02 GIN 1 60 val 0.3368421997030338 best 58
+E02 GIN 1 70 val 0.45155917740187407 best 68
+E02 GIN 1 80 val 0.3641414141414141 best 68
+E02 GIN 1 90 val 0.3068330362448009 best 84
+E02 GIN 1 100 val 0.34591647853023805 best 84
+E02 GIN 1 110 val 0.49894179894179896 best 84
+{"scenario": "E02", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 1, "max_epochs": 200, "stop_epoch": 111, "best_epoch": 84, "macro_f1": 0.3949806822286149, "micro_f1": 0.4575, "seconds": 18.508603599999333, "lappe_skipped": false}
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 2 1 val 0.23157894736842102 best 1
+E02 UniImb 2 10 val 0.2880985017915975 best 9
+E02 UniImb 2 20 val 0.21942501942501944 best 9
+E02 UniImb 2 30 val 0.20370370370370372 best 9
+E02 UniImb 2 40 val 0.16666666666666666 best 9
+E02 UniImb 2 50 val 0.21600621600621603 best 9
+E02 UniImb 2 60 val 0.21600621600621603 best 9
+E02 UniImb 2 70 val 0.21600621600621603 best 9
+E02 UniImb 2 80 val 0.21600621600621603 best 9
+E02 UniImb 2 90 val 0.21600621600621603 best 9
+E02 UniImb 2 100 val 0.31261959634052655 best 9
+E02 UniImb 2 110 val 0.2943068550113129 best 9
+{"scenario": "E02", "dataset": "IMDB-MULTI", "method": "UniImb", "seed": 2, "max_epochs": 200, "stop_epoch": 115, "best_epoch": 9, "macro_f1": 0.26886211755537753, "micro_f1": 0.38333333333333336, "seconds": 31.238743899997644, "lappe_skipped": true}
+E02 GIN 2 1 val 0.20066273932253312 best 1
+E02 GIN 2 10 val 0.2934990934990935 best 10
+E02 GIN 2 20 val 0.30265764842522375 best 14
+E02 GIN 2 30 val 0.19449395919984158 best 30
+E02 GIN 2 40 val 0.25703864037197366 best 32
+E02 GIN 2 50 val 0.35526556665289627 best 48
+E02 GIN 2 60 val 0.41027652086475613 best 60
+E02 GIN 2 70 val 0.22635236553798163 best 60
+E02 GIN 2 80 val 0.39647208583378796 best 60
+E02 GIN 2 90 val 0.22125683763039736 best 60
+E02 GIN 2 100 val 0.4335232019442546 best 60
+{"scenario": "E02", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 2, "max_epochs": 200, "stop_epoch": 104, "best_epoch": 60, "macro_f1": 0.44759903738816736, "micro_f1": 0.4716666666666667, "seconds": 21.555551800000103, "lappe_skipped": false}
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 3 1 val 0.27019308375240575 best 1
+E02 UniImb 3 10 val 0.20917145593869732 best 10
+E02 UniImb 3 20 val 0.2859390982768117 best 20
+E02 UniImb 3 30 val 0.3786782749717261 best 21
+E02 UniImb 3 40 val 0.31895424836601305 best 35
+E02 UniImb 3 50 val 0.29265501456512694 best 35
+E02 UniImb 3 60 val 0.35047054331469124 best 35
+E02 UniImb 3 70 val 0.32094463801780876 best 35
+E02 UniImb 3 80 val 0.38445702521873387 best 79
+E02 UniImb 3 90 val 0.339662447257384 best 79
+E02 UniImb 3 100 val 0.3685932388222464 best 79
+E02 UniImb 3 110 val 0.339662447257384 best 79
+{"scenario": "E02", "dataset": "IMDB-MULTI", "method": "UniImb", "seed": 3, "max_epochs": 200, "stop_epoch": 111, "best_epoch": 79, "macro_f1": 0.3719269994632313, "micro_f1": 0.465, "seconds": 32.43953060000058, "lappe_skipped": true}
+E02 GIN 3 1 val 0.24380594873531747 best 1
+E02 GIN 3 10 val 0.17554311849310947 best 5
+E02 GIN 3 20 val 0.1683848797250859 best 5
+E02 GIN 3 30 val 0.30994152046783624 best 5
+E02 GIN 3 40 val 0.28812448812448815 best 39
+E02 GIN 3 50 val 0.3451533973273104 best 42
+E02 GIN 3 60 val 0.2565515539337529 best 58
+E02 GIN 3 70 val 0.3573931988254239 best 58
+E02 GIN 3 80 val 0.4019048646940728 best 75
+E02 GIN 3 90 val 0.4375789798119895 best 89
+E02 GIN 3 100 val 0.3660365446922051 best 98
+E02 GIN 3 110 val 0.36695439240893785 best 98
+E02 GIN 3 120 val 0.3794440699202604 best 98
+E02 GIN 3 130 val 0.3688487365244073 best 129
+{"scenario": "E02", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 3, "max_epochs": 200, "stop_epoch": 139, "best_epoch": 129, "macro_f1": 0.3599017271477565, "micro_f1": 0.4191666666666667, "seconds": 24.163023400000384, "lappe_skipped": false}

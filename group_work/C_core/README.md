@@ -76,3 +76,13 @@
     .venv/Scripts/python.exe group_work/C_core/compare_budgets.py
 
 本批次计划新增 24 次训练，两批总计 57 次 200 轮上限训练。各场景仍与原版 50 轮使用相同的样本索引。
+
+## 全部 200 轮实验
+
+第三批补齐剩余 11 个数据集/场景组合，共新增 87 次实验。所有六个数据集均已完成 50 轮上限和 200 轮上限两套独立实验，每个预算 144 次，共 288 次有效训练（另有早期 3 轮短测记录，不计入正式结果）。
+
+    powershell -ExecutionPolicy Bypass -File group_work/C_core/run_all.ps1 -Epochs 200
+    .venv/Scripts/python.exe group_work/C_core/verify_and_report.py --epochs 200
+    .venv/Scripts/python.exe group_work/C_core/compare_budgets.py
+
+执行脚本会自动跳过已有 result.json 的完整运行记录。完整 200 轮分析见 C六数据集200轮实验结果说明.md；同一数据划分与种子下的训练预算对比见 C成员200轮补充实验说明.md。原始 50/200 轮实验配置、日志与统计结果均保留。

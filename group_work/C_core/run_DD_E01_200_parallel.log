@@ -1,0 +1,172 @@
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of DD...
+Loading precomputed random walk position encodings for DD...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for DD:
+Average #Nodes per Graph: 284.32
+Average #Edges per Graph: 715.66
+Node Feature Dimension: 89
+Average Node Degree: 5.03
+Data(x=[334925, 89], y=[1178], adj_t=[1178], avg_degree=[1178], pos_enc=[334925, 16])
+tensor([0, 1])
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E01 UniImb 1 1 val 0.3333333333333333 best 1
+E01 UniImb 1 10 val 0.3333333333333333 best 5
+E01 UniImb 1 20 val 0.4863990869317101 best 15
+E01 UniImb 1 30 val 0.6022416621104429 best 26
+E01 UniImb 1 40 val 0.5376407824540604 best 26
+E01 UniImb 1 50 val 0.35358554488989274 best 26
+E01 UniImb 1 60 val 0.4357366771159875 best 26
+E01 UniImb 1 70 val 0.5391281512605042 best 26
+E01 UniImb 1 80 val 0.35597714042500367 best 26
+E01 UniImb 1 90 val 0.5997564158329709 best 26
+E01 UniImb 1 100 val 0.5236381042046592 best 26
+{"scenario": "E01", "dataset": "DD", "method": "UniImb", "seed": 1, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 26, "macro_f1": 0.6890956565724932, "micro_f1": 0.7387543252595156, "seconds": 68.17127629999959, "lappe_skipped": true}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN 1 1 val 0.47368421052631576 best 1
+E01 GIN 1 10 val 0.5350328683662017 best 3
+E01 GIN 1 20 val 0.633447163131677 best 3
+E01 GIN 1 30 val 0.5896580483736447 best 3
+E01 GIN 1 40 val 0.5762046774446712 best 3
+E01 GIN 1 50 val 0.6623984914383041 best 3
+E01 GIN 1 60 val 0.611707235606029 best 3
+E01 GIN 1 70 val 0.5999438517686693 best 3
+E01 GIN 1 80 val 0.6297819827231592 best 3
+E01 GIN 1 90 val 0.5604777631546274 best 3
+E01 GIN 1 100 val 0.6413686149074342 best 3
+{"scenario": "E01", "dataset": "DD", "method": "GIN", "seed": 1, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 3, "macro_f1": 0.3474801061007957, "micro_f1": 0.3615916955017301, "seconds": 24.628652000003058, "lappe_skipped": false}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN-up 1 1 val 0.09090909090909091 best 1
+E01 GIN-up 1 10 val 0.5616049434261617 best 3
+E01 GIN-up 1 20 val 0.6204022863126664 best 3
+E01 GIN-up 1 30 val 0.5896580483736447 best 3
+E01 GIN-up 1 40 val 0.5271867612293144 best 3
+E01 GIN-up 1 50 val 0.5903919089759798 best 3
+E01 GIN-up 1 60 val 0.5567375886524822 best 3
+E01 GIN-up 1 70 val 0.5997488620310784 best 3
+E01 GIN-up 1 80 val 0.6762201702842068 best 3
+E01 GIN-up 1 90 val 0.6947496947496947 best 3
+E01 GIN-up 1 100 val 0.5785727664356621 best 3
+{"scenario": "E01", "dataset": "DD", "method": "GIN-up", "seed": 1, "max_epochs": 200, "stop_epoch": 108, "best_epoch": 3, "macro_f1": 0.27443080612190596, "micro_f1": 0.3062283737024221, "seconds": 33.69872000000032, "lappe_skipped": false}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E01 UniImb 2 1 val 0.3333333333333333 best 1
+E01 UniImb 2 10 val 0.3333333333333333 best 2
+E01 UniImb 2 20 val 0.3333333333333333 best 2
+E01 UniImb 2 30 val 0.3333333333333333 best 2
+E01 UniImb 2 40 val 0.3333333333333333 best 2
+E01 UniImb 2 50 val 0.3333333333333333 best 2
+E01 UniImb 2 60 val 0.3333333333333333 best 2
+E01 UniImb 2 70 val 0.3333333333333333 best 70
+E01 UniImb 2 80 val 0.7127569698676429 best 74
+E01 UniImb 2 90 val 0.730221068846362 best 85
+E01 UniImb 2 100 val 0.689719718414123 best 85
+{"scenario": "E01", "dataset": "DD", "method": "UniImb", "seed": 2, "max_epochs": 200, "stop_epoch": 103, "best_epoch": 85, "macro_f1": 0.7396539412249382, "micro_f1": 0.78719723183391, "seconds": 69.06150210000123, "lappe_skipped": true}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN 2 1 val 0.47368421052631576 best 1
+E01 GIN 2 10 val 0.48495748855461085 best 4
+E01 GIN 2 20 val 0.4926641985465515 best 4
+E01 GIN 2 30 val 0.48318333306499656 best 4
+E01 GIN 2 40 val 0.48348348348348347 best 4
+E01 GIN 2 50 val 0.48348348348348347 best 4
+E01 GIN 2 60 val 0.45750452079566006 best 4
+E01 GIN 2 70 val 0.5136421648097685 best 4
+E01 GIN 2 80 val 0.526759262821746 best 4
+E01 GIN 2 90 val 0.4910714285714286 best 4
+E01 GIN 2 100 val 0.46630727762803237 best 4
+{"scenario": "E01", "dataset": "DD", "method": "GIN", "seed": 2, "max_epochs": 200, "stop_epoch": 109, "best_epoch": 4, "macro_f1": 0.20713305898491083, "micro_f1": 0.26124567474048443, "seconds": 32.12713630000144, "lappe_skipped": false}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN-up 2 1 val 0.09090909090909091 best 1
+E01 GIN-up 2 10 val 0.4830665121087754 best 3
+E01 GIN-up 2 20 val 0.45652173913043476 best 3
+E01 GIN-up 2 30 val 0.47916666666666663 best 3
+E01 GIN-up 2 40 val 0.46558086270517873 best 3
+E01 GIN-up 2 50 val 0.48495748855461085 best 3
+E01 GIN-up 2 60 val 0.5055721236854497 best 3
+E01 GIN-up 2 70 val 0.4877460827641623 best 3
+E01 GIN-up 2 80 val 0.4642857142857143 best 3
+E01 GIN-up 2 90 val 0.5365537973362281 best 3
+E01 GIN-up 2 100 val 0.49763593380614657 best 3
+E01 GIN-up 2 110 val 0.46619217081850534 best 3
+{"scenario": "E01", "dataset": "DD", "method": "GIN-up", "seed": 2, "max_epochs": 200, "stop_epoch": 117, "best_epoch": 3, "macro_f1": 0.4114193981215258, "micro_f1": 0.4117647058823529, "seconds": 44.55767709999782, "lappe_skipped": false}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E01 UniImb 3 1 val 0.3333333333333333 best 1
+E01 UniImb 3 10 val 0.3333333333333333 best 3
+E01 UniImb 3 20 val 0.3333333333333333 best 20
+E01 UniImb 3 30 val 0.6505779013938988 best 28
+E01 UniImb 3 40 val 0.6651204326147893 best 38
+E01 UniImb 3 50 val 0.6162932153765452 best 38
+E01 UniImb 3 60 val 0.6489197530864197 best 38
+E01 UniImb 3 70 val 0.6376623376623376 best 38
+E01 UniImb 3 80 val 0.6474735605170387 best 38
+E01 UniImb 3 90 val 0.6491100696625054 best 38
+E01 UniImb 3 100 val 0.6298807686809783 best 38
+{"scenario": "E01", "dataset": "DD", "method": "UniImb", "seed": 3, "max_epochs": 200, "stop_epoch": 105, "best_epoch": 38, "macro_f1": 0.7343929781314678, "micro_f1": 0.7768166089965398, "seconds": 70.55891780000093, "lappe_skipped": true}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN 3 1 val 0.47368421052631576 best 1
+E01 GIN 3 10 val 0.5077658303464755 best 3
+E01 GIN 3 20 val 0.5817307692307692 best 3
+E01 GIN 3 30 val 0.5891817870592263 best 3
+E01 GIN 3 40 val 0.5646899307785628 best 3
+E01 GIN 3 50 val 0.5076155462184874 best 3
+E01 GIN 3 60 val 0.566036190944076 best 3
+E01 GIN 3 70 val 0.609674728940784 best 3
+E01 GIN 3 80 val 0.5738636363636364 best 3
+E01 GIN 3 90 val 0.5715605835736888 best 3
+E01 GIN 3 100 val 0.6222568653315745 best 3
+E01 GIN 3 110 val 0.5821279331404693 best 3
+E01 GIN 3 120 val 0.5862813286964863 best 3
+E01 GIN 3 130 val 0.5800992492683548 best 3
+E01 GIN 3 140 val 0.5667016806722689 best 3
+E01 GIN 3 150 val 0.5418648283083904 best 3
+E01 GIN 3 160 val 0.5448448734580795 best 3
+E01 GIN 3 170 val 0.5610128515078254 best 3
+E01 GIN 3 180 val 0.5606911792113741 best 3
+E01 GIN 3 190 val 0.5894035706682077 best 3
+E01 GIN 3 200 val 0.5853604599734631 best 3
+{"scenario": "E01", "dataset": "DD", "method": "GIN", "seed": 3, "max_epochs": 200, "stop_epoch": 200, "best_epoch": 3, "macro_f1": 0.20713305898491083, "micro_f1": 0.26124567474048443, "seconds": 45.176195399999415, "lappe_skipped": false}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN-up 3 1 val 0.09090909090909091 best 1
+E01 GIN-up 3 10 val 0.5826528760660498 best 9
+E01 GIN-up 3 20 val 0.6051636750581053 best 9
+E01 GIN-up 3 30 val 0.5244565217391304 best 9
+E01 GIN-up 3 40 val 0.6349730575351991 best 9
+E01 GIN-up 3 50 val 0.5297092288242731 best 9
+E01 GIN-up 3 60 val 0.590275880906856 best 9
+E01 GIN-up 3 70 val 0.5498441768304413 best 9
+E01 GIN-up 3 80 val 0.6025976543568867 best 9
+E01 GIN-up 3 90 val 0.5958520003759517 best 9
+E01 GIN-up 3 100 val 0.6111111111111112 best 9
+E01 GIN-up 3 110 val 0.615205223880597 best 9
+E01 GIN-up 3 120 val 0.5945363048166786 best 9
+E01 GIN-up 3 130 val 0.6042690970140304 best 9
+E01 GIN-up 3 140 val 0.5903569074300782 best 9
+{"scenario": "E01", "dataset": "DD", "method": "GIN-up", "seed": 3, "max_epochs": 200, "stop_epoch": 149, "best_epoch": 9, "macro_f1": 0.5986161334317639, "micro_f1": 0.615916955017301, "seconds": 109.57547359999808, "lappe_skipped": false}

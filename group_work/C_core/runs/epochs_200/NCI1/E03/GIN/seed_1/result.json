@@ -1,0 +1,13 @@
+{
+  "scenario": "E03",
+  "dataset": "NCI1",
+  "method": "GIN",
+  "seed": 1,
+  "max_epochs": 200,
+  "stop_epoch": 102,
+  "best_epoch": 23,
+  "macro_f1": 0.35827837249638195,
+  "micro_f1": 0.4358272506082725,
+  "seconds": 19.42751849999695,
+  "lappe_skipped": false
+}
