@@ -1,0 +1,13 @@
+{
+  "scenario": "E03",
+  "dataset": "DD",
+  "method": "UniImb",
+  "seed": 3,
+  "max_epochs": 200,
+  "stop_epoch": 126,
+  "best_epoch": 124,
+  "macro_f1": 0.22559474979491387,
+  "micro_f1": 0.2913135593220339,
+  "seconds": 27.63280669999949,
+  "lappe_skipped": true
+}

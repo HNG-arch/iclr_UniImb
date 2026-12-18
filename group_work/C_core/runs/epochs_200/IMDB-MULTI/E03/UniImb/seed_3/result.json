@@ -1,0 +1,13 @@
+{
+  "scenario": "E03",
+  "dataset": "IMDB-MULTI",
+  "method": "UniImb",
+  "seed": 3,
+  "max_epochs": 200,
+  "stop_epoch": 102,
+  "best_epoch": 16,
+  "macro_f1": 0.21747064668088834,
+  "micro_f1": 0.22327044025157233,
+  "seconds": 34.04063299999871,
+  "lappe_skipped": true
+}

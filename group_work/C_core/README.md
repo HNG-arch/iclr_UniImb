@@ -51,3 +51,16 @@
 ## 原始数据
 
 原始 TU 数据集 ZIP 下载地址为 https://www.chrsmrrs.com/graphkerneldatasets/ 。各数据集名与代码参数一致。解压 *_A.txt、*_graph_indicator.txt、*_graph_labels.txt 以及数据集中存在的节点属性与标签文件至 data/TU/<dataset>/raw/。代码首次运行自动生成数据缓存。实验成果包仅包含实验代码、结果和记录，完整模型及数据目录位于小组仓库及本机数据目录中。
+
+## 200 轮重点补充实验
+
+从 50 轮复现中选择 Macro-F1 降幅最大的四个组合，保持原模型配置、种子和样本索引，仅将训练上限改为 200，仍由官方提前停止逻辑决定实际轮数。
+
+    .venv/Scripts/python.exe -u group_work/C_core/run_core.py --dataset DD --scenarios E03 --epochs 200 --seeds 1 2 3 --methods UniImb GIN GIN-up
+    .venv/Scripts/python.exe -u group_work/C_core/run_core.py --dataset COLLAB --scenarios E03 --epochs 200 --seeds 1 2 3 --methods UniImb GIN GIN-up
+    .venv/Scripts/python.exe -u group_work/C_core/run_core.py --dataset IMDB-MULTI --scenarios E03 --epochs 200 --seeds 1 2 3 --methods UniImb GIN GIN-up
+    .venv/Scripts/python.exe -u group_work/C_core/run_core.py --dataset NCI1 --scenarios E02 --epochs 200 --seeds 1 2 3 --methods UniImb GIN
+    .venv/Scripts/python.exe group_work/C_core/summarize.py --epochs 200 --all
+    .venv/Scripts/python.exe group_work/C_core/compare_budgets.py
+
+该补充实验共 33 次训练。输出保存在 runs/epochs_200 中，50 轮结果继续保留供对照，两批训练的划分一致性由 compare_budgets.py 核验。
