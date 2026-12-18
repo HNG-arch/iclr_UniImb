@@ -1,0 +1,41 @@
+Processing...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Done!
+Starting to compute average degrees of DD...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Average degrees of DD have been saved to C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\data\TU\DD\processed\avg_degrees.pt
+Starting to compute random walk position encodings for DD...
+Random walk position encodings for DD have been saved.
+Dataset Statistics for DD:
+Average #Nodes per Graph: 284.32
+Average #Edges per Graph: 715.66
+Node Feature Dimension: 89
+Average Node Degree: 5.03
+Data(x=[334925, 89], y=[1178], adj_t=[1178], avg_degree=[1178], pos_enc=[334925, 16])
+tensor([0, 1])
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+DD E01 1 [300, 300, 578] [[270, 30], [270, 30], [151, 427]]
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+DD E01 2 [300, 300, 578] [[270, 30], [270, 30], [151, 427]]
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+DD E01 3 [300, 300, 578] [[270, 30], [270, 30], [151, 427]]
+DD E02 1 [118, 118, 942] [[59, 59], [59, 59], [573, 369]]
+DD E02 2 [118, 118, 942] [[59, 59], [59, 59], [573, 369]]
+DD E02 3 [118, 118, 942] [[59, 59], [59, 59], [573, 369]]
+Train samples per class: [11, 106]
+Validation samples per class: [11, 106]
+DD E03 1 [117, 117, 944] [[11, 106], [11, 106], [669, 275]]
+Train samples per class: [11, 106]
+Validation samples per class: [11, 106]
+DD E03 2 [117, 117, 944] [[11, 106], [11, 106], [669, 275]]
+Train samples per class: [11, 106]
+Validation samples per class: [11, 106]
+DD E03 3 [117, 117, 944] [[11, 106], [11, 106], [669, 275]]

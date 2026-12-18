@@ -1,0 +1,38 @@
+Processing...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Done!
+Starting to compute average degrees of REDDIT-BINARY...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Average degrees of REDDIT-BINARY have been saved to C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\data\TU\REDDIT-BINARY\processed\avg_degrees.pt
+Starting to compute random walk position encodings for REDDIT-BINARY...
+Random walk position encodings for REDDIT-BINARY have been saved.
+Dataset Statistics for REDDIT-BINARY:
+Average #Nodes per Graph: 429.63
+Average #Edges per Graph: 497.75
+Node Feature Dimension: 1
+Average Node Degree: 2.32
+Data(y=[2000], num_nodes=859254, adj_t=[2000], x=[859254, 1], avg_degree=[2000], pos_enc=[859254, 3])
+tensor([0, 1])
+Train samples per class: [50, 450]
+Validation samples per class: [50, 450]
+REDDIT-BINARY E01 1 [500, 500, 1000] [[50, 450], [50, 450], [900, 100]]
+Train samples per class: [50, 450]
+Validation samples per class: [50, 450]
+REDDIT-BINARY E01 2 [500, 500, 1000] [[50, 450], [50, 450], [900, 100]]
+Train samples per class: [50, 450]
+Validation samples per class: [50, 450]
+REDDIT-BINARY E01 3 [500, 500, 1000] [[50, 450], [50, 450], [900, 100]]
+REDDIT-BINARY E02 1 [200, 200, 1600] [[100, 100], [100, 100], [800, 800]]
+REDDIT-BINARY E02 2 [200, 200, 1600] [[100, 100], [100, 100], [800, 800]]
+REDDIT-BINARY E02 3 [200, 200, 1600] [[100, 100], [100, 100], [800, 800]]
+Train samples per class: [20, 180]
+Validation samples per class: [20, 180]
+REDDIT-BINARY E03 1 [200, 200, 1600] [[20, 180], [20, 180], [960, 640]]
+Train samples per class: [20, 180]
+Validation samples per class: [20, 180]
+REDDIT-BINARY E03 2 [200, 200, 1600] [[20, 180], [20, 180], [960, 640]]
+Train samples per class: [20, 180]
+Validation samples per class: [20, 180]
+REDDIT-BINARY E03 3 [200, 200, 1600] [[20, 180], [20, 180], [960, 640]]

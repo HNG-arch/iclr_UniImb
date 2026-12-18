@@ -1,0 +1,53 @@
+﻿# C 核心复现实验 — PROTEINS
+
+本目录对应原论文 Table 2（E01 类别不平衡）、Table 3（E02 拓扑不平衡）、Figure 3（E03 混合不平衡）。
+第一阶段仅处理 PROTEINS。运行日志的 result.json 是完成标记；epochs.csv 是逐轮验证记录；split.json 保留训练、验证、测试索引及原始类别计数。
+论文对照值来自 ICLR 2026 正式版第 7–9 页，Figure 3 未报告标准差，因此其对照 CSV 留空。
+
+## 实验配置
+
+- 运行环境为 Windows、Python 3.11、PyTorch 2.3.0+cu121、PyG 2.6.1、RTX 4060 Laptop 8 GB。
+- E01 遵循官方 Class.sh 的 PROTEINS 配置与表 9，训练和验证分别 300 个样本、9:1 类别比例。
+- E02 采用官方 Split/Topology_split.py 的 high 模式，训练、验证约各 10%，保持每类图数相同。
+- E03 采用官方 Split/Class_Topology_split.py 的 high 模式，训练和验证约各 10%，并同时引入类别和图规模不平衡。
+- UniImb 的训练、验证与测试函数调用官方实现，保留最低验证损失选轮及原始早停策略。
+- 采用官方脚本的 PROTEINS 显存配置 memory_error=True（跳过 LapPE）。E02/E03 使用 TopK_1=32，E01 使用 TopK_1=16。论文表 13 E02 的 TopK_1 为 24，官方脚本为 32，本复现遵循可执行脚本。
+- 官方脚本对 E01/E03 的训练与验证集合执行上采样。GIN 对照为 PyG 五层 GIN、图级 sum pooling 与线性分类器的本地实现。GIN 的验证使用原始验证集，GIN-up 仅对训练集上采样。
+- 数据划分按每个种子生成，并验证互斥、全覆盖及两类均存在。原文未公开其精确样本索引，故实际拓扑比率和结果可能存在差异。
+- 当前方案使用 3 个种子（1、2、3），原论文采用 20 次。不同训练轮次预算的结果放在不同目录。
+
+## 本地运行
+
+在仓库根目录执行（环境与数据已就绪时）：
+
+    .venv/Scripts/python.exe -u group_work/C_core/run_core.py --epochs 50 --seeds 1 2 3 --methods UniImb GIN
+    .venv/Scripts/python.exe -u group_work/C_core/run_core.py --epochs 50 --seeds 1 2 3 --scenarios E01 E03 --methods GIN-up
+    .venv/Scripts/python.exe group_work/C_core/summarize.py --epochs 50
+
+如需按官方最大训练轮数重复实验，可将 50 改为 1000。
+
+如需重新跑某项，使用不同的训练预算或保留旧结果后移走相应运行目录。脚本会跳过已有有效 result.json 的任务。
+
+## AI 使用记录
+
+使用 Codex 辅助阅读论文设置、适配 Windows、编写实验调度与统计脚本、运行官方模型和检查日志。最终报告必须核对实际结果及其限制，组员亲自理解代码和实验设置。
+
+## 六数据集运行补充
+
+第二阶段在原 PROTEINS 基础上扩展 D&D（DD）、NCI1、REDDIT-BINARY、COLLAB、IMDB-MULTI。单个数据集使用 --dataset 参数，批量运行使用：
+
+    powershell -ExecutionPolicy Bypass -File group_work/C_core/run_all.ps1 -Epochs 50
+
+六数据集统一使用 3 个种子，50 轮上限。每个数据集有 8 个配置（E01/E03 各含 UniImb、GIN、GIN-up，E02 含 UniImb、GIN），完整规模为 144 次独立训练。PROTEINS 的旧结果继续保留，其余数据集位于 runs/epochs_50/<dataset>/。
+
+执行细节与原文的差异：
+
+- D&D 的官方类别配额 [30,270] 在训练和验证各使用一次会耗尽类别 1 的全部样本，故 E01 反转为 [270,30]，保留 9:1 比例和测试集类别覆盖。记录与原论文存在划分方向差异。
+- E03 使用同一个数据集的拓扑配置。多类配额沿用官方函数，比例四舍五入会产生实际训练样本数与标称比例的差异，实际索引与类别计数保存在 split.json。
+- NCI1、D&D、REDDIT-BINARY 使用批量化的图扰动过程，所用概率分布、边独立保留机制、固定数量节点掩码保持一致。随机数调用顺序变化可能令相同种子产生不同结果。
+- 官方关闭 LapPE 的数据集跳过未使用的谱分解预处理。COLLAB 的长维随机游走编码使用对称矩阵特征分解计算相同的返回概率，对随机无向图的数值验证差异低于 2e-6。原始 COLLAB 边表使用低内存读取与去重。
+- 社交图节点特征遵循官方 dataset1.py 的全 1 特征实现。论文实验设置描述为节点度 one-hot，存在实现差异。
+- 本地 GPU/CPU 与原文 A100 不同，训练计时含加载和评估，并行运行的耗时会受资源竞争影响。
+## 原始数据
+
+原始 TU 数据集 ZIP 下载地址为 https://www.chrsmrrs.com/graphkerneldatasets/ 。各数据集名与代码参数一致。解压 *_A.txt、*_graph_indicator.txt、*_graph_labels.txt 以及数据集中存在的节点属性与标签文件至 data/TU/<dataset>/raw/。代码首次运行自动生成数据缓存。实验成果包仅包含实验代码、结果和记录，完整模型及数据目录位于小组仓库及本机数据目录中。

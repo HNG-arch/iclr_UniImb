@@ -1,0 +1,125 @@
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed eigenvalues and eigenvectors of NCI1...
+Loading precomputed average degrees of NCI1...
+Loading precomputed random walk position encodings for NCI1...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for NCI1:
+Average #Nodes per Graph: 29.87
+Average #Edges per Graph: 32.30
+Node Feature Dimension: 37
+Average Node Degree: 2.16
+Data(x=[122747, 37], y=[4110], adj_t=[4110], eigen_values=[122747], eigen_vectors=[4422013], avg_degree=[4110], pos_enc=[122747, 3])
+tensor([0, 1])
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 1 1 val 0.6067315304272325 best 1
+E01 UniImb 1 10 val 0.6278998889570331 best 8
+E01 UniImb 1 20 val 0.6440903432507591 best 17
+E01 UniImb 1 30 val 0.6367965910515103 best 25
+{"scenario": "E01", "dataset": "NCI1", "method": "UniImb", "seed": 1, "max_epochs": 50, "stop_epoch": 34, "best_epoch": 25, "macro_f1": 0.6272673410653122, "micro_f1": 0.785781990521327, "seconds": 165.17334260000007, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+E01 GIN 1 1 val 0.47368421052631576 best 1
+E01 GIN 1 10 val 0.558584274669884 best 7
+E01 GIN 1 20 val 0.5169557897303863 best 7
+{"scenario": "E01", "dataset": "NCI1", "method": "GIN", "seed": 1, "max_epochs": 50, "stop_epoch": 27, "best_epoch": 23, "macro_f1": 0.13791320861837386, "micro_f1": 0.14597156398104266, "seconds": 30.511828400000013, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+E01 GIN-up 1 1 val 0.12306343174510377 best 1
+E01 GIN-up 1 10 val 0.6179401993355482 best 10
+E01 GIN-up 1 20 val 0.5636805898673559 best 10
+E01 GIN-up 1 30 val 0.5875215757944969 best 10
+{"scenario": "E01", "dataset": "NCI1", "method": "GIN-up", "seed": 1, "max_epochs": 50, "stop_epoch": 38, "best_epoch": 10, "macro_f1": 0.42571458649220084, "micro_f1": 0.46208530805687204, "seconds": 68.59051410000029, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 2 1 val 0.5996561270121696 best 1
+E01 UniImb 2 10 val 0.6486789637264736 best 8
+E01 UniImb 2 20 val 0.6453975166710102 best 8
+{"scenario": "E01", "dataset": "NCI1", "method": "UniImb", "seed": 2, "max_epochs": 50, "stop_epoch": 29, "best_epoch": 8, "macro_f1": 0.5089427558108861, "micro_f1": 0.623696682464455, "seconds": 155.17584149999948, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+E01 GIN 2 1 val 0.47368421052631576 best 1
+E01 GIN 2 10 val 0.525590221577273 best 3
+E01 GIN 2 20 val 0.5019027315654201 best 19
+{"scenario": "E01", "dataset": "NCI1", "method": "GIN", "seed": 2, "max_epochs": 50, "stop_epoch": 27, "best_epoch": 19, "macro_f1": 0.1883153153153153, "micro_f1": 0.190521327014218, "seconds": 31.23906689999967, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+E01 GIN-up 2 1 val 0.47368421052631576 best 1
+E01 GIN-up 2 10 val 0.503945656740518 best 1
+E01 GIN-up 2 20 val 0.5313650666131084 best 1
+{"scenario": "E01", "dataset": "NCI1", "method": "GIN-up", "seed": 2, "max_epochs": 50, "stop_epoch": 29, "best_epoch": 1, "macro_f1": 0.11149716219036794, "micro_f1": 0.12417061611374408, "seconds": 42.328501300000426, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 3 1 val 0.6279186199990897 best 1
+E01 UniImb 3 10 val 0.6358559959991907 best 5
+E01 UniImb 3 20 val 0.6013444931705046 best 16
+{"scenario": "E01", "dataset": "NCI1", "method": "UniImb", "seed": 3, "max_epochs": 50, "stop_epoch": 29, "best_epoch": 16, "macro_f1": 0.5953851864394996, "micro_f1": 0.7568720379146919, "seconds": 220.9166963000007, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+E01 GIN 3 1 val 0.47368421052631576 best 1
+E01 GIN 3 10 val 0.5450942874159949 best 6
+E01 GIN 3 20 val 0.5576255341880342 best 6
+{"scenario": "E01", "dataset": "NCI1", "method": "GIN", "seed": 3, "max_epochs": 50, "stop_epoch": 28, "best_epoch": 6, "macro_f1": 0.17075690919345743, "micro_f1": 0.17440758293838862, "seconds": 84.37310479999996, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+E01 GIN-up 3 1 val 0.46509630720157036 best 1
+E01 GIN-up 3 10 val 0.5761779252363308 best 7
+E01 GIN-up 3 20 val 0.5973649538866931 best 7
+{"scenario": "E01", "dataset": "NCI1", "method": "GIN-up", "seed": 3, "max_epochs": 50, "stop_epoch": 28, "best_epoch": 7, "macro_f1": 0.34967440754134327, "micro_f1": 0.36255924170616116, "seconds": 110.6383151, "lappe_skipped": false}
+The number of Prototypes is 32
+The number of TopK Graphs is 64
+The number of TopK Prototypes is 16
+E02 UniImb 1 1 val 0.3333333333333333 best 1
+E02 UniImb 1 10 val 0.46042825897635337 best 9
+E02 UniImb 1 20 val 0.5254914004914004 best 11
+{"scenario": "E02", "dataset": "NCI1", "method": "UniImb", "seed": 1, "max_epochs": 50, "stop_epoch": 27, "best_epoch": 11, "macro_f1": 0.6348861798269696, "micro_f1": 0.63542300669507, "seconds": 59.16072610000083, "lappe_skipped": false}
+E02 GIN 1 1 val 0.3333333333333333 best 1
+E02 GIN 1 10 val 0.6228064476116785 best 1
+E02 GIN 1 20 val 0.6455558960096165 best 20
+E02 GIN 1 30 val 0.6550471698113207 best 27
+E02 GIN 1 40 val 0.6216160326004319 best 27
+E02 GIN 1 50 val 0.6339079438421895 best 44
+{"scenario": "E02", "dataset": "NCI1", "method": "GIN", "seed": 1, "max_epochs": 50, "stop_epoch": 50, "best_epoch": 44, "macro_f1": 0.640685164425606, "micro_f1": 0.6412051125989044, "seconds": 28.010743400000138, "lappe_skipped": false}
+The number of Prototypes is 32
+The number of TopK Graphs is 64
+The number of TopK Prototypes is 16
+E02 UniImb 2 1 val 0.35455250504110436 best 1
+E02 UniImb 2 10 val 0.3333333333333333 best 1
+E02 UniImb 2 20 val 0.3333333333333333 best 1
+E02 UniImb 2 30 val 0.3333333333333333 best 1
+E02 UniImb 2 40 val 0.3333333333333333 best 1
+E02 UniImb 2 50 val 0.3333333333333333 best 1
+{"scenario": "E02", "dataset": "NCI1", "method": "UniImb", "seed": 2, "max_epochs": 50, "stop_epoch": 50, "best_epoch": 1, "macro_f1": 0.3330627156484676, "micro_f1": 0.4993913572732806, "seconds": 87.33154269999977, "lappe_skipped": false}
+E02 GIN 2 1 val 0.3333333333333333 best 1
+E02 GIN 2 10 val 0.5633280339162692 best 2
+E02 GIN 2 20 val 0.6179394340324743 best 19
+E02 GIN 2 30 val 0.6277917711181443 best 29
+{"scenario": "E02", "dataset": "NCI1", "method": "GIN", "seed": 2, "max_epochs": 50, "stop_epoch": 35, "best_epoch": 33, "macro_f1": 0.6402536344640555, "micro_f1": 0.6402921485088253, "seconds": 55.08233069999915, "lappe_skipped": false}
+The number of Prototypes is 32
+The number of TopK Graphs is 64
+The number of TopK Prototypes is 16
+E02 UniImb 3 1 val 0.4177501413227812 best 1
+E02 UniImb 3 10 val 0.47070037297969336 best 7
+E02 UniImb 3 20 val 0.5584921523004327 best 18
+{"scenario": "E02", "dataset": "NCI1", "method": "UniImb", "seed": 3, "max_epochs": 50, "stop_epoch": 29, "best_epoch": 27, "macro_f1": 0.5683571032593429, "micro_f1": 0.5979914790018259, "seconds": 89.93051139999989, "lappe_skipped": false}
+E02 GIN 3 1 val 0.3333333333333333 best 1
+E02 GIN 3 10 val 0.5111292962356793 best 8
+E02 GIN 3 20 val 0.5802983408924273 best 19
+E02 GIN 3 30 val 0.5115442580126595 best 19
+{"scenario": "E02", "dataset": "NCI1", "method": "GIN", "seed": 3, "max_epochs": 50, "stop_epoch": 32, "best_epoch": 19, "macro_f1": 0.6524145404099067, "micro_f1": 0.6533779671332928, "seconds": 64.00748610000028, "lappe_skipped": false}
+Train samples per class: [41, 370]
+Validation samples per class: [41, 370]
+The number of Prototypes is 32
+The number of TopK Graphs is 64
+The number of TopK Prototypes is 16

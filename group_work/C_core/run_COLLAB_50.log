@@ -1,0 +1,143 @@
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 1 1 val 0.6871955056148971 best 1
+E01 UniImb 1 10 val 0.6913710954699894 best 2
+E01 UniImb 1 20 val 0.7015372252357102 best 18
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 1, "max_epochs": 50, "stop_epoch": 28, "best_epoch": 24, "macro_f1": 0.682565436173545, "micro_f1": 0.6904544068313511, "seconds": 108.69766519999939, "lappe_skipped": true}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN 1 1 val 0.27659391832442753 best 1
+E01 GIN 1 10 val 0.2980125339471982 best 8
+E01 GIN 1 20 val 0.3987269110542768 best 19
+E01 GIN 1 30 val 0.3068002655381296 best 28
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN", "seed": 1, "max_epochs": 50, "stop_epoch": 32, "best_epoch": 28, "macro_f1": 0.39983588626916716, "micro_f1": 0.5611466910643489, "seconds": 42.961730899999566, "lappe_skipped": false}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN-up 1 1 val 0.6639430547702437 best 1
+E01 GIN-up 1 10 val 0.4478506586407933 best 8
+E01 GIN-up 1 20 val 0.6261253267393516 best 13
+E01 GIN-up 1 30 val 0.5938903863432166 best 13
+E01 GIN-up 1 40 val 0.6915366109431867 best 13
+E01 GIN-up 1 50 val 0.7172936251059076 best 13
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN-up", "seed": 1, "max_epochs": 50, "stop_epoch": 50, "best_epoch": 13, "macro_f1": 0.6427127130258636, "micro_f1": 0.6425739554742299, "seconds": 96.62912589999996, "lappe_skipped": false}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 2 1 val 0.6364025609430318 best 1
+E01 UniImb 2 10 val 0.7210617810633395 best 9
+E01 UniImb 2 20 val 0.7199270002676338 best 20
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 2, "max_epochs": 50, "stop_epoch": 27, "best_epoch": 22, "macro_f1": 0.689799334049178, "micro_f1": 0.693809088136627, "seconds": 86.23290400000042, "lappe_skipped": true}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN 2 1 val 0.27659391832442753 best 1
+E01 GIN 2 10 val 0.27659391832442753 best 4
+E01 GIN 2 20 val 0.35863268094184003 best 19
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN", "seed": 2, "max_epochs": 50, "stop_epoch": 27, "best_epoch": 24, "macro_f1": 0.30899442855751824, "micro_f1": 0.48368405001524856, "seconds": 18.710083300000406, "lappe_skipped": false}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN-up 2 1 val 0.33455985844693775 best 1
+E01 GIN-up 2 10 val 0.6512527538180053 best 6
+E01 GIN-up 2 20 val 0.6415311895451632 best 6
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN-up", "seed": 2, "max_epochs": 50, "stop_epoch": 27, "best_epoch": 26, "macro_f1": 0.6425234725516084, "micro_f1": 0.6422689844464776, "seconds": 38.18594779999967, "lappe_skipped": false}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 3 1 val 0.646711957689318 best 1
+E01 UniImb 3 10 val 0.6931554497170956 best 3
+E01 UniImb 3 20 val 0.7640418750436292 best 14
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 3, "max_epochs": 50, "stop_epoch": 28, "best_epoch": 23, "macro_f1": 0.7140166591360423, "micro_f1": 0.7182067703568161, "seconds": 55.1675495999998, "lappe_skipped": true}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN 3 1 val 0.2503921698592607 best 1
+E01 GIN 3 10 val 0.2503921698592607 best 7
+E01 GIN 3 20 val 0.2503921698592607 best 19
+E01 GIN 3 30 val 0.2797357946875593 best 26
+E01 GIN 3 40 val 0.3552373094452303 best 26
+E01 GIN 3 50 val 0.36511822191136756 best 43
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN", "seed": 3, "max_epochs": 50, "stop_epoch": 50, "best_epoch": 43, "macro_f1": 0.3896864388530917, "micro_f1": 0.5526075022872827, "seconds": 26.989349700000275, "lappe_skipped": false}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN-up 3 1 val 0.4693285138439931 best 1
+E01 GIN-up 3 10 val 0.654244584761806 best 10
+E01 GIN-up 3 20 val 0.6832317395134421 best 13
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN-up", "seed": 3, "max_epochs": 50, "stop_epoch": 28, "best_epoch": 13, "macro_f1": 0.67082095226645, "micro_f1": 0.6688014638609332, "seconds": 34.235745099999804, "lappe_skipped": false}
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 32])
+tensor([0, 1, 2])
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+The number of Prototypes is 32
+The number of TopK Graphs is 64
+The number of TopK Prototypes is 16
+E03 UniImb 1 1 val 0.569723512818732 best 1
+E03 UniImb 1 10 val 0.5641307245589405 best 10
+E03 UniImb 1 20 val 0.5436171635570347 best 13
+{"scenario": "E03", "dataset": "COLLAB", "method": "UniImb", "seed": 1, "max_epochs": 50, "stop_epoch": 27, "best_epoch": 13, "macro_f1": 0.5262361488283115, "micro_f1": 0.5771794871794872, "seconds": 23.130712199999834, "lappe_skipped": true}
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+E03 GIN 1 1 val 0.39167226210767353 best 1
+E03 GIN 1 10 val 0.31746031746031744 best 4
+E03 GIN 1 20 val 0.3600366125437759 best 16
+E03 GIN 1 30 val 0.3600366125437759 best 16
+E03 GIN 1 40 val 0.373096083557706 best 40
+E03 GIN 1 50 val 0.3600366125437759 best 40
+{"scenario": "E03", "dataset": "COLLAB", "method": "GIN", "seed": 1, "max_epochs": 50, "stop_epoch": 50, "best_epoch": 40, "macro_f1": 0.3089337955109767, "micro_f1": 0.48333333333333334, "seconds": 13.81309329999931, "lappe_skipped": false}
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+E03 GIN-up 1 1 val 0.3600366125437759 best 1
+E03 GIN-up 1 10 val 0.43687911279056807 best 2
+E03 GIN-up 1 20 val 0.38183172755005734 best 2
+{"scenario": "E03", "dataset": "COLLAB", "method": "GIN-up", "seed": 1, "max_epochs": 50, "stop_epoch": 27, "best_epoch": 2, "macro_f1": 0.3296228404557996, "micro_f1": 0.48102564102564105, "seconds": 10.136897599999429, "lappe_skipped": false}
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+The number of Prototypes is 32
+The number of TopK Graphs is 64
+The number of TopK Prototypes is 16
+E03 UniImb 2 1 val 0.6462882082446132 best 1
+E03 UniImb 2 10 val 0.5988881105669108 best 7
+E03 UniImb 2 20 val 0.6232728529965111 best 15
+{"scenario": "E03", "dataset": "COLLAB", "method": "UniImb", "seed": 2, "max_epochs": 50, "stop_epoch": 27, "best_epoch": 15, "macro_f1": 0.7117463098079827, "micro_f1": 0.7051282051282052, "seconds": 18.805323200000203, "lappe_skipped": true}
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+E03 GIN 2 1 val 0.373096083557706 best 1
+E03 GIN 2 10 val 0.3464349520870554 best 10
+E03 GIN 2 20 val 0.31746031746031744 best 18
+E03 GIN 2 30 val 0.3464349520870554 best 18
+E03 GIN 2 40 val 0.3464349520870554 best 34
+{"scenario": "E03", "dataset": "COLLAB", "method": "GIN", "seed": 2, "max_epochs": 50, "stop_epoch": 48, "best_epoch": 34, "macro_f1": 0.3504040548264866, "micro_f1": 0.5156410256410257, "seconds": 13.373275899999499, "lappe_skipped": false}
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+E03 GIN-up 2 1 val 0.0635888021192361 best 1
+E03 GIN-up 2 10 val 0.3369414563078273 best 7
+E03 GIN-up 2 20 val 0.32289451064044095 best 7
+{"scenario": "E03", "dataset": "COLLAB", "method": "GIN-up", "seed": 2, "max_epochs": 50, "stop_epoch": 27, "best_epoch": 7, "macro_f1": 0.41377112657265513, "micro_f1": 0.5705128205128205, "seconds": 11.439657699998861, "lappe_skipped": false}

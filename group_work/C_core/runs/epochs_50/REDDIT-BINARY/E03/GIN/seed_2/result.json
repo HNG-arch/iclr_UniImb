@@ -1,0 +1,13 @@
+{
+  "scenario": "E03",
+  "dataset": "REDDIT-BINARY",
+  "method": "GIN",
+  "seed": 2,
+  "max_epochs": 50,
+  "stop_epoch": 50,
+  "best_epoch": 50,
+  "macro_f1": 0.38800316598824064,
+  "micro_f1": 0.45875,
+  "seconds": 15.005977200000416,
+  "lappe_skipped": false
+}

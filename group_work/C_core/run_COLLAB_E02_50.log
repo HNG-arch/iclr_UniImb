@@ -1,0 +1,61 @@
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 32])
+tensor([0, 1, 2])
+The number of Prototypes is 32
+The number of TopK Graphs is 64
+The number of TopK Prototypes is 16
+E02 UniImb 1 1 val 0.4060116129081646 best 1
+E02 UniImb 1 10 val 0.6255289805915448 best 10
+E02 UniImb 1 20 val 0.6873660896139325 best 14
+E02 UniImb 1 30 val 0.6272868743945909 best 29
+E02 UniImb 1 40 val 0.6692025382908325 best 29
+{"scenario": "E02", "dataset": "COLLAB", "method": "UniImb", "seed": 1, "max_epochs": 50, "stop_epoch": 43, "best_epoch": 29, "macro_f1": 0.6320051746527667, "micro_f1": 0.6473236618309155, "seconds": 31.0876502000001, "lappe_skipped": true}
+E02 GIN 1 1 val 0.16666666666666666 best 1
+E02 GIN 1 10 val 0.4599286594307544 best 6
+E02 GIN 1 20 val 0.6188325842803417 best 20
+E02 GIN 1 30 val 0.62213656521475 best 30
+E02 GIN 1 40 val 0.48888562526857343 best 30
+E02 GIN 1 50 val 0.6631082603803375 best 47
+{"scenario": "E02", "dataset": "COLLAB", "method": "GIN", "seed": 1, "max_epochs": 50, "stop_epoch": 50, "best_epoch": 47, "macro_f1": 0.6403823535989397, "micro_f1": 0.6645822911455728, "seconds": 16.874339500000133, "lappe_skipped": false}
+The number of Prototypes is 32
+The number of TopK Graphs is 64
+The number of TopK Prototypes is 16
+E02 UniImb 2 1 val 0.6766039343895828 best 1
+E02 UniImb 2 10 val 0.6509364561762717 best 10
+E02 UniImb 2 20 val 0.6752181781893204 best 19
+E02 UniImb 2 30 val 0.6727497129119847 best 28
+E02 UniImb 2 40 val 0.7044228995048667 best 28
+E02 UniImb 2 50 val 0.6889389649577393 best 28
+{"scenario": "E02", "dataset": "COLLAB", "method": "UniImb", "seed": 2, "max_epochs": 50, "stop_epoch": 50, "best_epoch": 28, "macro_f1": 0.6377321112768736, "micro_f1": 0.6523261630815408, "seconds": 26.017723099999785, "lappe_skipped": true}
+E02 GIN 2 1 val 0.23261314811104436 best 1
+E02 GIN 2 10 val 0.48223023594190334 best 10
+E02 GIN 2 20 val 0.5440738205838302 best 13
+E02 GIN 2 30 val 0.6002015226153158 best 23
+E02 GIN 2 40 val 0.6046192455995009 best 38
+E02 GIN 2 50 val 0.6605870278105006 best 50
+{"scenario": "E02", "dataset": "COLLAB", "method": "GIN", "seed": 2, "max_epochs": 50, "stop_epoch": 50, "best_epoch": 50, "macro_f1": 0.6308140281455751, "micro_f1": 0.6503251625812907, "seconds": 21.560301999999865, "lappe_skipped": false}
+The number of Prototypes is 32
+The number of TopK Graphs is 64
+The number of TopK Prototypes is 16
+E02 UniImb 3 1 val 0.5580039768538171 best 1
+E02 UniImb 3 10 val 0.6772254186162515 best 10
+E02 UniImb 3 20 val 0.7216694269063346 best 20
+E02 UniImb 3 30 val 0.7022697139329998 best 25
+{"scenario": "E02", "dataset": "COLLAB", "method": "UniImb", "seed": 3, "max_epochs": 50, "stop_epoch": 39, "best_epoch": 37, "macro_f1": 0.6076027849630778, "micro_f1": 0.6200600300150075, "seconds": 22.310734100000445, "lappe_skipped": true}
+E02 GIN 3 1 val 0.23261314811104436 best 1
+E02 GIN 3 10 val 0.5331748052505131 best 10
+E02 GIN 3 20 val 0.5577694264144917 best 18
+E02 GIN 3 30 val 0.6285493338957432 best 28
+E02 GIN 3 40 val 0.645116457171009 best 28
+E02 GIN 3 50 val 0.6489784404242323 best 28
+{"scenario": "E02", "dataset": "COLLAB", "method": "GIN", "seed": 3, "max_epochs": 50, "stop_epoch": 50, "best_epoch": 28, "macro_f1": 0.6173682200013708, "micro_f1": 0.6333166583291646, "seconds": 17.85946849999982, "lappe_skipped": false}

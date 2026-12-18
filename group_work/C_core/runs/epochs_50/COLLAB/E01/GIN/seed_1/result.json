@@ -1,0 +1,13 @@
+{
+  "scenario": "E01",
+  "dataset": "COLLAB",
+  "method": "GIN",
+  "seed": 1,
+  "max_epochs": 50,
+  "stop_epoch": 32,
+  "best_epoch": 28,
+  "macro_f1": 0.39983588626916716,
+  "micro_f1": 0.5611466910643489,
+  "seconds": 42.961730899999566,
+  "lappe_skipped": false
+}

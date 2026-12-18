@@ -1,0 +1,40 @@
+Processing...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Done!
+Starting to compute eigenvalues and eigenvectors of NCI1...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Eigenvalues and eigenvectors of NCI1 have been saved to C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\data\TU\NCI1\processed\LapE
+Starting to compute average degrees of NCI1...
+Average degrees of NCI1 have been saved to C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\data\TU\NCI1\processed\avg_degrees.pt
+Starting to compute random walk position encodings for NCI1...
+Random walk position encodings for NCI1 have been saved.
+Dataset Statistics for NCI1:
+Average #Nodes per Graph: 29.87
+Average #Edges per Graph: 32.30
+Node Feature Dimension: 37
+Average Node Degree: 2.16
+Data(x=[122747, 37], y=[4110], adj_t=[4110], eigen_values=[122747], eigen_vectors=[4422013], avg_degree=[4110], pos_enc=[122747, 3])
+tensor([0, 1])
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+NCI1 E01 1 [1000, 1000, 2110] [[100, 900], [100, 900], [1853, 257]]
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+NCI1 E01 2 [1000, 1000, 2110] [[100, 900], [100, 900], [1853, 257]]
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+NCI1 E01 3 [1000, 1000, 2110] [[100, 900], [100, 900], [1853, 257]]
+NCI1 E02 1 [412, 412, 3286] [[206, 206], [206, 206], [1641, 1645]]
+NCI1 E02 2 [412, 412, 3286] [[206, 206], [206, 206], [1641, 1645]]
+NCI1 E02 3 [412, 412, 3286] [[206, 206], [206, 206], [1641, 1645]]
+Train samples per class: [41, 370]
+Validation samples per class: [41, 370]
+NCI1 E03 1 [411, 411, 3288] [[41, 370], [41, 370], [1971, 1317]]
+Train samples per class: [41, 370]
+Validation samples per class: [41, 370]
+NCI1 E03 2 [411, 411, 3288] [[41, 370], [41, 370], [1971, 1317]]
+Train samples per class: [41, 370]
+Validation samples per class: [41, 370]
+NCI1 E03 3 [411, 411, 3288] [[41, 370], [41, 370], [1971, 1317]]

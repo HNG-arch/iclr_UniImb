@@ -1,0 +1,48 @@
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+COLLAB E01 1 [1223, 498, 3279] [[1100, 11, 112], [166, 166, 166], [1334, 598, 1347]]
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+COLLAB E01 2 [1223, 498, 3279] [[1100, 11, 112], [166, 166, 166], [1334, 598, 1347]]
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+COLLAB E01 3 [1223, 498, 3279] [[1100, 11, 112], [166, 166, 166], [1334, 598, 1347]]
+Loading precomputed average degrees of COLLAB...
+Computing COLLAB RWPE by symmetric eigendecomposition
+RWPE graphs 1000/5000
+RWPE graphs 2000/5000
+RWPE graphs 3000/5000
+RWPE graphs 4000/5000
+RWPE graphs 5000/5000
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 32])
+tensor([0, 1, 2])
+COLLAB E02 1 [501, 501, 3998] [[167, 167, 167], [167, 167, 167], [2266, 441, 1291]]
+COLLAB E02 2 [501, 501, 3998] [[167, 167, 167], [167, 167, 167], [2266, 441, 1291]]
+COLLAB E02 3 [501, 501, 3998] [[167, 167, 167], [167, 167, 167], [2266, 441, 1291]]
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+COLLAB E03 1 [550, 550, 3900] [[500, 5, 45], [500, 5, 45], [1600, 765, 1535]]
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+COLLAB E03 2 [550, 550, 3900] [[500, 5, 45], [500, 5, 45], [1600, 765, 1535]]
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+COLLAB E03 3 [550, 550, 3900] [[500, 5, 45], [500, 5, 45], [1600, 765, 1535]]
