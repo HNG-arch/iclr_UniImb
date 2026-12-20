@@ -1,0 +1,90 @@
+
+2026-12-19T03:46:28.795302 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of DD...
+Loading precomputed random walk position encodings for DD...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for DD:
+Average #Nodes per Graph: 284.32
+Average #Edges per Graph: 715.66
+Node Feature Dimension: 89
+Average Node Degree: 5.03
+Data(x=[334925, 89], y=[1178], adj_t=[1178], avg_degree=[1178], pos_enc=[334925, 16])
+tensor([0, 1])
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN-up 4 1 val 0.10273213025506604 best 1
+E01 GIN-up 4 10 val 0.6036036036036037 best 3
+E01 GIN-up 4 20 val 0.5991856470288841 best 3
+E01 GIN-up 4 30 val 0.5271867612293144 best 3
+E01 GIN-up 4 40 val 0.5340091563113145 best 3
+E01 GIN-up 4 50 val 0.5749348690525161 best 3
+E01 GIN-up 4 60 val 0.526759262821746 best 3
+E01 GIN-up 4 70 val 0.5757303990893725 best 3
+E01 GIN-up 4 80 val 0.5223824686270837 best 3
+E01 GIN-up 4 90 val 0.5323217626273123 best 3
+E01 GIN-up 4 100 val 0.5011432134691333 best 3
+{"scenario": "E01", "dataset": "DD", "method": "GIN-up", "seed": 4, "max_epochs": 200, "stop_epoch": 103, "best_epoch": 3, "macro_f1": 0.466903403543242, "micro_f1": 0.4688581314878893, "seconds": 66.06337219999841, "lappe_skipped": false}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN-up 5 1 val 0.47368421052631576 best 1
+E01 GIN-up 5 10 val 0.6204022863126664 best 3
+E01 GIN-up 5 20 val 0.611096707285455 best 3
+E01 GIN-up 5 30 val 0.5418648283083904 best 3
+E01 GIN-up 5 40 val 0.6066679153399513 best 3
+E01 GIN-up 5 50 val 0.6075866579463702 best 3
+E01 GIN-up 5 60 val 0.5048415492957746 best 3
+E01 GIN-up 5 70 val 0.6516516516516516 best 3
+E01 GIN-up 5 80 val 0.6321124918247221 best 3
+E01 GIN-up 5 90 val 0.5630839550984741 best 3
+E01 GIN-up 5 100 val 0.6232930466174855 best 3
+{"scenario": "E01", "dataset": "DD", "method": "GIN-up", "seed": 5, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 3, "macro_f1": 0.5504250510152725, "micro_f1": 0.5588235294117647, "seconds": 62.711273200002324, "lappe_skipped": false}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN-up 6 1 val 0.09487544723471551 best 1
+E01 GIN-up 6 10 val 0.6148579253680246 best 3
+E01 GIN-up 6 20 val 0.6497080900750626 best 3
+E01 GIN-up 6 30 val 0.5647721454173067 best 3
+E01 GIN-up 6 40 val 0.6378186333689766 best 3
+E01 GIN-up 6 50 val 0.6364281280482398 best 3
+E01 GIN-up 6 60 val 0.6564448403104721 best 3
+E01 GIN-up 6 70 val 0.60609243697479 best 3
+E01 GIN-up 6 80 val 0.6373584425499428 best 3
+E01 GIN-up 6 90 val 0.6219831346321605 best 3
+E01 GIN-up 6 100 val 0.6555683122847302 best 3
+{"scenario": "E01", "dataset": "DD", "method": "GIN-up", "seed": 6, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 3, "macro_f1": 0.595835952231301, "micro_f1": 0.6920415224913494, "seconds": 66.58354090000648, "lappe_skipped": false}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN-up 7 1 val 0.09090909090909091 best 1
+E01 GIN-up 7 10 val 0.41956882255389716 best 4
+E01 GIN-up 7 20 val 0.6522447445095398 best 20
+E01 GIN-up 7 30 val 0.6509090909090909 best 20
+E01 GIN-up 7 40 val 0.5757303990893725 best 32
+E01 GIN-up 7 50 val 0.588873661987481 best 32
+E01 GIN-up 7 60 val 0.6249866066645238 best 32
+E01 GIN-up 7 70 val 0.5817307692307692 best 32
+E01 GIN-up 7 80 val 0.5743956418113721 best 32
+E01 GIN-up 7 90 val 0.6185316231755861 best 32
+E01 GIN-up 7 100 val 0.6209994385176867 best 32
+{"scenario": "E01", "dataset": "DD", "method": "GIN-up", "seed": 7, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 32, "macro_f1": 0.4434221775584587, "micro_f1": 0.444636678200692, "seconds": 67.78006040000037, "lappe_skipped": false}
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN-up 8 1 val 0.47368421052631576 best 1
+E01 GIN-up 8 10 val 0.5555555555555556 best 1
+E01 GIN-up 8 20 val 0.5711548404756835 best 1
+E01 GIN-up 8 30 val 0.5195695343027352 best 1
+E01 GIN-up 8 40 val 0.59565962307253 best 1
+E01 GIN-up 8 50 val 0.5296080066722268 best 1
+E01 GIN-up 8 60 val 0.5726495726495726 best 1
+E01 GIN-up 8 70 val 0.5115026512462946 best 1
+E01 GIN-up 8 80 val 0.49818181818181817 best 1
+E01 GIN-up 8 90 val 0.5392692596164148 best 1
+E01 GIN-up 8 100 val 0.5055721236854497 best 1
+{"scenario": "E01", "dataset": "DD", "method": "GIN-up", "seed": 8, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 1, "macro_f1": 0.21496572490229995, "micro_f1": 0.2664359861591695, "seconds": 65.80575099999987, "lappe_skipped": false}

@@ -1,0 +1,90 @@
+
+2026-12-19T10:19:12.108443 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed eigenvalues and eigenvectors of IMDB-MULTI...
+Loading precomputed average degrees of IMDB-MULTI...
+Loading precomputed random walk position encodings for IMDB-MULTI...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for IMDB-MULTI:
+Average #Nodes per Graph: 13.00
+Average #Edges per Graph: 65.94
+Node Feature Dimension: 1
+Average Node Degree: 10.14
+Data(y=[1500], num_nodes=19502, adj_t=[1500], x=[19502, 1], eigen_values=[19502], eigen_vectors=[362562], avg_degree=[1500], pos_enc=[19502, 8])
+tensor([0, 1, 2])
+Train samples per class: [300, 34, 3]
+Validation samples per class: [50, 50, 50]
+E01 GIN 4 1 val 0.16666666666666666 best 1
+E01 GIN 4 10 val 0.16666666666666666 best 9
+E01 GIN 4 20 val 0.16666666666666666 best 20
+E01 GIN 4 30 val 0.16666666666666666 best 26
+E01 GIN 4 40 val 0.16666666666666666 best 37
+E01 GIN 4 50 val 0.16666666666666666 best 46
+E01 GIN 4 60 val 0.16666666666666666 best 46
+E01 GIN 4 70 val 0.19399119399119402 best 69
+E01 GIN 4 80 val 0.20694058678926028 best 69
+E01 GIN 4 90 val 0.21604096597279035 best 87
+E01 GIN 4 100 val 0.16666666666666666 best 87
+E01 GIN 4 110 val 0.20694058678926028 best 87
+E01 GIN 4 120 val 0.16666666666666666 best 87
+E01 GIN 4 130 val 0.16666666666666666 best 87
+{"scenario": "E01", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 4, "max_epochs": 200, "stop_epoch": 131, "best_epoch": 87, "macro_f1": 0.12179227685835615, "micro_f1": 0.16781836130306022, "seconds": 73.44377480000549, "lappe_skipped": false}
+Train samples per class: [300, 34, 3]
+Validation samples per class: [50, 50, 50]
+E01 GIN 5 1 val 0.16666666666666666 best 1
+E01 GIN 5 10 val 0.16666666666666666 best 5
+E01 GIN 5 20 val 0.16666666666666666 best 17
+E01 GIN 5 30 val 0.16666666666666666 best 22
+E01 GIN 5 40 val 0.16666666666666666 best 22
+E01 GIN 5 50 val 0.16666666666666666 best 22
+E01 GIN 5 60 val 0.20370370370370372 best 22
+E01 GIN 5 70 val 0.16666666666666666 best 68
+E01 GIN 5 80 val 0.16666666666666666 best 74
+E01 GIN 5 90 val 0.20370370370370372 best 74
+E01 GIN 5 100 val 0.16666666666666666 best 74
+{"scenario": "E01", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 5, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 74, "macro_f1": 0.09778439985817561, "micro_f1": 0.1549851924975321, "seconds": 52.41955590000725, "lappe_skipped": false}
+Train samples per class: [300, 34, 3]
+Validation samples per class: [50, 50, 50]
+E01 GIN 6 1 val 0.16666666666666666 best 1
+E01 GIN 6 10 val 0.16666666666666666 best 8
+E01 GIN 6 20 val 0.16666666666666666 best 19
+E01 GIN 6 30 val 0.16666666666666666 best 23
+E01 GIN 6 40 val 0.16666666666666666 best 23
+E01 GIN 6 50 val 0.16666666666666666 best 23
+E01 GIN 6 60 val 0.16326530612244897 best 58
+E01 GIN 6 70 val 0.16666666666666666 best 70
+E01 GIN 6 80 val 0.16666666666666666 best 71
+E01 GIN 6 90 val 0.16666666666666666 best 71
+E01 GIN 6 100 val 0.16666666666666666 best 100
+E01 GIN 6 110 val 0.16666666666666666 best 100
+{"scenario": "E01", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 6, "max_epochs": 200, "stop_epoch": 116, "best_epoch": 100, "macro_f1": 0.08598452278589853, "micro_f1": 0.14807502467917077, "seconds": 62.361533000002964, "lappe_skipped": false}
+Train samples per class: [300, 34, 3]
+Validation samples per class: [50, 50, 50]
+E01 GIN 7 1 val 0.16666666666666666 best 1
+E01 GIN 7 10 val 0.16666666666666666 best 6
+E01 GIN 7 20 val 0.16666666666666666 best 19
+E01 GIN 7 30 val 0.21945074326026706 best 19
+E01 GIN 7 40 val 0.20694058678926028 best 19
+E01 GIN 7 50 val 0.16498316498316498 best 19
+E01 GIN 7 60 val 0.219440353460972 best 19
+E01 GIN 7 70 val 0.16666666666666666 best 63
+E01 GIN 7 80 val 0.16666666666666666 best 74
+E01 GIN 7 90 val 0.16666666666666666 best 74
+E01 GIN 7 100 val 0.21945074326026706 best 74
+{"scenario": "E01", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 7, "max_epochs": 200, "stop_epoch": 105, "best_epoch": 74, "macro_f1": 0.11969592133058661, "micro_f1": 0.16584402764067127, "seconds": 52.91288160000113, "lappe_skipped": false}
+Train samples per class: [300, 34, 3]
+Validation samples per class: [50, 50, 50]
+E01 GIN 8 1 val 0.16666666666666666 best 1
+E01 GIN 8 10 val 0.1778036778036778 best 9
+E01 GIN 8 20 val 0.16666666666666666 best 17
+E01 GIN 8 30 val 0.1778036778036778 best 17
+E01 GIN 8 40 val 0.1778036778036778 best 17
+E01 GIN 8 50 val 0.16666666666666666 best 41
+E01 GIN 8 60 val 0.1778036778036778 best 54
+E01 GIN 8 70 val 0.16666666666666666 best 54
+E01 GIN 8 80 val 0.16666666666666666 best 77
+E01 GIN 8 90 val 0.16666666666666666 best 77
+E01 GIN 8 100 val 0.16666666666666666 best 93
+{"scenario": "E01", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 8, "max_epochs": 200, "stop_epoch": 103, "best_epoch": 93, "macro_f1": 0.11653136135894755, "micro_f1": 0.16683119447186576, "seconds": 53.97144689998822, "lappe_skipped": false}

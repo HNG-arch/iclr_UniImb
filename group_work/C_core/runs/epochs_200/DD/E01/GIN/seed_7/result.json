@@ -1,0 +1,13 @@
+{
+  "scenario": "E01",
+  "dataset": "DD",
+  "method": "GIN",
+  "seed": 7,
+  "max_epochs": 200,
+  "stop_epoch": 102,
+  "best_epoch": 4,
+  "macro_f1": 0.27933751008001984,
+  "micro_f1": 0.3044982698961938,
+  "seconds": 48.91383669999777,
+  "lappe_skipped": false
+}

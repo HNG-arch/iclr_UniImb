@@ -1,0 +1,90 @@
+
+2026-12-19T05:04:40.377691 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed eigenvalues and eigenvectors of NCI1...
+Loading precomputed average degrees of NCI1...
+Loading precomputed random walk position encodings for NCI1...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for NCI1:
+Average #Nodes per Graph: 29.87
+Average #Edges per Graph: 32.30
+Node Feature Dimension: 37
+Average Node Degree: 2.16
+Data(x=[122747, 37], y=[4110], adj_t=[4110], eigen_values=[122747], eigen_vectors=[4422013], avg_degree=[4110], pos_enc=[122747, 3])
+tensor([0, 1])
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+E01 GIN-up 4 1 val 0.47368421052631576 best 1
+E01 GIN-up 4 10 val 0.5337827607556017 best 1
+E01 GIN-up 4 20 val 0.550326797385621 best 1
+E01 GIN-up 4 30 val 0.6000136165577342 best 1
+E01 GIN-up 4 40 val 0.5830461100716364 best 1
+E01 GIN-up 4 50 val 0.5445134575569358 best 1
+E01 GIN-up 4 60 val 0.6377104126167866 best 1
+E01 GIN-up 4 70 val 0.6142292490118577 best 1
+E01 GIN-up 4 80 val 0.6294295077623132 best 1
+E01 GIN-up 4 90 val 0.5807298695170245 best 1
+E01 GIN-up 4 100 val 0.5740259740259741 best 1
+E01 GIN-up 4 110 val 0.5970799734671004 best 1
+{"scenario": "E01", "dataset": "NCI1", "method": "GIN-up", "seed": 4, "max_epochs": 200, "stop_epoch": 114, "best_epoch": 1, "macro_f1": 0.11033042330357665, "micro_f1": 0.12322274881516587, "seconds": 186.28713569999672, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+E01 GIN-up 5 1 val 0.5192120274958744 best 1
+E01 GIN-up 5 10 val 0.5410403475230795 best 1
+E01 GIN-up 5 20 val 0.5906937075344721 best 13
+E01 GIN-up 5 30 val 0.44591001439240024 best 13
+E01 GIN-up 5 40 val 0.6163666892088411 best 13
+E01 GIN-up 5 50 val 0.5951978060450461 best 13
+E01 GIN-up 5 60 val 0.5703633078494035 best 13
+E01 GIN-up 5 70 val 0.5771359818982286 best 13
+E01 GIN-up 5 80 val 0.6094399929944394 best 13
+E01 GIN-up 5 90 val 0.6084904662137853 best 13
+E01 GIN-up 5 100 val 0.6216776874912886 best 13
+{"scenario": "E01", "dataset": "NCI1", "method": "GIN-up", "seed": 5, "max_epochs": 200, "stop_epoch": 103, "best_epoch": 13, "macro_f1": 0.376505853662285, "micro_f1": 0.3985781990521327, "seconds": 166.5076218000031, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+E01 GIN-up 6 1 val 0.09090909090909091 best 1
+E01 GIN-up 6 10 val 0.451299360002951 best 6
+E01 GIN-up 6 20 val 0.5825285411320713 best 18
+E01 GIN-up 6 30 val 0.5923569508299922 best 18
+E01 GIN-up 6 40 val 0.4995686154773925 best 37
+E01 GIN-up 6 50 val 0.6301153367631729 best 50
+E01 GIN-up 6 60 val 0.6184453227931488 best 54
+E01 GIN-up 6 70 val 0.6189370859325886 best 54
+E01 GIN-up 6 80 val 0.5854768993672073 best 54
+E01 GIN-up 6 90 val 0.5643800440205429 best 54
+E01 GIN-up 6 100 val 0.5875196692009594 best 54
+E01 GIN-up 6 110 val 0.5833333333333333 best 54
+E01 GIN-up 6 120 val 0.6382788131757415 best 54
+E01 GIN-up 6 130 val 0.5810127887788779 best 54
+{"scenario": "E01", "dataset": "NCI1", "method": "GIN-up", "seed": 6, "max_epochs": 200, "stop_epoch": 134, "best_epoch": 54, "macro_f1": 0.4618344910529739, "micro_f1": 0.5071090047393365, "seconds": 224.47288829999889, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+E01 GIN-up 7 1 val 0.30573823339780787 best 1
+E01 GIN-up 7 10 val 0.6322327558025499 best 10
+E01 GIN-up 7 20 val 0.5823040110749108 best 10
+E01 GIN-up 7 30 val 0.5689760583013377 best 10
+E01 GIN-up 7 40 val 0.5354054068913948 best 10
+E01 GIN-up 7 50 val 0.605858820863632 best 10
+E01 GIN-up 7 60 val 0.5686560596586304 best 10
+E01 GIN-up 7 70 val 0.5739578437874708 best 10
+E01 GIN-up 7 80 val 0.6377703053664672 best 10
+E01 GIN-up 7 90 val 0.6208291203235592 best 10
+E01 GIN-up 7 100 val 0.6325413473374077 best 10
+{"scenario": "E01", "dataset": "NCI1", "method": "GIN-up", "seed": 7, "max_epochs": 200, "stop_epoch": 108, "best_epoch": 10, "macro_f1": 0.42026563202364897, "micro_f1": 0.45308056872037916, "seconds": 178.7604746999932, "lappe_skipped": false}
+Train samples per class: [100, 900]
+Validation samples per class: [100, 900]
+E01 GIN-up 8 1 val 0.4933236433612602 best 1
+E01 GIN-up 8 10 val 0.6237098623853211 best 1
+E01 GIN-up 8 20 val 0.5978532126642413 best 1
+E01 GIN-up 8 30 val 0.6090970581259498 best 1
+E01 GIN-up 8 40 val 0.599686329562342 best 1
+E01 GIN-up 8 50 val 0.6023066215947505 best 1
+E01 GIN-up 8 60 val 0.6306481901761318 best 1
+E01 GIN-up 8 70 val 0.6114606572581656 best 1
+E01 GIN-up 8 80 val 0.5790332234873151 best 1
+E01 GIN-up 8 90 val 0.6037828873649769 best 1
+E01 GIN-up 8 100 val 0.6233878220497169 best 1
+{"scenario": "E01", "dataset": "NCI1", "method": "GIN-up", "seed": 8, "max_epochs": 200, "stop_epoch": 104, "best_epoch": 1, "macro_f1": 0.1230473030796612, "micro_f1": 0.13364928909952606, "seconds": 168.764769100002, "lappe_skipped": false}

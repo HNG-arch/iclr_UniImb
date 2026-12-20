@@ -1,0 +1,108 @@
+
+2026-12-19T03:52:16.530810 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of DD...
+Loading precomputed random walk position encodings for DD...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for DD:
+Average #Nodes per Graph: 284.32
+Average #Edges per Graph: 715.66
+Node Feature Dimension: 89
+Average Node Degree: 5.03
+Data(x=[334925, 89], y=[1178], adj_t=[1178], avg_degree=[1178], pos_enc=[334925, 16])
+tensor([0, 1])
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 4 1 val 0.3333333333333333 best 1
+E02 UniImb 4 10 val 0.3333333333333333 best 8
+E02 UniImb 4 20 val 0.3333333333333333 best 8
+E02 UniImb 4 30 val 0.49225473321858865 best 29
+E02 UniImb 4 40 val 0.35189393939393937 best 36
+E02 UniImb 4 50 val 0.6839285714285714 best 50
+E02 UniImb 4 60 val 0.7128953771289537 best 57
+E02 UniImb 4 70 val 0.7050000000000001 best 68
+E02 UniImb 4 80 val 0.7105339105339106 best 72
+E02 UniImb 4 90 val 0.7088534107402031 best 90
+E02 UniImb 4 100 val 0.7157456748667785 best 90
+E02 UniImb 4 110 val 0.6862378727991376 best 90
+{"scenario": "E02", "dataset": "DD", "method": "UniImb", "seed": 4, "max_epochs": 200, "stop_epoch": 110, "best_epoch": 90, "macro_f1": 0.7583572648610095, "micro_f1": 0.7823779193205945, "seconds": 50.16307450000022, "lappe_skipped": true}
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 5 1 val 0.3333333333333333 best 1
+E02 UniImb 5 10 val 0.3437152391546162 best 4
+E02 UniImb 5 20 val 0.5260325881015536 best 20
+E02 UniImb 5 30 val 0.5203252032520325 best 23
+E02 UniImb 5 40 val 0.6154604016672982 best 34
+E02 UniImb 5 50 val 0.3333333333333333 best 34
+E02 UniImb 5 60 val 0.6606269772792637 best 34
+E02 UniImb 5 70 val 0.6862378727991376 best 34
+E02 UniImb 5 80 val 0.5609302325581396 best 34
+E02 UniImb 5 90 val 0.6091589861751152 best 34
+E02 UniImb 5 100 val 0.46851541111012984 best 34
+{"scenario": "E02", "dataset": "DD", "method": "UniImb", "seed": 5, "max_epochs": 200, "stop_epoch": 109, "best_epoch": 34, "macro_f1": 0.6778221985995887, "micro_f1": 0.6857749469214437, "seconds": 42.53300180000224, "lappe_skipped": true}
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 6 1 val 0.3333333333333333 best 1
+E02 UniImb 6 10 val 0.3333333333333333 best 1
+E02 UniImb 6 20 val 0.3333333333333333 best 16
+E02 UniImb 6 30 val 0.3333333333333333 best 16
+E02 UniImb 6 40 val 0.3333333333333333 best 16
+E02 UniImb 6 50 val 0.36992974238875875 best 47
+E02 UniImb 6 60 val 0.5718777715068935 best 47
+E02 UniImb 6 70 val 0.5978578383641675 best 62
+E02 UniImb 6 80 val 0.7476959374769594 best 72
+E02 UniImb 6 90 val 0.7502007445798964 best 86
+E02 UniImb 6 100 val 0.7461989171549358 best 93
+E02 UniImb 6 110 val 0.7855325336241367 best 93
+E02 UniImb 6 120 val 0.6971618357487923 best 93
+E02 UniImb 6 130 val 0.728735632183908 best 93
+E02 UniImb 6 140 val 0.7366071428571428 best 136
+E02 UniImb 6 150 val 0.7285015818234111 best 136
+E02 UniImb 6 160 val 0.7502007445798964 best 136
+E02 UniImb 6 170 val 0.7570588235294118 best 136
+{"scenario": "E02", "dataset": "DD", "method": "UniImb", "seed": 6, "max_epochs": 200, "stop_epoch": 176, "best_epoch": 136, "macro_f1": 0.7521429286135168, "micro_f1": 0.7738853503184714, "seconds": 73.18797519999498, "lappe_skipped": true}
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 7 1 val 0.35189393939393937 best 1
+E02 UniImb 7 10 val 0.501207729468599 best 2
+E02 UniImb 7 20 val 0.3333333333333333 best 18
+E02 UniImb 7 30 val 0.3655913978494624 best 18
+E02 UniImb 7 40 val 0.3333333333333333 best 18
+E02 UniImb 7 50 val 0.3333333333333333 best 18
+E02 UniImb 7 60 val 0.3333333333333333 best 18
+E02 UniImb 7 70 val 0.3333333333333333 best 63
+E02 UniImb 7 80 val 0.3333333333333333 best 63
+E02 UniImb 7 90 val 0.3437152391546162 best 63
+E02 UniImb 7 100 val 0.6266896750071902 best 63
+E02 UniImb 7 110 val 0.35189393939393937 best 63
+E02 UniImb 7 120 val 0.3218390804597701 best 63
+E02 UniImb 7 130 val 0.3333333333333333 best 63
+E02 UniImb 7 140 val 0.4638104511522233 best 133
+E02 UniImb 7 150 val 0.3333333333333333 best 133
+E02 UniImb 7 160 val 0.3333333333333333 best 133
+E02 UniImb 7 170 val 0.3333333333333333 best 133
+E02 UniImb 7 180 val 0.3333333333333333 best 133
+E02 UniImb 7 190 val 0.3333333333333333 best 133
+E02 UniImb 7 200 val 0.3333333333333333 best 133
+{"scenario": "E02", "dataset": "DD", "method": "UniImb", "seed": 7, "max_epochs": 200, "stop_epoch": 200, "best_epoch": 133, "macro_f1": 0.4838143590435846, "micro_f1": 0.49150743099787686, "seconds": 70.56887329999881, "lappe_skipped": true}
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 8 1 val 0.3333333333333333 best 1
+E02 UniImb 8 10 val 0.32954545454545453 best 2
+E02 UniImb 8 20 val 0.3333333333333333 best 16
+E02 UniImb 8 30 val 0.6374012291483757 best 30
+E02 UniImb 8 40 val 0.5403116531165312 best 30
+E02 UniImb 8 50 val 0.32954545454545453 best 42
+E02 UniImb 8 60 val 0.7031979877829679 best 60
+E02 UniImb 8 70 val 0.6684412895593019 best 60
+E02 UniImb 8 80 val 0.45311942959001783 best 60
+E02 UniImb 8 90 val 0.40453252591980915 best 60
+E02 UniImb 8 100 val 0.6414491624464356 best 60
+{"scenario": "E02", "dataset": "DD", "method": "UniImb", "seed": 8, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 60, "macro_f1": 0.6292141038684818, "micro_f1": 0.6369426751592356, "seconds": 41.35018409999611, "lappe_skipped": true}

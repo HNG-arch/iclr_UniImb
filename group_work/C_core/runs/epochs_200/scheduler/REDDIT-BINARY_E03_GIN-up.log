@@ -1,0 +1,87 @@
+
+2026-12-19T07:31:19.466236 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of REDDIT-BINARY...
+Loading precomputed random walk position encodings for REDDIT-BINARY...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for REDDIT-BINARY:
+Average #Nodes per Graph: 429.63
+Average #Edges per Graph: 497.75
+Node Feature Dimension: 1
+Average Node Degree: 2.32
+Data(y=[2000], num_nodes=859254, adj_t=[2000], x=[859254, 1], avg_degree=[2000], pos_enc=[859254, 3])
+tensor([0, 1])
+Train samples per class: [20, 180]
+Validation samples per class: [20, 180]
+E03 GIN-up 4 1 val 0.09090909090909091 best 1
+E03 GIN-up 4 10 val 0.5463618218109236 best 6
+E03 GIN-up 4 20 val 0.09090909090909091 best 13
+E03 GIN-up 4 30 val 0.6297819827231592 best 13
+E03 GIN-up 4 40 val 0.45199157797582995 best 13
+E03 GIN-up 4 50 val 0.578125 best 13
+E03 GIN-up 4 60 val 0.5018758472839623 best 13
+E03 GIN-up 4 70 val 0.13237543569297122 best 13
+E03 GIN-up 4 80 val 0.6709173179761415 best 80
+E03 GIN-up 4 90 val 0.578125 best 80
+E03 GIN-up 4 100 val 0.4554512802687985 best 80
+{"scenario": "E03", "dataset": "REDDIT-BINARY", "method": "GIN-up", "seed": 4, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 80, "macro_f1": 0.5670254682270703, "micro_f1": 0.585, "seconds": 42.17790960000275, "lappe_skipped": false}
+Train samples per class: [20, 180]
+Validation samples per class: [20, 180]
+E03 GIN-up 5 1 val 0.5225530845583616 best 1
+E03 GIN-up 5 10 val 0.12571600844136266 best 5
+E03 GIN-up 5 20 val 0.12005028284098052 best 17
+E03 GIN-up 5 30 val 0.45790463546852533 best 17
+E03 GIN-up 5 40 val 0.48299632352941174 best 17
+E03 GIN-up 5 50 val 0.5683122847301951 best 17
+E03 GIN-up 5 60 val 0.6107377621093607 best 17
+E03 GIN-up 5 70 val 0.42084942084942084 best 65
+E03 GIN-up 5 80 val 0.40197401497711094 best 76
+E03 GIN-up 5 90 val 0.6633593196314671 best 76
+E03 GIN-up 5 100 val 0.6088054340481525 best 76
+{"scenario": "E03", "dataset": "REDDIT-BINARY", "method": "GIN-up", "seed": 5, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 76, "macro_f1": 0.4259955389870693, "micro_f1": 0.4825, "seconds": 40.97578529999737, "lappe_skipped": false}
+Train samples per class: [20, 180]
+Validation samples per class: [20, 180]
+E03 GIN-up 6 1 val 0.09090909090909091 best 1
+E03 GIN-up 6 10 val 0.09090909090909091 best 9
+E03 GIN-up 6 20 val 0.09090909090909091 best 12
+E03 GIN-up 6 30 val 0.09090909090909091 best 12
+E03 GIN-up 6 40 val 0.3567797489366117 best 12
+E03 GIN-up 6 50 val 0.569742426885284 best 12
+E03 GIN-up 6 60 val 0.47368421052631576 best 12
+E03 GIN-up 6 70 val 0.5824121837386391 best 12
+E03 GIN-up 6 80 val 0.5804614923584057 best 12
+E03 GIN-up 6 90 val 0.47619047619047616 best 12
+E03 GIN-up 6 100 val 0.29991883116883117 best 12
+E03 GIN-up 6 110 val 0.4692770373864843 best 12
+E03 GIN-up 6 120 val 0.47368421052631576 best 120
+{"scenario": "E03", "dataset": "REDDIT-BINARY", "method": "GIN-up", "seed": 6, "max_epochs": 200, "stop_epoch": 121, "best_epoch": 120, "macro_f1": 0.305299439975947, "micro_f1": 0.410625, "seconds": 49.88292029999866, "lappe_skipped": false}
+Train samples per class: [20, 180]
+Validation samples per class: [20, 180]
+E03 GIN-up 7 1 val 0.13132986869523738 best 1
+E03 GIN-up 7 10 val 0.5396654902562529 best 4
+E03 GIN-up 7 20 val 0.3723192802594414 best 4
+E03 GIN-up 7 30 val 0.5775729646697388 best 30
+E03 GIN-up 7 40 val 0.559620596205962 best 38
+E03 GIN-up 7 50 val 0.24812030075187969 best 38
+E03 GIN-up 7 60 val 0.6059514912697873 best 38
+E03 GIN-up 7 70 val 0.26529790660225444 best 38
+E03 GIN-up 7 80 val 0.40640124067488437 best 38
+E03 GIN-up 7 90 val 0.569742426885284 best 38
+E03 GIN-up 7 100 val 0.3409535578210277 best 38
+{"scenario": "E03", "dataset": "REDDIT-BINARY", "method": "GIN-up", "seed": 7, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 38, "macro_f1": 0.4969689368284627, "micro_f1": 0.53, "seconds": 40.98266870000225, "lappe_skipped": false}
+Train samples per class: [20, 180]
+Validation samples per class: [20, 180]
+E03 GIN-up 8 1 val 0.518999518999519 best 1
+E03 GIN-up 8 10 val 0.10273213025506604 best 9
+E03 GIN-up 8 20 val 0.6318453750575241 best 17
+E03 GIN-up 8 30 val 0.32887625195317505 best 27
+E03 GIN-up 8 40 val 0.3876042656530461 best 27
+E03 GIN-up 8 50 val 0.6922348484848485 best 27
+E03 GIN-up 8 60 val 0.2828282828282828 best 27
+E03 GIN-up 8 70 val 0.6709173179761415 best 70
+E03 GIN-up 8 80 val 0.3207180980106744 best 70
+E03 GIN-up 8 90 val 0.30412698412698413 best 70
+E03 GIN-up 8 100 val 0.4613399169565705 best 70
+{"scenario": "E03", "dataset": "REDDIT-BINARY", "method": "GIN-up", "seed": 8, "max_epochs": 200, "stop_epoch": 106, "best_epoch": 70, "macro_f1": 0.5360383524104155, "micro_f1": 0.55875, "seconds": 43.86765949999972, "lappe_skipped": false}

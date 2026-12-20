@@ -1,0 +1,100 @@
+
+2026-12-19T04:07:57.826981 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of DD...
+Loading precomputed random walk position encodings for DD...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for DD:
+Average #Nodes per Graph: 284.32
+Average #Edges per Graph: 715.66
+Node Feature Dimension: 89
+Average Node Degree: 5.03
+Data(x=[334925, 89], y=[1178], adj_t=[1178], avg_degree=[1178], pos_enc=[334925, 16])
+tensor([0, 1])
+Train samples per class: [11, 106]
+Validation samples per class: [11, 106]
+E03 GIN-up 4 1 val 0.47297297297297297 best 1
+E03 GIN-up 4 10 val 0.44019138755980863 best 2
+E03 GIN-up 4 20 val 0.4009557401297076 best 2
+E03 GIN-up 4 30 val 0.43447905477980664 best 2
+E03 GIN-up 4 40 val 0.4207920792079208 best 2
+E03 GIN-up 4 50 val 0.4892857142857143 best 2
+E03 GIN-up 4 60 val 0.417910447761194 best 2
+E03 GIN-up 4 70 val 0.4892857142857143 best 2
+E03 GIN-up 4 80 val 0.4849760765550239 best 2
+E03 GIN-up 4 90 val 0.4647058823529412 best 2
+E03 GIN-up 4 100 val 0.4657534246575342 best 2
+E03 GIN-up 4 110 val 0.5242613174301979 best 2
+{"scenario": "E03", "dataset": "DD", "method": "GIN-up", "seed": 4, "max_epochs": 200, "stop_epoch": 118, "best_epoch": 2, "macro_f1": 0.26441558441558444, "micro_f1": 0.3135593220338983, "seconds": 36.62440609999612, "lappe_skipped": false}
+Train samples per class: [11, 106]
+Validation samples per class: [11, 106]
+E03 GIN-up 5 1 val 0.47533632286995514 best 1
+E03 GIN-up 5 10 val 0.5520361990950227 best 1
+E03 GIN-up 5 20 val 0.463302752293578 best 1
+E03 GIN-up 5 30 val 0.47533632286995514 best 1
+E03 GIN-up 5 40 val 0.5242613174301979 best 1
+E03 GIN-up 5 50 val 0.4849760765550239 best 1
+E03 GIN-up 5 60 val 0.47297297297297297 best 1
+E03 GIN-up 5 70 val 0.5441558441558442 best 1
+E03 GIN-up 5 80 val 0.5441558441558442 best 1
+E03 GIN-up 5 90 val 0.5876931417728382 best 1
+E03 GIN-up 5 100 val 0.5130966952264382 best 1
+E03 GIN-up 5 110 val 0.5303899082568808 best 1
+E03 GIN-up 5 120 val 0.4657534246575342 best 1
+E03 GIN-up 5 130 val 0.4681818181818182 best 1
+E03 GIN-up 5 140 val 0.5526470588235294 best 1
+E03 GIN-up 5 150 val 0.4937152276942097 best 1
+E03 GIN-up 5 160 val 0.5185185185185185 best 1
+E03 GIN-up 5 170 val 0.5130966952264382 best 1
+E03 GIN-up 5 180 val 0.5185185185185185 best 1
+E03 GIN-up 5 190 val 0.536986301369863 best 1
+E03 GIN-up 5 200 val 0.5441558441558442 best 194
+{"scenario": "E03", "dataset": "DD", "method": "GIN-up", "seed": 5, "max_epochs": 200, "stop_epoch": 200, "best_epoch": 194, "macro_f1": 0.392145622470645, "micro_f1": 0.4014830508474576, "seconds": 57.97100550000323, "lappe_skipped": false}
+Train samples per class: [11, 106]
+Validation samples per class: [11, 106]
+E03 GIN-up 6 1 val 0.0859375 best 1
+E03 GIN-up 6 10 val 0.5282258064516129 best 10
+E03 GIN-up 6 20 val 0.5345040471944025 best 11
+E03 GIN-up 6 30 val 0.49828473413379076 best 11
+E03 GIN-up 6 40 val 0.607645875251509 best 11
+E03 GIN-up 6 50 val 0.5066964285714286 best 11
+E03 GIN-up 6 60 val 0.4681818181818182 best 11
+E03 GIN-up 6 70 val 0.43478260869565216 best 11
+E03 GIN-up 6 80 val 0.463302752293578 best 11
+E03 GIN-up 6 90 val 0.463302752293578 best 11
+E03 GIN-up 6 100 val 0.463302752293578 best 11
+{"scenario": "E03", "dataset": "DD", "method": "GIN-up", "seed": 6, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 11, "macro_f1": 0.40917666685152343, "micro_f1": 0.4141949152542373, "seconds": 31.07912629999919, "lappe_skipped": false}
+Train samples per class: [11, 106]
+Validation samples per class: [11, 106]
+E03 GIN-up 7 1 val 0.536986301369863 best 1
+E03 GIN-up 7 10 val 0.5303899082568808 best 1
+E03 GIN-up 7 20 val 0.5130966952264382 best 1
+E03 GIN-up 7 30 val 0.540009250693802 best 1
+E03 GIN-up 7 40 val 0.44285714285714284 best 1
+E03 GIN-up 7 50 val 0.47297297297297297 best 1
+E03 GIN-up 7 60 val 0.5901504224191222 best 1
+E03 GIN-up 7 70 val 0.5242613174301979 best 1
+E03 GIN-up 7 80 val 0.4615384615384615 best 1
+E03 GIN-up 7 90 val 0.45318860244233383 best 1
+E03 GIN-up 7 100 val 0.463302752293578 best 1
+E03 GIN-up 7 110 val 0.4681818181818182 best 1
+{"scenario": "E03", "dataset": "DD", "method": "GIN-up", "seed": 7, "max_epochs": 200, "stop_epoch": 117, "best_epoch": 1, "macro_f1": 0.23561080229351775, "micro_f1": 0.2944915254237288, "seconds": 33.914242200000444, "lappe_skipped": false}
+Train samples per class: [11, 106]
+Validation samples per class: [11, 106]
+E03 GIN-up 8 1 val 0.47533632286995514 best 1
+E03 GIN-up 8 10 val 0.4681818181818182 best 1
+E03 GIN-up 8 20 val 0.4776785714285714 best 1
+E03 GIN-up 8 30 val 0.5030181086519114 best 1
+E03 GIN-up 8 40 val 0.5131761442441054 best 1
+E03 GIN-up 8 50 val 0.49230769230769234 best 1
+E03 GIN-up 8 60 val 0.44549763033175355 best 1
+E03 GIN-up 8 70 val 0.4980136659780709 best 1
+E03 GIN-up 8 80 val 0.5745454545454545 best 1
+E03 GIN-up 8 90 val 0.49663541092112523 best 1
+E03 GIN-up 8 100 val 0.4583333333333333 best 1
+E03 GIN-up 8 110 val 0.4657534246575342 best 1
+E03 GIN-up 8 120 val 0.4807692307692307 best 1
+E03 GIN-up 8 130 val 0.5245316681534344 best 1
+{"scenario": "E03", "dataset": "DD", "method": "GIN-up", "seed": 8, "max_epochs": 200, "stop_epoch": 134, "best_epoch": 1, "macro_f1": 0.22559474979491387, "micro_f1": 0.2913135593220339, "seconds": 39.18174739999813, "lappe_skipped": false}

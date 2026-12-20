@@ -1,8 +1,25 @@
-﻿# C 核心复现实验 — PROTEINS
+﻿# C 核心复现实验
 
 本目录对应原论文 Table 2（E01 类别不平衡）、Table 3（E02 拓扑不平衡）、Figure 3（E03 混合不平衡）。
-第一阶段仅处理 PROTEINS。运行日志的 result.json 是完成标记；epochs.csv 是逐轮验证记录；split.json 保留训练、验证、测试索引及原始类别计数。
+第一阶段仅处理 PROTEINS，后续扩展至全部六个数据集。运行日志的 result.json 是完成标记；epochs.csv 是逐轮验证记录；split.json 保留训练、验证、测试索引及原始类别计数。
 论文对照值来自 ICLR 2026 正式版第 7–9 页，Figure 3 未报告标准差，因此其对照 CSV 留空。
+
+## 最新结果（2026-12-20）
+
+| 训练上限 | 配置数 | 随机种子 | 完成训练 |
+|---:|---:|---:|---:|
+| 50 轮 | 48 | 3 | 144 |
+| 200 轮 | 48 | 8 | 384 |
+| 1000 轮（UniImb） | 18 | 10–11 | 193 |
+
+合计 721 次有效训练。1000 轮主模型全部 18 组已完成前 10 个种子，其中 13 组完成第 11 个种子。
+
+- [1000 轮主模型实验报告](C六数据集1000轮主模型实验结果说明.md)
+- [1000 轮汇总](runs/epochs_1000/all_datasets/summary.csv) 和 [200 / 1000 轮同种子对照](runs/epochs_1000/all_datasets/paired_200_1000.csv)
+- [200 轮八种子实验报告](C六数据集200轮8种子实验结果说明.md)
+- [200 轮八种子汇总](runs/epochs_200/all_datasets/summary.csv)
+
+50/200 轮的历史预算对照 `budget_comparison.csv` 固定使用种子 1–3。
 
 ## 实验配置
 
@@ -14,7 +31,7 @@
 - 采用官方脚本的 PROTEINS 显存配置 memory_error=True（跳过 LapPE）。E02/E03 使用 TopK_1=32，E01 使用 TopK_1=16。论文表 13 E02 的 TopK_1 为 24，官方脚本为 32，本复现遵循可执行脚本。
 - 官方脚本对 E01/E03 的训练与验证集合执行上采样。GIN 对照为 PyG 五层 GIN、图级 sum pooling 与线性分类器的本地实现。GIN 的验证使用原始验证集，GIN-up 仅对训练集上采样。
 - 数据划分按每个种子生成，并验证互斥、全覆盖及两类均存在。原文未公开其精确样本索引，故实际拓扑比率和结果可能存在差异。
-- 当前方案使用 3 个种子（1、2、3），原论文采用 20 次。不同训练轮次预算的结果放在不同目录。
+- 第一阶段使用 3 个种子（1、2、3），后续增加至 8–11 个，原论文采用 20 次。不同训练轮次预算的结果放在不同目录。
 
 ## 本地运行
 
@@ -86,3 +103,62 @@
     .venv/Scripts/python.exe group_work/C_core/compare_budgets.py
 
 执行脚本会自动跳过已有 result.json 的完整运行记录。完整 200 轮分析见 C六数据集200轮实验结果说明.md；同一数据划分与种子下的训练预算对比见 C成员200轮补充实验说明.md。原始 50/200 轮实验配置、日志与统计结果均保留。
+
+## 自动调度（1000 轮上限、20 个种子）
+
+`schedule_core.py` 默认连续执行 6 个数据集、3 个场景、UniImb 主模型、种子 1–20，共 360 次训练。已有完整结果会自动跳过，失败批次中的未完种子会单独重试，其他配置继续运行。重启脚本可从已完成实验之后继续；中断中的单个训练需要从头跑，已完成的训练会保留。结果仍采用现有目录结构，调度日志在 `runs/epochs_1000/scheduler/`。没有网络 API 或 AI 调用。默认每批最多五个种子，可用 `--batch-seeds 1` 缩短暂停等待时间。
+
+Windows（仓库根目录，使用现有 `.venv`）：
+
+```powershell
+New-Item -ItemType Directory -Force group_work/C_core/runs/epochs_1000/scheduler | Out-Null
+Start-Process -FilePath "$PWD/.venv/Scripts/python.exe" -ArgumentList '-u group_work/C_core/schedule_core.py --gpus 0' -WorkingDirectory "$PWD" -WindowStyle Hidden -RedirectStandardOutput group_work/C_core/runs/epochs_1000/scheduler/launcher.log -RedirectStandardError group_work/C_core/runs/epochs_1000/scheduler/launcher.err.log
+.venv/Scripts/python.exe group_work/C_core/schedule_core.py --status
+```
+
+Linux 云服务器（先安装 README 对应的 CUDA、PyTorch、PyG 和依赖，并准备原始数据）：
+
+```bash
+mkdir -p group_work/C_core/runs/epochs_1000/scheduler
+nohup python -u group_work/C_core/schedule_core.py --gpus 0 1 > group_work/C_core/runs/epochs_1000/scheduler/launcher.log 2>&1 </dev/null &
+python group_work/C_core/schedule_core.py --status
+```
+
+单卡服务器用 `--gpus 0`。多卡以数据集为单位分配独立训练任务，每个数据集同时仅由一张卡处理，避免争用预处理缓存；可用 `--dry-run` 查看计划。若要执行已有三种算法的 960 次配置，用 `--methods UniImb GIN GIN-up`，查询状态时传入相同选项。
+
+如需暂停，在 `runs/epochs_1000/scheduler/` 创建空文件 `STOP`。本批训练结束后程序暂停启动新任务，保留已完成结果并生成当前汇总。删除该文件后重复启动命令即可恢复。机器须保持在线，系统休眠或关机时无法继续计算。
+
+## 优先补齐 200 轮、5 个种子
+
+`run_200_first.py` 在单卡上暂停已启动的 1000 轮主模型任务，等待当前种子批次结束，然后以 200 轮上限运行 6 数据集、3 场景、UniImb / GIN / GIN-up 的全部 48 个配置（E02 不含 GIN-up）、种子 1–5。已有种子 1–3 的 144 次完整记录自动跳过，新增 96 次。完成后 `runs/epochs_200/all_datasets/` 中将生成包含 240 次实验的汇总文件。传入 `--resume-1000` 则在这一批完成后恢复原有 1000 轮计划。
+
+```powershell
+.venv/Scripts/python.exe -u group_work/C_core/run_200_first.py --gpu 0 --resume-1000
+.venv/Scripts/python.exe group_work/C_core/schedule_core.py --epochs 200 --seeds 1 2 3 4 5 --methods UniImb GIN GIN-up --status
+```
+
+若希望在原有 144 次训练基础上继续增加至 8 个种子，共 384 次训练，新增 240 次，可运行以下命令。当前 1000 轮批次结束后，将依次补齐 200 轮的种子 1–8，之后保持 1000 轮任务暂停。
+
+```powershell
+.venv/Scripts/python.exe -u group_work/C_core/run_200_first.py --gpu 0 --seed-count 8
+.venv/Scripts/python.exe group_work/C_core/schedule_core.py --epochs 200 --seeds 1 2 3 4 5 6 7 8 --methods UniImb GIN GIN-up --status
+```
+
+## 1000 轮优先复现与同种子对照
+
+`run_1000_followup.py` 优先补跑 200 轮结果中差距明显的 D&D E03、NCI1 E01/E02（种子 1–8），随后补齐所有场景的前 8 个种子，最后扩大至 20 个种子，共 360 次 UniImb 主模型训练。已完成的 1000 轮结果会跳过。每个阶段结束更新 `runs/epochs_1000/all_datasets/paired_200_1000.csv`，仅纳入划分完全相同的共同种子，比较 Macro-F1 和 Micro-F1 的均值、标准差与原论文数值。
+
+```powershell
+.venv/Scripts/python.exe -u group_work/C_core/run_1000_followup.py --gpu 0 --resume
+.venv/Scripts/python.exe group_work/C_core/schedule_core.py --epochs 1000 --status
+```
+
+若只需要几小时的重点复现，可使用 `--short --wait --resume --max-hours 3.5`。该计划补跑 D&D E03 的 8 个种子和 NCI1 E01/E02 各 4 个种子。达到时间预算后，等待当前单个种子训练结束便暂停。
+
+继续补跑其他与论文差距较大的场景可使用 `--additional --resume --max-hours 3.5`。按顺序执行 IMDB-MULTI E03、COLLAB E03、PROTEINS E03、REDDIT-BINARY E01、COLLAB E02、DD E02、IMDB-MULTI E01，每组最多 4 个种子。到达时间预算后完成正在运行的种子并暂停。
+
+`--remaining --resume --max-hours 3.5` 用于补齐此前未完成 1000 轮实验的 7 个场景。先覆盖每组种子 1–2，再补齐种子 3–4，新增最多 28 次训练。所有阶段使用相同的官方模型设置与已有 200 轮种子进行对照。
+
+`--balanced-eight --resume --max-hours 5.5` 在全部 18 个场景已经有 1000 轮结果的基础上，优先统一补到 6、7、8 个种子。每次只启动一个种子，达到时间预算后完成当前种子并暂停。已有有效结果立即跳过，阶段结束更新同种子对照表。
+
+`--extend-eleven --resume --max-hours 4.5` 首先确认并补齐全部 18 个场景的前 8 个种子。前 8 个种子齐全后开始计算新增 4.5 小时预算，依次补到 9、10、11 个种子，到时完成当前种子便暂停。已完成的额外种子继续保留。

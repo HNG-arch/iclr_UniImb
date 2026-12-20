@@ -1,0 +1,8 @@
+Completed 0/360; remaining 360. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+Visible CUDA GPUs: 1
+GPU 0: PROTEINS_E01_UniImb seeds=[1, 2, 3, 4, 5] -> PROTEINS_E01_UniImb.log
+Completed 5/360; remaining 355. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: PROTEINS_E01_UniImb seeds=[6, 7, 8, 9, 10] -> PROTEINS_E01_UniImb.log
+Completed 10/360; remaining 350. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+Completed 10/360; remaining 350. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000\all_datasets\summary.csv

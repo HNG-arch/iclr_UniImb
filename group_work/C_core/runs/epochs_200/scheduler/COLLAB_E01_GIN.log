@@ -1,0 +1,92 @@
+
+2026-12-19T08:15:46.662379 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN 4 1 val 0.16666666666666666 best 1
+E01 GIN 4 10 val 0.3552373094452303 best 9
+E01 GIN 4 20 val 0.3318837839541186 best 16
+E01 GIN 4 30 val 0.32918638993405347 best 16
+E01 GIN 4 40 val 0.343519901329232 best 16
+E01 GIN 4 50 val 0.36108682559110955 best 16
+E01 GIN 4 60 val 0.31817716333845364 best 16
+E01 GIN 4 70 val 0.35116100895803865 best 16
+E01 GIN 4 80 val 0.295032687982174 best 16
+E01 GIN 4 90 val 0.34505712866368604 best 16
+E01 GIN 4 100 val 0.35616050323311654 best 16
+E01 GIN 4 110 val 0.3398492934380684 best 16
+E01 GIN 4 120 val 0.3476311833309805 best 16
+E01 GIN 4 130 val 0.36511822191136756 best 16
+E01 GIN 4 140 val 0.35272099546151897 best 16
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN", "seed": 4, "max_epochs": 200, "stop_epoch": 148, "best_epoch": 16, "macro_f1": 0.3779285194599405, "micro_f1": 0.5416285452881976, "seconds": 212.29918340000586, "lappe_skipped": false}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN 5 1 val 0.27659391832442753 best 1
+E01 GIN 5 10 val 0.32031793343268755 best 7
+E01 GIN 5 20 val 0.3009668191025079 best 7
+E01 GIN 5 30 val 0.38010043942247335 best 29
+E01 GIN 5 40 val 0.3038959349593496 best 29
+E01 GIN 5 50 val 0.36021410849987306 best 29
+E01 GIN 5 60 val 0.27659391832442753 best 29
+E01 GIN 5 70 val 0.27659391832442753 best 29
+E01 GIN 5 80 val 0.27659391832442753 best 29
+E01 GIN 5 90 val 0.27659391832442753 best 29
+E01 GIN 5 100 val 0.27659391832442753 best 29
+E01 GIN 5 110 val 0.27659391832442753 best 29
+E01 GIN 5 120 val 0.35272099546151897 best 29
+E01 GIN 5 130 val 0.36021410849987306 best 29
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN", "seed": 5, "max_epochs": 200, "stop_epoch": 131, "best_epoch": 29, "macro_f1": 0.367163095914045, "micro_f1": 0.531869472400122, "seconds": 185.74258689999988, "lappe_skipped": false}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN 6 1 val 0.260447306682835 best 1
+E01 GIN 6 10 val 0.32918638993405347 best 10
+E01 GIN 6 20 val 0.260447306682835 best 18
+E01 GIN 6 30 val 0.23890781183908816 best 28
+E01 GIN 6 40 val 0.34650535866920906 best 28
+E01 GIN 6 50 val 0.32096307809313807 best 28
+E01 GIN 6 60 val 0.342463262311703 best 28
+E01 GIN 6 70 val 0.2797357946875593 best 28
+E01 GIN 6 80 val 0.25046757112002827 best 28
+E01 GIN 6 90 val 0.2537756536716495 best 28
+E01 GIN 6 100 val 0.32918638993405347 best 28
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN", "seed": 6, "max_epochs": 200, "stop_epoch": 104, "best_epoch": 28, "macro_f1": 0.3724656153354719, "micro_f1": 0.5336992985666361, "seconds": 154.06850799999665, "lappe_skipped": false}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN 7 1 val 0.3398492934380684 best 1
+E01 GIN 7 10 val 0.2920268820181024 best 2
+E01 GIN 7 20 val 0.2637365029606409 best 13
+E01 GIN 7 30 val 0.37147937819078763 best 13
+E01 GIN 7 40 val 0.34505712866368604 best 13
+E01 GIN 7 50 val 0.27659391832442753 best 13
+E01 GIN 7 60 val 0.2637365029606409 best 13
+E01 GIN 7 70 val 0.3096774193548387 best 64
+E01 GIN 7 80 val 0.31817716333845364 best 64
+E01 GIN 7 90 val 0.31536827722945193 best 64
+E01 GIN 7 100 val 0.2797357946875593 best 64
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN", "seed": 7, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 64, "macro_f1": 0.35006201792901975, "micro_f1": 0.5169258920402562, "seconds": 145.49145780000254, "lappe_skipped": false}
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN 8 1 val 0.27659391832442753 best 1
+E01 GIN 8 10 val 0.27659391832442753 best 8
+E01 GIN 8 20 val 0.2797357946875593 best 19
+E01 GIN 8 30 val 0.36021410849987306 best 27
+E01 GIN 8 40 val 0.3552373094452303 best 32
+E01 GIN 8 50 val 0.3875617299170829 best 47
+E01 GIN 8 60 val 0.3794145203541177 best 47
+E01 GIN 8 70 val 0.3675436620673453 best 47
+E01 GIN 8 80 val 0.3675436620673453 best 47
+E01 GIN 8 90 val 0.3626751216993836 best 47
+E01 GIN 8 100 val 0.35272099546151897 best 47
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN", "seed": 8, "max_epochs": 200, "stop_epoch": 109, "best_epoch": 47, "macro_f1": 0.36954425875847635, "micro_f1": 0.5340042695943885, "seconds": 174.9502863999951, "lappe_skipped": false}

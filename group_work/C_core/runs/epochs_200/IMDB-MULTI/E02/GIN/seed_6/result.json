@@ -1,0 +1,13 @@
+{
+  "scenario": "E02",
+  "dataset": "IMDB-MULTI",
+  "method": "GIN",
+  "seed": 6,
+  "max_epochs": 200,
+  "stop_epoch": 118,
+  "best_epoch": 84,
+  "macro_f1": 0.4486912941682745,
+  "micro_f1": 0.45166666666666666,
+  "seconds": 40.67791510000825,
+  "lappe_skipped": false
+}

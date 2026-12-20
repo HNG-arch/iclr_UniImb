@@ -1,0 +1,4 @@
+__pycache__/
+runs/epochs_*/scheduler/STOP
+runs/epochs_*/scheduler/*.lock
+runs/**/*.tmp

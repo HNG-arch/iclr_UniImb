@@ -1,0 +1,14 @@
+PLAN: DD E03
+PLAN: NCI1 E01/E02
+PLAN: All configurations, first eight seeds
+PLAN: All configurations, twenty seeds
+Paired comparison updated: 1/18 configurations. C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000\all_datasets\paired_200_1000.csv
+START: DD E03
+Completed 0/8; remaining 8. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+Visible CUDA GPUs: 1
+GPU 0: DD_E03_UniImb seeds=[1, 2] -> DD_E03_UniImb.log
+Completed 2/8; remaining 6. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+Completed 2/8; remaining 6. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000\all_datasets\summary.csv
+Paired comparison updated: 2/18 configurations. C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000\all_datasets\paired_200_1000.csv
+Paused. Completed runs retained.

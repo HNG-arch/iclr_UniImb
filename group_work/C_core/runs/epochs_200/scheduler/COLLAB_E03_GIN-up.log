@@ -1,0 +1,85 @@
+
+2026-12-19T09:48:02.656071 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 32])
+tensor([0, 1, 2])
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+E03 GIN-up 4 1 val 0.1922094024646475 best 1
+E03 GIN-up 4 10 val 0.07986361400016019 best 4
+E03 GIN-up 4 20 val 0.39859976662777125 best 4
+E03 GIN-up 4 30 val 0.330956466356176 best 4
+E03 GIN-up 4 40 val 0.31059446800807505 best 33
+E03 GIN-up 4 50 val 0.23776512314290535 best 33
+E03 GIN-up 4 60 val 0.24779385044285704 best 33
+E03 GIN-up 4 70 val 0.28064024706710555 best 33
+E03 GIN-up 4 80 val 0.2908670592545255 best 33
+E03 GIN-up 4 90 val 0.3544700838967816 best 33
+E03 GIN-up 4 100 val 0.27424039765882163 best 33
+{"scenario": "E03", "dataset": "COLLAB", "method": "GIN-up", "seed": 4, "max_epochs": 200, "stop_epoch": 105, "best_epoch": 33, "macro_f1": 0.3913475280381755, "micro_f1": 0.5512820512820513, "seconds": 133.85227999999188, "lappe_skipped": false}
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+E03 GIN-up 5 1 val 0.20898870631274988 best 1
+E03 GIN-up 5 10 val 0.38477398129296864 best 9
+E03 GIN-up 5 20 val 0.07946428571428572 best 9
+E03 GIN-up 5 30 val 0.18341811269420671 best 9
+E03 GIN-up 5 40 val 0.3688277720535785 best 9
+E03 GIN-up 5 50 val 0.28642189328578666 best 9
+E03 GIN-up 5 60 val 0.17779969199602333 best 9
+E03 GIN-up 5 70 val 0.34951398053791816 best 9
+E03 GIN-up 5 80 val 0.29770528896207593 best 9
+E03 GIN-up 5 90 val 0.2852417186565726 best 9
+E03 GIN-up 5 100 val 0.1526272568137322 best 9
+{"scenario": "E03", "dataset": "COLLAB", "method": "GIN-up", "seed": 5, "max_epochs": 200, "stop_epoch": 104, "best_epoch": 9, "macro_f1": 0.5972085850448641, "micro_f1": 0.6033333333333334, "seconds": 129.59896120001213, "lappe_skipped": false}
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+E03 GIN-up 6 1 val 0.3203470279319168 best 1
+E03 GIN-up 6 10 val 0.08350332520689256 best 9
+E03 GIN-up 6 20 val 0.08482225087493094 best 15
+E03 GIN-up 6 30 val 0.1929392446633826 best 15
+E03 GIN-up 6 40 val 0.19555131545746698 best 15
+E03 GIN-up 6 50 val 0.4667338273895651 best 15
+E03 GIN-up 6 60 val 0.2501614434947768 best 15
+E03 GIN-up 6 70 val 0.377669317242244 best 15
+E03 GIN-up 6 80 val 0.378921986336435 best 15
+E03 GIN-up 6 90 val 0.3973871753652006 best 15
+E03 GIN-up 6 100 val 0.26084367657369795 best 15
+{"scenario": "E03", "dataset": "COLLAB", "method": "GIN-up", "seed": 6, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 15, "macro_f1": 0.5665903168732059, "micro_f1": 0.6164102564102564, "seconds": 128.00022279999394, "lappe_skipped": false}
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+E03 GIN-up 7 1 val 0.2127348546336639 best 1
+E03 GIN-up 7 10 val 0.44834815279820855 best 10
+E03 GIN-up 7 20 val 0.36365552861810896 best 14
+E03 GIN-up 7 30 val 0.3888013021729479 best 14
+E03 GIN-up 7 40 val 0.2532399006953316 best 14
+E03 GIN-up 7 50 val 0.37878787878787873 best 14
+E03 GIN-up 7 60 val 0.410736823780302 best 14
+E03 GIN-up 7 70 val 0.3822482188825764 best 14
+E03 GIN-up 7 80 val 0.33142300194931773 best 14
+E03 GIN-up 7 90 val 0.2698661133343214 best 14
+E03 GIN-up 7 100 val 0.29491942175914426 best 14
+{"scenario": "E03", "dataset": "COLLAB", "method": "GIN-up", "seed": 7, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 14, "macro_f1": 0.594077764814935, "micro_f1": 0.6202564102564102, "seconds": 128.23440269999264, "lappe_skipped": false}
+Train samples per class: [500, 5, 45]
+Validation samples per class: [500, 5, 45]
+E03 GIN-up 8 1 val 0.21252142745831382 best 1
+E03 GIN-up 8 10 val 0.16356926232277502 best 8
+E03 GIN-up 8 20 val 0.3617766838759042 best 14
+E03 GIN-up 8 30 val 0.30235662093981214 best 14
+E03 GIN-up 8 40 val 0.3837814901183798 best 39
+E03 GIN-up 8 50 val 0.4014555657446879 best 39
+E03 GIN-up 8 60 val 0.3344429866527492 best 39
+E03 GIN-up 8 70 val 0.37079124579124584 best 39
+E03 GIN-up 8 80 val 0.3948045572706684 best 39
+E03 GIN-up 8 90 val 0.3310805441282994 best 39
+E03 GIN-up 8 100 val 0.28204999198726904 best 39
+{"scenario": "E03", "dataset": "COLLAB", "method": "GIN-up", "seed": 8, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 39, "macro_f1": 0.6102328882218108, "micro_f1": 0.6269230769230769, "seconds": 131.89224110000941, "lappe_skipped": false}

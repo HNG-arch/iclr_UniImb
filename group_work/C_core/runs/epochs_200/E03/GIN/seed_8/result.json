@@ -1,0 +1,13 @@
+{
+  "scenario": "E03",
+  "dataset": "PROTEINS",
+  "method": "GIN",
+  "seed": 8,
+  "max_epochs": 200,
+  "stop_epoch": 105,
+  "best_epoch": 28,
+  "macro_f1": 0.47457585364313964,
+  "micro_f1": 0.5701459034792368,
+  "seconds": 28.31365260000166,
+  "lappe_skipped": false
+}

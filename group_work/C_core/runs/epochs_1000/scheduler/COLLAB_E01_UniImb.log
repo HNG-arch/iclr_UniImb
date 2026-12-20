@@ -1,0 +1,792 @@
+
+2026-12-19T21:39:33.316255 GPU 0 seeds=[1]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 1 1 val 0.6871955056148971 best 1
+E01 UniImb 1 10 val 0.6913710954699894 best 2
+E01 UniImb 1 20 val 0.7015372252357102 best 18
+E01 UniImb 1 30 val 0.7387416505063564 best 24
+E01 UniImb 1 40 val 0.7752978292963683 best 24
+E01 UniImb 1 50 val 0.7367055124571286 best 48
+E01 UniImb 1 60 val 0.7142962514159269 best 48
+E01 UniImb 1 70 val 0.7495300954315077 best 48
+E01 UniImb 1 80 val 0.726207523617254 best 48
+E01 UniImb 1 90 val 0.7178496070189179 best 48
+E01 UniImb 1 100 val 0.7311333453242908 best 48
+E01 UniImb 1 110 val 0.6856303000626413 best 103
+E01 UniImb 1 120 val 0.6191848144784059 best 103
+E01 UniImb 1 130 val 0.7620085401500903 best 103
+E01 UniImb 1 140 val 0.6855950740697865 best 103
+E01 UniImb 1 150 val 0.6478728865262283 best 103
+E01 UniImb 1 160 val 0.6727659495047481 best 103
+E01 UniImb 1 170 val 0.6232021676444032 best 103
+E01 UniImb 1 180 val 0.6069881725803765 best 103
+E01 UniImb 1 190 val 0.6033116014451484 best 103
+E01 UniImb 1 200 val 0.6256597582464635 best 103
+E01 UniImb 1 210 val 0.5931190517328133 best 103
+E01 UniImb 1 220 val 0.6419136509579811 best 103
+E01 UniImb 1 230 val 0.5932675586365933 best 103
+E01 UniImb 1 240 val 0.5916666391394781 best 103
+E01 UniImb 1 250 val 0.6947026876780608 best 103
+E01 UniImb 1 260 val 0.6553898008514393 best 103
+E01 UniImb 1 270 val 0.5750920015713694 best 103
+E01 UniImb 1 280 val 0.6033805395627909 best 103
+E01 UniImb 1 290 val 0.5519060775110476 best 103
+E01 UniImb 1 300 val 0.5510252470755245 best 103
+E01 UniImb 1 310 val 0.5579268584723153 best 103
+E01 UniImb 1 320 val 0.6238281981856033 best 103
+E01 UniImb 1 330 val 0.5948635999747944 best 103
+E01 UniImb 1 340 val 0.5356829993998136 best 103
+E01 UniImb 1 350 val 0.602611506140918 best 103
+E01 UniImb 1 360 val 0.5112093031361541 best 103
+E01 UniImb 1 370 val 0.5678759108402196 best 103
+E01 UniImb 1 380 val 0.5526244415592526 best 103
+E01 UniImb 1 390 val 0.4926452754076614 best 103
+E01 UniImb 1 400 val 0.5297244127883677 best 103
+E01 UniImb 1 410 val 0.4977206810273899 best 103
+E01 UniImb 1 420 val 0.5693637740309481 best 103
+E01 UniImb 1 430 val 0.5517345199292226 best 103
+E01 UniImb 1 440 val 0.5130090990425258 best 103
+E01 UniImb 1 450 val 0.5276909851641548 best 103
+E01 UniImb 1 460 val 0.6136869695261596 best 103
+E01 UniImb 1 470 val 0.5619675714944053 best 103
+E01 UniImb 1 480 val 0.5446891001599563 best 103
+E01 UniImb 1 490 val 0.5809442655364105 best 103
+E01 UniImb 1 500 val 0.5642163951680126 best 103
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 1, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 103, "macro_f1": 0.7742573142116974, "micro_f1": 0.7798109179627936, "seconds": 680.9588210000074, "lappe_skipped": true}
+
+2026-12-19T21:51:03.500303 GPU 0 seeds=[2]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 2 1 val 0.6364025609430318 best 1
+E01 UniImb 2 10 val 0.7210617810633395 best 9
+E01 UniImb 2 20 val 0.7199270002676338 best 20
+E01 UniImb 2 30 val 0.7452593683521519 best 22
+E01 UniImb 2 40 val 0.762712729656677 best 22
+E01 UniImb 2 50 val 0.754697351232048 best 42
+E01 UniImb 2 60 val 0.7511707109408259 best 42
+E01 UniImb 2 70 val 0.745872512511493 best 68
+E01 UniImb 2 80 val 0.7227222959867688 best 68
+E01 UniImb 2 90 val 0.7207345160286337 best 68
+E01 UniImb 2 100 val 0.694462400968287 best 68
+E01 UniImb 2 110 val 0.7393624235048183 best 68
+E01 UniImb 2 120 val 0.6768661166654052 best 68
+E01 UniImb 2 130 val 0.6732468291498099 best 68
+E01 UniImb 2 140 val 0.6980020734464792 best 68
+E01 UniImb 2 150 val 0.6782545960238161 best 68
+E01 UniImb 2 160 val 0.6411705684036758 best 68
+E01 UniImb 2 170 val 0.6620786221998494 best 68
+E01 UniImb 2 180 val 0.7307315170661853 best 68
+E01 UniImb 2 190 val 0.6561299513989703 best 68
+E01 UniImb 2 200 val 0.6519917413418801 best 68
+E01 UniImb 2 210 val 0.6786885525344747 best 68
+E01 UniImb 2 220 val 0.6780851080898088 best 68
+E01 UniImb 2 230 val 0.641008931331512 best 68
+E01 UniImb 2 240 val 0.6145968088704038 best 68
+E01 UniImb 2 250 val 0.6430914171555423 best 68
+E01 UniImb 2 260 val 0.5750963413467655 best 68
+E01 UniImb 2 270 val 0.5904570090628215 best 68
+E01 UniImb 2 280 val 0.7042369157473577 best 68
+E01 UniImb 2 290 val 0.5962994724258531 best 68
+E01 UniImb 2 300 val 0.6176980853966717 best 68
+E01 UniImb 2 310 val 0.5666913686492 best 68
+E01 UniImb 2 320 val 0.5615130352444733 best 68
+E01 UniImb 2 330 val 0.6094935572126264 best 68
+E01 UniImb 2 340 val 0.61543553994656 best 68
+E01 UniImb 2 350 val 0.6360561120447706 best 68
+E01 UniImb 2 360 val 0.6093348765400964 best 68
+E01 UniImb 2 370 val 0.634254094016403 best 68
+E01 UniImb 2 380 val 0.6010235139624575 best 68
+E01 UniImb 2 390 val 0.5873308265146081 best 68
+E01 UniImb 2 400 val 0.6283992704017652 best 68
+E01 UniImb 2 410 val 0.5558764713949768 best 68
+E01 UniImb 2 420 val 0.6018424253698439 best 68
+E01 UniImb 2 430 val 0.5927366991670442 best 68
+E01 UniImb 2 440 val 0.5715499533264694 best 68
+E01 UniImb 2 450 val 0.5900538537226327 best 68
+E01 UniImb 2 460 val 0.5788256688381845 best 68
+E01 UniImb 2 470 val 0.589432396995825 best 68
+E01 UniImb 2 480 val 0.6002365911610449 best 68
+E01 UniImb 2 490 val 0.5486749455609662 best 68
+E01 UniImb 2 500 val 0.5692127237678172 best 68
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 2, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 68, "macro_f1": 0.7563471750918797, "micro_f1": 0.7630375114364135, "seconds": 711.6094678999943, "lappe_skipped": true}
+
+2026-12-19T22:48:17.108949 GPU 0 seeds=[3]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 3 1 val 0.646711957689318 best 1
+E01 UniImb 3 10 val 0.6931554497170956 best 3
+E01 UniImb 3 20 val 0.7640418750436292 best 14
+E01 UniImb 3 30 val 0.6966711209347799 best 23
+E01 UniImb 3 40 val 0.7283633633633633 best 23
+E01 UniImb 3 50 val 0.7436337875802875 best 50
+E01 UniImb 3 60 val 0.4474863074518461 best 50
+E01 UniImb 3 70 val 0.7318996112099562 best 50
+E01 UniImb 3 80 val 0.6840507923279046 best 50
+E01 UniImb 3 90 val 0.7540905380453403 best 85
+E01 UniImb 3 100 val 0.7351739542248046 best 92
+E01 UniImb 3 110 val 0.7380624590261636 best 92
+E01 UniImb 3 120 val 0.7370493417005045 best 92
+E01 UniImb 3 130 val 0.6807846078324477 best 92
+E01 UniImb 3 140 val 0.688021976563892 best 92
+E01 UniImb 3 150 val 0.6835923057349121 best 92
+E01 UniImb 3 160 val 0.6464975647257915 best 92
+E01 UniImb 3 170 val 0.6738936790157949 best 92
+E01 UniImb 3 180 val 0.6695188578734285 best 92
+E01 UniImb 3 190 val 0.5942681532304174 best 92
+E01 UniImb 3 200 val 0.5763219744030605 best 92
+E01 UniImb 3 210 val 0.6050661607664866 best 92
+E01 UniImb 3 220 val 0.5965493443754313 best 92
+E01 UniImb 3 230 val 0.5916299562339535 best 92
+E01 UniImb 3 240 val 0.5368426728521251 best 92
+E01 UniImb 3 250 val 0.5434004096591104 best 92
+E01 UniImb 3 260 val 0.5762239200306691 best 92
+E01 UniImb 3 270 val 0.5817543332286254 best 92
+E01 UniImb 3 280 val 0.5643743630229506 best 92
+E01 UniImb 3 290 val 0.532615459898475 best 92
+E01 UniImb 3 300 val 0.5189401084021243 best 92
+E01 UniImb 3 310 val 0.5123664761328567 best 92
+E01 UniImb 3 320 val 0.5815408100177825 best 92
+E01 UniImb 3 330 val 0.48344592323721186 best 92
+E01 UniImb 3 340 val 0.5597188010563704 best 92
+E01 UniImb 3 350 val 0.5630543881342508 best 92
+E01 UniImb 3 360 val 0.5424686913412178 best 92
+E01 UniImb 3 370 val 0.4949590435417078 best 92
+E01 UniImb 3 380 val 0.5823308925473585 best 92
+E01 UniImb 3 390 val 0.46890703461161864 best 92
+E01 UniImb 3 400 val 0.49985676296762227 best 92
+E01 UniImb 3 410 val 0.5391203585143273 best 92
+E01 UniImb 3 420 val 0.5808259010066239 best 92
+E01 UniImb 3 430 val 0.5850500391548304 best 92
+E01 UniImb 3 440 val 0.5810817730895607 best 92
+E01 UniImb 3 450 val 0.5225675218260432 best 92
+E01 UniImb 3 460 val 0.5993091480448375 best 92
+E01 UniImb 3 470 val 0.6234193229185209 best 92
+E01 UniImb 3 480 val 0.5136328960045938 best 92
+E01 UniImb 3 490 val 0.5575353075771262 best 92
+E01 UniImb 3 500 val 0.5716521350324167 best 92
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 3, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 92, "macro_f1": 0.7792724830649571, "micro_f1": 0.7868252516010978, "seconds": 799.6435968000005, "lappe_skipped": true}
+
+2026-12-19T23:01:45.773180 GPU 0 seeds=[4]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 4 1 val 0.6741237434877633 best 1
+E01 UniImb 4 10 val 0.7103181919052252 best 9
+E01 UniImb 4 20 val 0.7610891360437639 best 14
+E01 UniImb 4 30 val 0.7885899049135657 best 30
+E01 UniImb 4 40 val 0.7800678698778872 best 33
+E01 UniImb 4 50 val 0.8106340238543628 best 33
+E01 UniImb 4 60 val 0.7755483751695763 best 51
+E01 UniImb 4 70 val 0.7738291522360322 best 51
+E01 UniImb 4 80 val 0.7927127914958764 best 75
+E01 UniImb 4 90 val 0.7676685454463232 best 75
+E01 UniImb 4 100 val 0.7574383236808382 best 75
+E01 UniImb 4 110 val 0.805023205023205 best 75
+E01 UniImb 4 120 val 0.7681813128634669 best 75
+E01 UniImb 4 130 val 0.7701420915181574 best 75
+E01 UniImb 4 140 val 0.6727242302543508 best 75
+E01 UniImb 4 150 val 0.6826798791596116 best 75
+E01 UniImb 4 160 val 0.7035478345437891 best 75
+E01 UniImb 4 170 val 0.7096649535715067 best 75
+E01 UniImb 4 180 val 0.6740456569101071 best 75
+E01 UniImb 4 190 val 0.6541693804977269 best 75
+E01 UniImb 4 200 val 0.6869699003747542 best 75
+E01 UniImb 4 210 val 0.6121724106401542 best 75
+E01 UniImb 4 220 val 0.6795793071492658 best 75
+E01 UniImb 4 230 val 0.7044183638461038 best 75
+E01 UniImb 4 240 val 0.6330463992777425 best 75
+E01 UniImb 4 250 val 0.6467003686168807 best 75
+E01 UniImb 4 260 val 0.6590092329241951 best 75
+E01 UniImb 4 270 val 0.585019196193309 best 75
+E01 UniImb 4 280 val 0.5766316114039091 best 75
+E01 UniImb 4 290 val 0.625481454771934 best 75
+E01 UniImb 4 300 val 0.566162294291813 best 75
+E01 UniImb 4 310 val 0.5775774470598775 best 75
+E01 UniImb 4 320 val 0.5972732038177065 best 75
+E01 UniImb 4 330 val 0.570956970956971 best 75
+E01 UniImb 4 340 val 0.704735603457253 best 75
+E01 UniImb 4 350 val 0.5360020677976539 best 75
+E01 UniImb 4 360 val 0.5512122672563416 best 75
+E01 UniImb 4 370 val 0.5531726292517963 best 75
+E01 UniImb 4 380 val 0.5414743657544704 best 75
+E01 UniImb 4 390 val 0.5589962476547842 best 75
+E01 UniImb 4 400 val 0.5996419437340154 best 75
+E01 UniImb 4 410 val 0.5517481073586517 best 75
+E01 UniImb 4 420 val 0.5430072150882164 best 75
+E01 UniImb 4 430 val 0.5441385071821176 best 75
+E01 UniImb 4 440 val 0.5646474203762339 best 75
+E01 UniImb 4 450 val 0.5908875712760399 best 75
+E01 UniImb 4 460 val 0.5358148912245345 best 75
+E01 UniImb 4 470 val 0.6126231577061514 best 75
+E01 UniImb 4 480 val 0.5631926146498517 best 75
+E01 UniImb 4 490 val 0.5713339005485949 best 75
+E01 UniImb 4 500 val 0.551704947914778 best 75
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 4, "max_epochs": 1000, "stop_epoch": 505, "best_epoch": 75, "macro_f1": 0.7705739644782073, "micro_f1": 0.7770661787130223, "seconds": 804.760740999991, "lappe_skipped": true}
+
+2026-12-20T02:00:43.649042 GPU 0 seeds=[5]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 5 1 val 0.651096445806865 best 1
+E01 UniImb 5 10 val 0.7074494208151645 best 8
+E01 UniImb 5 20 val 0.7499583391220676 best 20
+E01 UniImb 5 30 val 0.7956755727556356 best 30
+E01 UniImb 5 40 val 0.8122171449575699 best 34
+E01 UniImb 5 50 val 0.775972586141883 best 34
+E01 UniImb 5 60 val 0.6137689945314017 best 34
+E01 UniImb 5 70 val 0.7065322000645384 best 34
+E01 UniImb 5 80 val 0.7222481064082814 best 34
+E01 UniImb 5 90 val 0.5677986750255658 best 34
+E01 UniImb 5 100 val 0.665506576012112 best 34
+E01 UniImb 5 110 val 0.6309003258296338 best 34
+E01 UniImb 5 120 val 0.6139644248161306 best 34
+E01 UniImb 5 130 val 0.6747572578008714 best 34
+E01 UniImb 5 140 val 0.615513486136598 best 34
+E01 UniImb 5 150 val 0.5591647204587568 best 34
+E01 UniImb 5 160 val 0.5882178839427188 best 34
+E01 UniImb 5 170 val 0.5634081900151996 best 34
+E01 UniImb 5 180 val 0.5532833291274021 best 34
+E01 UniImb 5 190 val 0.5255249618666239 best 34
+E01 UniImb 5 200 val 0.6183327711194931 best 34
+E01 UniImb 5 210 val 0.5018740629685158 best 34
+E01 UniImb 5 220 val 0.5398160836805411 best 34
+E01 UniImb 5 230 val 0.5768444587965739 best 34
+E01 UniImb 5 240 val 0.49736595197128813 best 34
+E01 UniImb 5 250 val 0.47178081629301144 best 34
+E01 UniImb 5 260 val 0.524370205995323 best 34
+E01 UniImb 5 270 val 0.5026214790869244 best 34
+E01 UniImb 5 280 val 0.4895415891731294 best 34
+E01 UniImb 5 290 val 0.5143881064800007 best 34
+E01 UniImb 5 300 val 0.49721624850657103 best 34
+E01 UniImb 5 310 val 0.4802853949443449 best 34
+E01 UniImb 5 320 val 0.5217299544261872 best 34
+E01 UniImb 5 330 val 0.5730322030163824 best 34
+E01 UniImb 5 340 val 0.49172292644859156 best 34
+E01 UniImb 5 350 val 0.5160945268159619 best 34
+E01 UniImb 5 360 val 0.49787611252162645 best 34
+E01 UniImb 5 370 val 0.5210902192647898 best 34
+E01 UniImb 5 380 val 0.4930322237148445 best 34
+E01 UniImb 5 390 val 0.48889264921648135 best 34
+E01 UniImb 5 400 val 0.4842831701705544 best 34
+E01 UniImb 5 410 val 0.4753555416449375 best 34
+E01 UniImb 5 420 val 0.5103858799076035 best 34
+E01 UniImb 5 430 val 0.49540956190160307 best 34
+E01 UniImb 5 440 val 0.5225064329541942 best 34
+E01 UniImb 5 450 val 0.5065516880213828 best 34
+E01 UniImb 5 460 val 0.5030062887056573 best 34
+E01 UniImb 5 470 val 0.528884505580335 best 34
+E01 UniImb 5 480 val 0.5318362395350077 best 34
+E01 UniImb 5 490 val 0.4891751926234685 best 34
+E01 UniImb 5 500 val 0.4846090080132634 best 34
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 5, "max_epochs": 1000, "stop_epoch": 507, "best_epoch": 34, "macro_f1": 0.7453292867529117, "micro_f1": 0.7483989021043, "seconds": 750.4867662999895, "lappe_skipped": true}
+
+2026-12-20T02:13:22.690231 GPU 0 seeds=[6]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 6 1 val 0.637788868574064 best 1
+E01 UniImb 6 10 val 0.6773920736022646 best 3
+E01 UniImb 6 20 val 0.7056197748911468 best 20
+E01 UniImb 6 30 val 0.7145999862465335 best 30
+E01 UniImb 6 40 val 0.7407013855709508 best 40
+E01 UniImb 6 50 val 0.7544360231103161 best 50
+E01 UniImb 6 60 val 0.7608210264081404 best 51
+E01 UniImb 6 70 val 0.7735693000060816 best 51
+E01 UniImb 6 80 val 0.767802612898961 best 77
+E01 UniImb 6 90 val 0.7427534064903906 best 77
+E01 UniImb 6 100 val 0.7778286503120416 best 97
+E01 UniImb 6 110 val 0.7398647787563134 best 97
+E01 UniImb 6 120 val 0.7605745031176743 best 97
+E01 UniImb 6 130 val 0.7574247860465503 best 97
+E01 UniImb 6 140 val 0.7358053612642772 best 97
+E01 UniImb 6 150 val 0.7270185370185369 best 97
+E01 UniImb 6 160 val 0.6691615628215782 best 97
+E01 UniImb 6 170 val 0.615592955471274 best 97
+E01 UniImb 6 180 val 0.7353095454117273 best 97
+E01 UniImb 6 190 val 0.6887883061153316 best 97
+E01 UniImb 6 200 val 0.6258620872591459 best 97
+E01 UniImb 6 210 val 0.6514536547129139 best 97
+E01 UniImb 6 220 val 0.6011863017044364 best 97
+E01 UniImb 6 230 val 0.6254075142964032 best 97
+E01 UniImb 6 240 val 0.6349121320965027 best 97
+E01 UniImb 6 250 val 0.652695322552697 best 97
+E01 UniImb 6 260 val 0.7650494342816581 best 97
+E01 UniImb 6 270 val 0.6404504839910649 best 97
+E01 UniImb 6 280 val 0.6147310966572349 best 97
+E01 UniImb 6 290 val 0.6392570532624527 best 97
+E01 UniImb 6 300 val 0.6432509987840889 best 97
+E01 UniImb 6 310 val 0.6366155961065165 best 97
+E01 UniImb 6 320 val 0.5715036307778244 best 97
+E01 UniImb 6 330 val 0.6149133484031762 best 97
+E01 UniImb 6 340 val 0.616199650597698 best 97
+E01 UniImb 6 350 val 0.5875947589448524 best 97
+E01 UniImb 6 360 val 0.6446132838733392 best 97
+E01 UniImb 6 370 val 0.5605744428020752 best 97
+E01 UniImb 6 380 val 0.5794929939167203 best 97
+E01 UniImb 6 390 val 0.5968703408518432 best 97
+E01 UniImb 6 400 val 0.6016808162018302 best 97
+E01 UniImb 6 410 val 0.5981379244537139 best 97
+E01 UniImb 6 420 val 0.6183284802442032 best 97
+E01 UniImb 6 430 val 0.5893043064914388 best 97
+E01 UniImb 6 440 val 0.6213101528532191 best 97
+E01 UniImb 6 450 val 0.6490679242237829 best 97
+E01 UniImb 6 460 val 0.5623225424324875 best 97
+E01 UniImb 6 470 val 0.576155262532668 best 97
+E01 UniImb 6 480 val 0.5817047410420905 best 97
+E01 UniImb 6 490 val 0.5745670995670996 best 97
+E01 UniImb 6 500 val 0.5901599821736917 best 97
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 6, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 97, "macro_f1": 0.7655439232284887, "micro_f1": 0.7676120768526989, "seconds": 736.2479962999932, "lappe_skipped": true}
+
+2026-12-20T04:29:37.743392 GPU 0 seeds=[7]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 7 1 val 0.6389163106511734 best 1
+E01 UniImb 7 10 val 0.7590571090571091 best 10
+E01 UniImb 7 20 val 0.7590493559911997 best 19
+E01 UniImb 7 30 val 0.7520101600803355 best 25
+E01 UniImb 7 40 val 0.7935382645564838 best 25
+E01 UniImb 7 50 val 0.766153678092348 best 25
+E01 UniImb 7 60 val 0.7661097414402144 best 25
+E01 UniImb 7 70 val 0.7313266910234203 best 25
+E01 UniImb 7 80 val 0.7419718035806823 best 25
+E01 UniImb 7 90 val 0.7352013396635013 best 25
+E01 UniImb 7 100 val 0.7191214256410315 best 25
+E01 UniImb 7 110 val 0.7473556383056593 best 25
+E01 UniImb 7 120 val 0.7273370380993693 best 25
+E01 UniImb 7 130 val 0.7192668763849319 best 25
+E01 UniImb 7 140 val 0.6900895865737686 best 25
+E01 UniImb 7 150 val 0.6266200946287216 best 25
+E01 UniImb 7 160 val 0.6374925600417063 best 25
+E01 UniImb 7 170 val 0.6328290218255348 best 25
+E01 UniImb 7 180 val 0.653686151984314 best 25
+E01 UniImb 7 190 val 0.6357294692767009 best 25
+E01 UniImb 7 200 val 0.6564343236652667 best 25
+E01 UniImb 7 210 val 0.6649780952886544 best 25
+E01 UniImb 7 220 val 0.6131212224093324 best 25
+E01 UniImb 7 230 val 0.6314009861139557 best 25
+E01 UniImb 7 240 val 0.6126021488090454 best 25
+E01 UniImb 7 250 val 0.6232356242160164 best 25
+E01 UniImb 7 260 val 0.5948726611715666 best 25
+E01 UniImb 7 270 val 0.583189389905128 best 25
+E01 UniImb 7 280 val 0.6142187195028671 best 25
+E01 UniImb 7 290 val 0.6032748610566147 best 25
+E01 UniImb 7 300 val 0.5652989483634645 best 25
+E01 UniImb 7 310 val 0.6281070574829867 best 25
+E01 UniImb 7 320 val 0.59844961600041 best 25
+E01 UniImb 7 330 val 0.5401524339630238 best 25
+E01 UniImb 7 340 val 0.5939737917676936 best 25
+E01 UniImb 7 350 val 0.5375944198326398 best 25
+E01 UniImb 7 360 val 0.5819435636850789 best 25
+E01 UniImb 7 370 val 0.5810036166935406 best 25
+E01 UniImb 7 380 val 0.5709417046296138 best 25
+E01 UniImb 7 390 val 0.5368636582624057 best 25
+E01 UniImb 7 400 val 0.5647121598737329 best 25
+E01 UniImb 7 410 val 0.571984329977013 best 25
+E01 UniImb 7 420 val 0.6658260613283102 best 25
+E01 UniImb 7 430 val 0.5525540997663803 best 25
+E01 UniImb 7 440 val 0.5530411726361218 best 25
+E01 UniImb 7 450 val 0.5442560767307 best 25
+E01 UniImb 7 460 val 0.5172334951873306 best 25
+E01 UniImb 7 470 val 0.5386887157470716 best 25
+E01 UniImb 7 480 val 0.583412158901314 best 25
+E01 UniImb 7 490 val 0.5577501147812226 best 25
+E01 UniImb 7 500 val 0.5485341353632807 best 25
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 7, "max_epochs": 1000, "stop_epoch": 503, "best_epoch": 25, "macro_f1": 0.7859879058832192, "micro_f1": 0.794449527294907, "seconds": 940.1961056000146, "lappe_skipped": true}
+
+2026-12-20T06:06:10.737825 GPU 0 seeds=[8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 8 1 val 0.6746390541235221 best 1
+E01 UniImb 8 10 val 0.7309745323904792 best 6
+E01 UniImb 8 20 val 0.7534678673944023 best 12
+E01 UniImb 8 30 val 0.7061868686868688 best 29
+E01 UniImb 8 40 val 0.7145032844894539 best 29
+E01 UniImb 8 50 val 0.7078089667389614 best 29
+E01 UniImb 8 60 val 0.7385205857114219 best 29
+E01 UniImb 8 70 val 0.797920458155761 best 29
+E01 UniImb 8 80 val 0.7352069932041768 best 73
+E01 UniImb 8 90 val 0.6874592694795001 best 73
+E01 UniImb 8 100 val 0.7424158693101629 best 73
+E01 UniImb 8 110 val 0.7427342768740619 best 107
+E01 UniImb 8 120 val 0.7874358280067502 best 107
+E01 UniImb 8 130 val 0.7869887935205462 best 107
+E01 UniImb 8 140 val 0.7998831682599555 best 131
+E01 UniImb 8 150 val 0.7089364593951749 best 131
+E01 UniImb 8 160 val 0.7017124425927764 best 131
+E01 UniImb 8 170 val 0.7532535172092358 best 131
+E01 UniImb 8 180 val 0.7546670689202867 best 131
+E01 UniImb 8 190 val 0.711749990903883 best 131
+E01 UniImb 8 200 val 0.7230291975846012 best 131
+E01 UniImb 8 210 val 0.7071351176477907 best 131
+E01 UniImb 8 220 val 0.6874044093267742 best 131
+E01 UniImb 8 230 val 0.7119893023785137 best 131
+E01 UniImb 8 240 val 0.757928914156676 best 131
+E01 UniImb 8 250 val 0.7138690789700566 best 131
+E01 UniImb 8 260 val 0.7261498267006421 best 131
+E01 UniImb 8 270 val 0.6764943844595201 best 131
+E01 UniImb 8 280 val 0.7302623465804726 best 131
+E01 UniImb 8 290 val 0.6710332831136695 best 131
+E01 UniImb 8 300 val 0.752886684529322 best 131
+E01 UniImb 8 310 val 0.6685774549540738 best 131
+E01 UniImb 8 320 val 0.6901006834548874 best 131
+E01 UniImb 8 330 val 0.6468489226366013 best 131
+E01 UniImb 8 340 val 0.6913089560148383 best 131
+E01 UniImb 8 350 val 0.6779436259728325 best 131
+E01 UniImb 8 360 val 0.6920328697114843 best 131
+E01 UniImb 8 370 val 0.6671388196176226 best 131
+E01 UniImb 8 380 val 0.6554035710577532 best 131
+E01 UniImb 8 390 val 0.6291887961870054 best 131
+E01 UniImb 8 400 val 0.6841831642893873 best 131
+E01 UniImb 8 410 val 0.6774583441250108 best 131
+E01 UniImb 8 420 val 0.5857676231103813 best 131
+E01 UniImb 8 430 val 0.636619552510188 best 131
+E01 UniImb 8 440 val 0.6234836850505672 best 131
+E01 UniImb 8 450 val 0.5976345664130277 best 131
+E01 UniImb 8 460 val 0.6169595728230478 best 131
+E01 UniImb 8 470 val 0.6949670322729374 best 131
+E01 UniImb 8 480 val 0.6201387785305609 best 131
+E01 UniImb 8 490 val 0.6474814777982199 best 131
+E01 UniImb 8 500 val 0.5542763756207952 best 131
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 8, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 131, "macro_f1": 0.7594326495245598, "micro_f1": 0.7654772796584325, "seconds": 926.4680381999933, "lappe_skipped": true}
+
+2026-12-20T14:26:45.953982 GPU 0 seeds=[9]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 9 1 val 0.7211188485555597 best 1
+E01 UniImb 9 10 val 0.7546989104791155 best 7
+E01 UniImb 9 20 val 0.7875476310145433 best 11
+E01 UniImb 9 30 val 0.7980659687916335 best 28
+E01 UniImb 9 40 val 0.8027770785520643 best 40
+E01 UniImb 9 50 val 0.7174842290702669 best 40
+E01 UniImb 9 60 val 0.8287172308642705 best 60
+E01 UniImb 9 70 val 0.7906938168052943 best 60
+E01 UniImb 9 80 val 0.749270219762023 best 60
+E01 UniImb 9 90 val 0.7105797797036181 best 60
+E01 UniImb 9 100 val 0.7084242885347858 best 60
+E01 UniImb 9 110 val 0.7695811426079965 best 60
+E01 UniImb 9 120 val 0.7327839458476597 best 60
+E01 UniImb 9 130 val 0.7259976365606393 best 60
+E01 UniImb 9 140 val 0.7002939846223427 best 60
+E01 UniImb 9 150 val 0.7358366179031174 best 60
+E01 UniImb 9 160 val 0.6868434606447485 best 60
+E01 UniImb 9 170 val 0.6858694862988436 best 60
+E01 UniImb 9 180 val 0.6843912552846453 best 60
+E01 UniImb 9 190 val 0.6347333833713448 best 60
+E01 UniImb 9 200 val 0.6904954107281985 best 60
+E01 UniImb 9 210 val 0.583076910553222 best 60
+E01 UniImb 9 220 val 0.6696161785758251 best 60
+E01 UniImb 9 230 val 0.6366455033516526 best 60
+E01 UniImb 9 240 val 0.6544262243583702 best 60
+E01 UniImb 9 250 val 0.6304189386987651 best 60
+E01 UniImb 9 260 val 0.6031456898953872 best 60
+E01 UniImb 9 270 val 0.5848701311712418 best 60
+E01 UniImb 9 280 val 0.6115543109994573 best 60
+E01 UniImb 9 290 val 0.5344181024438126 best 60
+E01 UniImb 9 300 val 0.5404017528423047 best 60
+E01 UniImb 9 310 val 0.5925995542287916 best 60
+E01 UniImb 9 320 val 0.6095317539761984 best 60
+E01 UniImb 9 330 val 0.6791682462182882 best 60
+E01 UniImb 9 340 val 0.6356636872933489 best 60
+E01 UniImb 9 350 val 0.675808831976811 best 60
+E01 UniImb 9 360 val 0.5481166833943083 best 60
+E01 UniImb 9 370 val 0.5546458423644473 best 60
+E01 UniImb 9 380 val 0.5670933346141377 best 60
+E01 UniImb 9 390 val 0.5623477003541878 best 60
+E01 UniImb 9 400 val 0.5332442741406327 best 60
+E01 UniImb 9 410 val 0.6005285734200781 best 60
+E01 UniImb 9 420 val 0.5647471525855684 best 60
+E01 UniImb 9 430 val 0.5929643196309863 best 60
+E01 UniImb 9 440 val 0.5797105443707572 best 60
+E01 UniImb 9 450 val 0.5708917972586954 best 60
+E01 UniImb 9 460 val 0.546904946904947 best 60
+E01 UniImb 9 470 val 0.5431038076199366 best 60
+E01 UniImb 9 480 val 0.5587899089291323 best 60
+E01 UniImb 9 490 val 0.696874130195178 best 60
+E01 UniImb 9 500 val 0.5960153610699018 best 60
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 9, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 60, "macro_f1": 0.7985533213855737, "micro_f1": 0.8075632814882586, "seconds": 1081.4253343000019, "lappe_skipped": true}
+
+2026-12-20T16:11:34.801071 GPU 0 seeds=[10]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 10 1 val 0.6700769750272443 best 1
+E01 UniImb 10 10 val 0.7448197250280583 best 7
+E01 UniImb 10 20 val 0.8037092717569858 best 20
+E01 UniImb 10 30 val 0.8142697414395528 best 23
+E01 UniImb 10 40 val 0.7564377762000688 best 35
+E01 UniImb 10 50 val 0.7428578152878157 best 35
+E01 UniImb 10 60 val 0.730441345247824 best 35
+E01 UniImb 10 70 val 0.6860735880267629 best 35
+E01 UniImb 10 80 val 0.7433795004173608 best 35
+E01 UniImb 10 90 val 0.6898231552219931 best 35
+E01 UniImb 10 100 val 0.8218004658639808 best 35
+E01 UniImb 10 110 val 0.7325265155003916 best 35
+E01 UniImb 10 120 val 0.7235366180902135 best 35
+E01 UniImb 10 130 val 0.7465071977656842 best 35
+E01 UniImb 10 140 val 0.6896805541726133 best 35
+E01 UniImb 10 150 val 0.7433985195657199 best 35
+E01 UniImb 10 160 val 0.7168106680998491 best 35
+E01 UniImb 10 170 val 0.7185894342638695 best 35
+E01 UniImb 10 180 val 0.6857400040971461 best 35
+E01 UniImb 10 190 val 0.6897913382313048 best 35
+E01 UniImb 10 200 val 0.6555719320011509 best 35
+E01 UniImb 10 210 val 0.6078271725827801 best 35
+E01 UniImb 10 220 val 0.7057093638488987 best 35
+E01 UniImb 10 230 val 0.6310314304892711 best 35
+E01 UniImb 10 240 val 0.6676297792871527 best 35
+E01 UniImb 10 250 val 0.6509068880583829 best 35
+E01 UniImb 10 260 val 0.599201743882595 best 35
+E01 UniImb 10 270 val 0.7381708213716992 best 35
+E01 UniImb 10 280 val 0.6470457862894948 best 35
+E01 UniImb 10 290 val 0.676946810220151 best 35
+E01 UniImb 10 300 val 0.6840613026819923 best 35
+E01 UniImb 10 310 val 0.6845474267248489 best 35
+E01 UniImb 10 320 val 0.6485279643709555 best 35
+E01 UniImb 10 330 val 0.6375890594035766 best 35
+E01 UniImb 10 340 val 0.6731015253403313 best 35
+E01 UniImb 10 350 val 0.6220618781443131 best 35
+E01 UniImb 10 360 val 0.5892202023292511 best 35
+E01 UniImb 10 370 val 0.6914750058478759 best 35
+E01 UniImb 10 380 val 0.5990161631510317 best 35
+E01 UniImb 10 390 val 0.5663787192079344 best 35
+E01 UniImb 10 400 val 0.6295868501678 best 35
+E01 UniImb 10 410 val 0.5948338501775995 best 35
+E01 UniImb 10 420 val 0.612495141586066 best 35
+E01 UniImb 10 430 val 0.6335853474011369 best 35
+E01 UniImb 10 440 val 0.6221676165158326 best 35
+E01 UniImb 10 450 val 0.5769478704845858 best 35
+E01 UniImb 10 460 val 0.5473139158576051 best 35
+E01 UniImb 10 470 val 0.5523110345748538 best 35
+E01 UniImb 10 480 val 0.5712604435646683 best 35
+E01 UniImb 10 490 val 0.5994391757225492 best 35
+E01 UniImb 10 500 val 0.5715446408778216 best 35
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 10, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 35, "macro_f1": 0.7314516501995199, "micro_f1": 0.7413845684659958, "seconds": 697.2743069999851, "lappe_skipped": true}
+
+2026-12-20T17:40:32.470739 GPU 0 seeds=[11]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 11 1 val 0.6402204525928367 best 1
+E01 UniImb 11 10 val 0.7200100420707166 best 10
+E01 UniImb 11 20 val 0.75116186856696 best 20
+E01 UniImb 11 30 val 0.784549687521276 best 27
+E01 UniImb 11 40 val 0.7852642231963438 best 27
+E01 UniImb 11 50 val 0.7787375789218761 best 48
+E01 UniImb 11 60 val 0.8208765003320307 best 58
+E01 UniImb 11 70 val 0.7996943954390763 best 58
+E01 UniImb 11 80 val 0.8080401444782082 best 58
+E01 UniImb 11 90 val 0.7716535030544692 best 86
+E01 UniImb 11 100 val 0.773681923277214 best 86
+E01 UniImb 11 110 val 0.758638744382543 best 86
+E01 UniImb 11 120 val 0.7138724607609243 best 86
+E01 UniImb 11 130 val 0.8129187748146586 best 86
+E01 UniImb 11 140 val 0.6965712499320699 best 86
+E01 UniImb 11 150 val 0.6987505706273184 best 86
+E01 UniImb 11 160 val 0.7253206639345254 best 86
+E01 UniImb 11 170 val 0.7115910233557292 best 86
+E01 UniImb 11 180 val 0.6564721663313213 best 86
+E01 UniImb 11 190 val 0.6920423114159128 best 86
+E01 UniImb 11 200 val 0.7180945119183777 best 86
+E01 UniImb 11 210 val 0.7688974292911942 best 86
+E01 UniImb 11 220 val 0.8155639919216888 best 86
+E01 UniImb 11 230 val 0.7078342363644957 best 86
+E01 UniImb 11 240 val 0.6621118042892667 best 86
+E01 UniImb 11 250 val 0.6839961863627066 best 86
+E01 UniImb 11 260 val 0.6686326702157467 best 86
+E01 UniImb 11 270 val 0.7091743340165476 best 86
+E01 UniImb 11 280 val 0.7027045300878972 best 86
+E01 UniImb 11 290 val 0.6885079864623531 best 86
+E01 UniImb 11 300 val 0.7034315353662538 best 86
+E01 UniImb 11 310 val 0.7085382197539435 best 86
+E01 UniImb 11 320 val 0.6804000552889837 best 86
+E01 UniImb 11 330 val 0.6659567275185937 best 86
+E01 UniImb 11 340 val 0.6716484047695778 best 86
+E01 UniImb 11 350 val 0.6805026729741163 best 86
+E01 UniImb 11 360 val 0.6034704417948317 best 86
+E01 UniImb 11 370 val 0.6052683462686207 best 86
+E01 UniImb 11 380 val 0.6173810601811494 best 86
+E01 UniImb 11 390 val 0.5941627902412216 best 86
+E01 UniImb 11 400 val 0.5740684868719038 best 86
+E01 UniImb 11 410 val 0.5786726823312189 best 86
+E01 UniImb 11 420 val 0.5925051327882427 best 86
+E01 UniImb 11 430 val 0.5802457288368684 best 86
+E01 UniImb 11 440 val 0.545124521072797 best 86
+E01 UniImb 11 450 val 0.5552101742363741 best 86
+E01 UniImb 11 460 val 0.5568119146723586 best 86
+E01 UniImb 11 470 val 0.5679071812154088 best 86
+E01 UniImb 11 480 val 0.5460927117462072 best 86
+E01 UniImb 11 490 val 0.5964428719948591 best 86
+E01 UniImb 11 500 val 0.5867872437765539 best 86
+{"scenario": "E01", "dataset": "COLLAB", "method": "UniImb", "seed": 11, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 86, "macro_f1": 0.8148229051859984, "micro_f1": 0.8218969197926197, "seconds": 729.139439999999, "lappe_skipped": true}

@@ -89,7 +89,10 @@ def main():
                 ax.set_title(f"{scenario} | {metric.title()}-F1")
                 if column==0: ax.set_ylabel("F1 (%)")
                 if row==0 and column==2: ax.legend(loc="upper right",fontsize=8)
-        fig.suptitle(f"UniImb: six datasets, {ns.epochs}-epoch local budget, three seeds")
+        seed_counts = [r["n"] for r in models.values()]
+        seed_range = (f"{min(seed_counts)}–{max(seed_counts)} seeds" if len(set(seed_counts)) > 1
+                      else f"{seed_counts[0]} seeds" if seed_counts else "no UniImb results")
+        fig.suptitle(f"UniImb: {len(dataset_names)} datasets, {ns.epochs}-epoch budget, {seed_range}")
         fig.savefig(folder/"uniimb_paper_comparison.png",dpi=200)
         plt.close(fig)
     print(folder/"summary.csv")

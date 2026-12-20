@@ -1,0 +1,86 @@
+
+2026-12-19T05:57:37.319556 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed eigenvalues and eigenvectors of NCI1...
+Loading precomputed average degrees of NCI1...
+Loading precomputed random walk position encodings for NCI1...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for NCI1:
+Average #Nodes per Graph: 29.87
+Average #Edges per Graph: 32.30
+Node Feature Dimension: 37
+Average Node Degree: 2.16
+Data(x=[122747, 37], y=[4110], adj_t=[4110], eigen_values=[122747], eigen_vectors=[4422013], avg_degree=[4110], pos_enc=[122747, 3])
+tensor([0, 1])
+Train samples per class: [41, 370]
+Validation samples per class: [41, 370]
+E03 GIN 4 1 val 0.4737516005121639 best 1
+E03 GIN 4 10 val 0.5400969787392764 best 9
+E03 GIN 4 20 val 0.5837673611111112 best 9
+E03 GIN 4 30 val 0.6260355974139995 best 26
+E03 GIN 4 40 val 0.6230421899252152 best 33
+E03 GIN 4 50 val 0.6230421899252152 best 33
+E03 GIN 4 60 val 0.6085438126146465 best 33
+E03 GIN 4 70 val 0.5991964425027305 best 33
+E03 GIN 4 80 val 0.6223064083569325 best 33
+E03 GIN 4 90 val 0.6175558312655087 best 33
+E03 GIN 4 100 val 0.6472928694024029 best 33
+{"scenario": "E03", "dataset": "NCI1", "method": "GIN", "seed": 4, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 33, "macro_f1": 0.402060282712586, "micro_f1": 0.4635036496350365, "seconds": 68.91631060000509, "lappe_skipped": false}
+Train samples per class: [41, 370]
+Validation samples per class: [41, 370]
+E03 GIN 5 1 val 0.4737516005121639 best 1
+E03 GIN 5 10 val 0.5117089526625657 best 5
+E03 GIN 5 20 val 0.47307692307692306 best 5
+E03 GIN 5 30 val 0.518060918060918 best 5
+E03 GIN 5 40 val 0.518060918060918 best 35
+E03 GIN 5 50 val 0.5688811188811189 best 35
+E03 GIN 5 60 val 0.5353682170542635 best 35
+E03 GIN 5 70 val 0.47307692307692306 best 35
+E03 GIN 5 80 val 0.5315025906735751 best 35
+E03 GIN 5 90 val 0.4911175710594315 best 35
+E03 GIN 5 100 val 0.4737516005121639 best 91
+{"scenario": "E03", "dataset": "NCI1", "method": "GIN", "seed": 5, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 91, "macro_f1": 0.3240555096145631, "micro_f1": 0.41818734793187345, "seconds": 58.949111599999014, "lappe_skipped": false}
+Train samples per class: [41, 370]
+Validation samples per class: [41, 370]
+E03 GIN 6 1 val 0.4737516005121639 best 1
+E03 GIN 6 10 val 0.517692724318469 best 5
+E03 GIN 6 20 val 0.5102072538860104 best 5
+E03 GIN 6 30 val 0.5209343528534129 best 5
+E03 GIN 6 40 val 0.4945516945516945 best 5
+E03 GIN 6 50 val 0.5231593038821954 best 5
+E03 GIN 6 60 val 0.5334107769886739 best 5
+E03 GIN 6 70 val 0.5058762911892436 best 5
+E03 GIN 6 80 val 0.5441261574074074 best 5
+E03 GIN 6 90 val 0.5289898132427844 best 5
+E03 GIN 6 100 val 0.5661661747915814 best 5
+{"scenario": "E03", "dataset": "NCI1", "method": "GIN", "seed": 6, "max_epochs": 200, "stop_epoch": 103, "best_epoch": 5, "macro_f1": 0.2915060094617338, "micro_f1": 0.4032846715328467, "seconds": 59.22395989999495, "lappe_skipped": false}
+Train samples per class: [41, 370]
+Validation samples per class: [41, 370]
+E03 GIN 7 1 val 0.4737516005121639 best 1
+E03 GIN 7 10 val 0.5117089526625657 best 7
+E03 GIN 7 20 val 0.5102072538860104 best 7
+E03 GIN 7 30 val 0.5197476045805095 best 7
+E03 GIN 7 40 val 0.5394441954280591 best 7
+E03 GIN 7 50 val 0.5462129204799175 best 7
+E03 GIN 7 60 val 0.5350678733031674 best 7
+E03 GIN 7 70 val 0.5199686219820447 best 7
+E03 GIN 7 80 val 0.5441261574074074 best 7
+E03 GIN 7 90 val 0.5400969787392764 best 7
+E03 GIN 7 100 val 0.5414708195402089 best 7
+{"scenario": "E03", "dataset": "NCI1", "method": "GIN", "seed": 7, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 7, "macro_f1": 0.2917537159276144, "micro_f1": 0.4029805352798054, "seconds": 57.81836149999435, "lappe_skipped": false}
+Train samples per class: [41, 370]
+Validation samples per class: [41, 370]
+E03 GIN 8 1 val 0.4737516005121639 best 1
+E03 GIN 8 10 val 0.4922443376801647 best 7
+E03 GIN 8 20 val 0.47307692307692306 best 7
+E03 GIN 8 30 val 0.4900071283364575 best 7
+E03 GIN 8 40 val 0.49338861497086506 best 7
+E03 GIN 8 50 val 0.4965879265091863 best 7
+E03 GIN 8 60 val 0.5004471964224286 best 7
+E03 GIN 8 70 val 0.48812889196402093 best 7
+E03 GIN 8 80 val 0.47104247104247104 best 7
+E03 GIN 8 90 val 0.4717223650385604 best 7
+E03 GIN 8 100 val 0.4689922480620155 best 7
+{"scenario": "E03", "dataset": "NCI1", "method": "GIN", "seed": 8, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 7, "macro_f1": 0.30304696004569903, "micro_f1": 0.40784671532846717, "seconds": 60.021601100001135, "lappe_skipped": false}

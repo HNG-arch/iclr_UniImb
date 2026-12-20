@@ -1,0 +1,101 @@
+
+2026-12-19T06:09:38.799985 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of REDDIT-BINARY...
+Loading precomputed random walk position encodings for REDDIT-BINARY...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for REDDIT-BINARY:
+Average #Nodes per Graph: 429.63
+Average #Edges per Graph: 497.75
+Node Feature Dimension: 1
+Average Node Degree: 2.32
+Data(y=[2000], num_nodes=859254, adj_t=[2000], x=[859254, 1], avg_degree=[2000], pos_enc=[859254, 3])
+tensor([0, 1])
+Train samples per class: [50, 450]
+Validation samples per class: [50, 450]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 4 1 val 0.6529279643130735 best 1
+E01 UniImb 4 10 val 0.7843604866972642 best 6
+E01 UniImb 4 20 val 0.7883359492204326 best 6
+E01 UniImb 4 30 val 0.7709482298523395 best 6
+E01 UniImb 4 40 val 0.7681217864704104 best 6
+E01 UniImb 4 50 val 0.8022065941012624 best 6
+E01 UniImb 4 60 val 0.768586706342272 best 6
+E01 UniImb 4 70 val 0.7695452484477092 best 6
+E01 UniImb 4 80 val 0.7867327683426568 best 6
+E01 UniImb 4 90 val 0.7901150645780717 best 6
+E01 UniImb 4 100 val 0.7621942743794698 best 6
+{"scenario": "E01", "dataset": "REDDIT-BINARY", "method": "UniImb", "seed": 4, "max_epochs": 200, "stop_epoch": 105, "best_epoch": 6, "macro_f1": 0.6346531488331735, "micro_f1": 0.776, "seconds": 203.74191299999802, "lappe_skipped": true}
+Train samples per class: [50, 450]
+Validation samples per class: [50, 450]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 5 1 val 0.5507060333761232 best 1
+E01 UniImb 5 10 val 0.7538280861827544 best 9
+E01 UniImb 5 20 val 0.7785025679780839 best 17
+E01 UniImb 5 30 val 0.8299955841384254 best 29
+E01 UniImb 5 40 val 0.8288043478260869 best 29
+E01 UniImb 5 50 val 0.7860317523874352 best 46
+E01 UniImb 5 60 val 0.8609859985097699 best 46
+E01 UniImb 5 70 val 0.8275261324041812 best 46
+E01 UniImb 5 80 val 0.7953103579995451 best 46
+E01 UniImb 5 90 val 0.835004756619629 best 90
+E01 UniImb 5 100 val 0.806208063088797 best 90
+{"scenario": "E01", "dataset": "REDDIT-BINARY", "method": "UniImb", "seed": 5, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 90, "macro_f1": 0.7790501979146099, "micro_f1": 0.906, "seconds": 218.67648829999962, "lappe_skipped": true}
+Train samples per class: [50, 450]
+Validation samples per class: [50, 450]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 6 1 val 0.4647902629863073 best 1
+E01 UniImb 6 10 val 0.7983389267768519 best 10
+E01 UniImb 6 20 val 0.7766637423235995 best 13
+E01 UniImb 6 30 val 0.8143782164253666 best 29
+E01 UniImb 6 40 val 0.8266372219205116 best 40
+E01 UniImb 6 50 val 0.8148386840905035 best 40
+E01 UniImb 6 60 val 0.7948168963825326 best 54
+E01 UniImb 6 70 val 0.7521337860051303 best 54
+E01 UniImb 6 80 val 0.8428675617478476 best 54
+E01 UniImb 6 90 val 0.8304067757947823 best 54
+E01 UniImb 6 100 val 0.8270344530011072 best 99
+{"scenario": "E01", "dataset": "REDDIT-BINARY", "method": "UniImb", "seed": 6, "max_epochs": 200, "stop_epoch": 104, "best_epoch": 99, "macro_f1": 0.7629275188951117, "micro_f1": 0.891, "seconds": 224.9464014000041, "lappe_skipped": true}
+Train samples per class: [50, 450]
+Validation samples per class: [50, 450]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 7 1 val 0.6228910614338172 best 1
+E01 UniImb 7 10 val 0.703116883116883 best 7
+E01 UniImb 7 20 val 0.7229287790697674 best 7
+E01 UniImb 7 30 val 0.8006974969040688 best 30
+E01 UniImb 7 40 val 0.7358299595141701 best 32
+E01 UniImb 7 50 val 0.7366842045234777 best 46
+E01 UniImb 7 60 val 0.7930717351318209 best 57
+E01 UniImb 7 70 val 0.7788820642612426 best 61
+E01 UniImb 7 80 val 0.7934904601571269 best 74
+E01 UniImb 7 90 val 0.8187006509227481 best 90
+E01 UniImb 7 100 val 0.8007743952433186 best 96
+{"scenario": "E01", "dataset": "REDDIT-BINARY", "method": "UniImb", "seed": 7, "max_epochs": 200, "stop_epoch": 106, "best_epoch": 96, "macro_f1": 0.7403946002076843, "micro_f1": 0.872, "seconds": 223.63017769999715, "lappe_skipped": true}
+Train samples per class: [50, 450]
+Validation samples per class: [50, 450]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 8 1 val 0.6010243493090793 best 1
+E01 UniImb 8 10 val 0.7165727178791899 best 7
+E01 UniImb 8 20 val 0.7739435779086423 best 7
+E01 UniImb 8 30 val 0.7774245623366569 best 7
+E01 UniImb 8 40 val 0.7980789611664566 best 33
+E01 UniImb 8 50 val 0.8128211818357137 best 47
+E01 UniImb 8 60 val 0.7933966783775153 best 47
+E01 UniImb 8 70 val 0.7630920216147489 best 62
+E01 UniImb 8 80 val 0.7739435779086423 best 62
+E01 UniImb 8 90 val 0.7746195309904343 best 62
+E01 UniImb 8 100 val 0.7711710214454301 best 96
+E01 UniImb 8 110 val 0.8117707985798157 best 110
+{"scenario": "E01", "dataset": "REDDIT-BINARY", "method": "UniImb", "seed": 8, "max_epochs": 200, "stop_epoch": 119, "best_epoch": 117, "macro_f1": 0.7145032356299962, "micro_f1": 0.856, "seconds": 246.28037310000218, "lappe_skipped": true}

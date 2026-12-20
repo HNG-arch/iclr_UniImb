@@ -1,0 +1,102 @@
+
+2026-12-19T02:18:14.115764 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed eigenvalues and eigenvectors of PROTEINS...
+Loading precomputed average degrees of PROTEINS...
+Loading precomputed random walk position encodings for PROTEINS...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for PROTEINS:
+Average #Nodes per Graph: 39.06
+Average #Edges per Graph: 72.82
+Node Feature Dimension: 3
+Average Node Degree: 3.73
+Data(x=[43471, 3], y=[1113], adj_t=[1113], eigen_values=[43471], eigen_vectors=[4028305], avg_degree=[1113], pos_enc=[43471, 1])
+tensor([0, 1])
+Train samples per class: [270, 30]
+Validation samples per class: [270, 30]
+The number of Prototypes is 16
+The number of TopK Graphs is 16
+The number of TopK Prototypes is 8
+E01 UniImb 4 1 val 0.37130059190529513 best 1
+E01 UniImb 4 10 val 0.4482444140446877 best 3
+E01 UniImb 4 20 val 0.7209821428571428 best 12
+E01 UniImb 4 30 val 0.5838370406189555 best 12
+E01 UniImb 4 40 val 0.7273654601094247 best 12
+E01 UniImb 4 50 val 0.6505882352941177 best 47
+E01 UniImb 4 60 val 0.7626373626373626 best 47
+E01 UniImb 4 70 val 0.649862214297293 best 47
+E01 UniImb 4 80 val 0.6053292729349068 best 47
+E01 UniImb 4 90 val 0.7415940662341135 best 85
+E01 UniImb 4 100 val 0.7485714285714286 best 85
+E01 UniImb 4 110 val 0.7832907010423682 best 85
+{"scenario": "E01", "dataset": "PROTEINS", "method": "UniImb", "seed": 4, "max_epochs": 200, "stop_epoch": 111, "best_epoch": 85, "macro_f1": 0.6805658728424733, "micro_f1": 0.7777777777777778, "seconds": 220.6767306000038, "lappe_skipped": true}
+Train samples per class: [270, 30]
+Validation samples per class: [270, 30]
+The number of Prototypes is 16
+The number of TopK Graphs is 16
+The number of TopK Prototypes is 8
+E01 UniImb 5 1 val 0.6259891834539265 best 1
+E01 UniImb 5 10 val 0.7263504079923055 best 5
+E01 UniImb 5 20 val 0.698340874811463 best 5
+E01 UniImb 5 30 val 0.7332747928214698 best 5
+E01 UniImb 5 40 val 0.7203463945811541 best 5
+E01 UniImb 5 50 val 0.7333004074577109 best 46
+E01 UniImb 5 60 val 0.7276647717331266 best 58
+E01 UniImb 5 70 val 0.7462954262531765 best 66
+E01 UniImb 5 80 val 0.7369793095878383 best 80
+E01 UniImb 5 90 val 0.7397088595391883 best 89
+E01 UniImb 5 100 val 0.7419474612457069 best 100
+{"scenario": "E01", "dataset": "PROTEINS", "method": "UniImb", "seed": 5, "max_epochs": 200, "stop_epoch": 108, "best_epoch": 100, "macro_f1": 0.66457372069837, "micro_f1": 0.7251461988304093, "seconds": 212.10832010000013, "lappe_skipped": true}
+Train samples per class: [270, 30]
+Validation samples per class: [270, 30]
+The number of Prototypes is 16
+The number of TopK Graphs is 16
+The number of TopK Prototypes is 8
+E01 UniImb 6 1 val 0.6637091356918943 best 1
+E01 UniImb 6 10 val 0.7182358815581686 best 5
+E01 UniImb 6 20 val 0.5667016806722689 best 19
+E01 UniImb 6 30 val 0.7026595451792302 best 19
+E01 UniImb 6 40 val 0.7036671193974565 best 38
+E01 UniImb 6 50 val 0.5917835867052964 best 38
+E01 UniImb 6 60 val 0.7181318681318681 best 38
+E01 UniImb 6 70 val 0.7475629373994583 best 38
+E01 UniImb 6 80 val 0.7203233739551571 best 38
+E01 UniImb 6 90 val 0.7030152204699509 best 38
+E01 UniImb 6 100 val 0.774024477251523 best 100
+{"scenario": "E01", "dataset": "PROTEINS", "method": "UniImb", "seed": 6, "max_epochs": 200, "stop_epoch": 106, "best_epoch": 100, "macro_f1": 0.6226766120937316, "micro_f1": 0.6686159844054581, "seconds": 205.8958511000019, "lappe_skipped": true}
+Train samples per class: [270, 30]
+Validation samples per class: [270, 30]
+The number of Prototypes is 16
+The number of TopK Graphs is 16
+The number of TopK Prototypes is 8
+E01 UniImb 7 1 val 0.6044160956623403 best 1
+E01 UniImb 7 10 val 0.6499633617045262 best 9
+E01 UniImb 7 20 val 0.6154293355037498 best 12
+E01 UniImb 7 30 val 0.710379620690729 best 12
+E01 UniImb 7 40 val 0.7213622291021672 best 12
+E01 UniImb 7 50 val 0.6647584813634664 best 12
+E01 UniImb 7 60 val 0.698507010022195 best 12
+E01 UniImb 7 70 val 0.7126071714296505 best 62
+E01 UniImb 7 80 val 0.6687862773975569 best 62
+E01 UniImb 7 90 val 0.6912001515582078 best 62
+E01 UniImb 7 100 val 0.709250285502639 best 62
+{"scenario": "E01", "dataset": "PROTEINS", "method": "UniImb", "seed": 7, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 62, "macro_f1": 0.6666695739011743, "micro_f1": 0.7095516569200779, "seconds": 196.50973270000395, "lappe_skipped": true}
+Train samples per class: [270, 30]
+Validation samples per class: [270, 30]
+The number of Prototypes is 16
+The number of TopK Graphs is 16
+The number of TopK Prototypes is 8
+E01 UniImb 8 1 val 0.7056857159467473 best 1
+E01 UniImb 8 10 val 0.7418332699374299 best 5
+E01 UniImb 8 20 val 0.7493734335839599 best 5
+E01 UniImb 8 30 val 0.7384934005131216 best 5
+E01 UniImb 8 40 val 0.7299382716049383 best 5
+E01 UniImb 8 50 val 0.7710278924017251 best 5
+E01 UniImb 8 60 val 0.7255612945548391 best 5
+E01 UniImb 8 70 val 0.7888574008906605 best 5
+E01 UniImb 8 80 val 0.7876642018268812 best 5
+E01 UniImb 8 90 val 0.7659755910025023 best 5
+E01 UniImb 8 100 val 0.730804680971628 best 5
+{"scenario": "E01", "dataset": "PROTEINS", "method": "UniImb", "seed": 8, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 5, "macro_f1": 0.5744044225483913, "micro_f1": 0.5886939571150097, "seconds": 190.11250470000232, "lappe_skipped": true}

@@ -1,0 +1,13 @@
+{
+  "scenario": "E01",
+  "dataset": "PROTEINS",
+  "method": "UniImb",
+  "seed": 10,
+  "max_epochs": 1000,
+  "stop_epoch": 502,
+  "best_epoch": 423,
+  "macro_f1": 0.6788801234779627,
+  "micro_f1": 0.7153996101364523,
+  "seconds": 988.8800235999952,
+  "lappe_skipped": true
+}

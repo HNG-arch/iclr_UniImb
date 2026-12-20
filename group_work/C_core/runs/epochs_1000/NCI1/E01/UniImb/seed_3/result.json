@@ -1,0 +1,13 @@
+{
+  "scenario": "E01",
+  "dataset": "NCI1",
+  "method": "UniImb",
+  "seed": 3,
+  "max_epochs": 1000,
+  "stop_epoch": 503,
+  "best_epoch": 342,
+  "macro_f1": 0.691988195130147,
+  "micro_f1": 0.7990521327014218,
+  "seconds": 872.3443804000126,
+  "lappe_skipped": false
+}

@@ -1,0 +1,89 @@
+
+2026-12-19T10:54:29.186168 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of IMDB-MULTI...
+Loading precomputed random walk position encodings for IMDB-MULTI...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for IMDB-MULTI:
+Average #Nodes per Graph: 13.00
+Average #Edges per Graph: 65.94
+Node Feature Dimension: 1
+Average Node Degree: 10.14
+Data(y=[1500], num_nodes=19502, adj_t=[1500], x=[19502, 1], avg_degree=[1500], pos_enc=[19502, 16])
+tensor([0, 1, 2])
+Train samples per class: [100, 13, 1]
+Validation samples per class: [100, 13, 1]
+E03 GIN-up 4 1 val 0.05495734039423359 best 1
+E03 GIN-up 4 10 val 0.10664724683416273 best 9
+E03 GIN-up 4 20 val 0.13794128576737272 best 13
+E03 GIN-up 4 30 val 0.10642826734780757 best 30
+E03 GIN-up 4 40 val 0.16843762298307752 best 30
+E03 GIN-up 4 50 val 0.1442495126705653 best 30
+E03 GIN-up 4 60 val 0.12896042109525255 best 30
+E03 GIN-up 4 70 val 0.11043676729951239 best 65
+E03 GIN-up 4 80 val 0.15813117699910154 best 80
+E03 GIN-up 4 90 val 0.18570940170940173 best 80
+E03 GIN-up 4 100 val 0.10753736192332682 best 80
+{"scenario": "E03", "dataset": "IMDB-MULTI", "method": "GIN-up", "seed": 4, "max_epochs": 200, "stop_epoch": 106, "best_epoch": 80, "macro_f1": 0.3073565851440181, "micro_f1": 0.39072327044025157, "seconds": 51.16413220000686, "lappe_skipped": false}
+Train samples per class: [100, 13, 1]
+Validation samples per class: [100, 13, 1]
+E03 GIN-up 5 1 val 0.14679089026915113 best 1
+E03 GIN-up 5 10 val 0.28034188034188035 best 2
+E03 GIN-up 5 20 val 0.2341525651356433 best 2
+E03 GIN-up 5 30 val 0.12440136172177024 best 2
+E03 GIN-up 5 40 val 0.23947683522151605 best 2
+E03 GIN-up 5 50 val 0.11728395061728396 best 2
+E03 GIN-up 5 60 val 0.3225732600732601 best 2
+E03 GIN-up 5 70 val 0.3166498146275699 best 2
+E03 GIN-up 5 80 val 0.3396929824561403 best 2
+E03 GIN-up 5 90 val 0.17494824016563149 best 2
+E03 GIN-up 5 100 val 0.29974747474747476 best 2
+{"scenario": "E03", "dataset": "IMDB-MULTI", "method": "GIN-up", "seed": 5, "max_epochs": 200, "stop_epoch": 104, "best_epoch": 2, "macro_f1": 0.16981816153502902, "micro_f1": 0.25157232704402516, "seconds": 41.70974489999935, "lappe_skipped": false}
+Train samples per class: [100, 13, 1]
+Validation samples per class: [100, 13, 1]
+E03 GIN-up 6 1 val 0.30985915492957744 best 1
+E03 GIN-up 6 10 val 0.2461528915363614 best 10
+E03 GIN-up 6 20 val 0.3570478418421173 best 10
+E03 GIN-up 6 30 val 0.21963537817196355 best 10
+E03 GIN-up 6 40 val 0.2932198044780826 best 10
+E03 GIN-up 6 50 val 0.3038011695906433 best 10
+E03 GIN-up 6 60 val 0.2716157716157716 best 10
+E03 GIN-up 6 70 val 0.3020102851799906 best 10
+E03 GIN-up 6 80 val 0.2749832327297116 best 10
+E03 GIN-up 6 90 val 0.3014814814814815 best 10
+E03 GIN-up 6 100 val 0.31034693006523995 best 95
+{"scenario": "E03", "dataset": "IMDB-MULTI", "method": "GIN-up", "seed": 6, "max_epochs": 200, "stop_epoch": 107, "best_epoch": 95, "macro_f1": 0.32783384790099335, "micro_f1": 0.3718553459119497, "seconds": 45.108747499994934, "lappe_skipped": false}
+Train samples per class: [100, 13, 1]
+Validation samples per class: [100, 13, 1]
+E03 GIN-up 7 1 val 0.3113207547169811 best 1
+E03 GIN-up 7 10 val 0.04120392724931595 best 2
+E03 GIN-up 7 20 val 0.06739820565907521 best 17
+E03 GIN-up 7 30 val 0.16317016317016317 best 17
+E03 GIN-up 7 40 val 0.24 best 17
+E03 GIN-up 7 50 val 0.2518518518518518 best 42
+E03 GIN-up 7 60 val 0.16894977168949774 best 42
+E03 GIN-up 7 70 val 0.13930348258706468 best 42
+E03 GIN-up 7 80 val 0.2940411137132449 best 42
+E03 GIN-up 7 90 val 0.170995670995671 best 42
+E03 GIN-up 7 100 val 0.16305916305916304 best 42
+{"scenario": "E03", "dataset": "IMDB-MULTI", "method": "GIN-up", "seed": 7, "max_epochs": 200, "stop_epoch": 104, "best_epoch": 42, "macro_f1": 0.31397340456366624, "micro_f1": 0.324685534591195, "seconds": 44.08349839999573, "lappe_skipped": false}
+Train samples per class: [100, 13, 1]
+Validation samples per class: [100, 13, 1]
+E03 GIN-up 8 1 val 0.0842714196372733 best 1
+E03 GIN-up 8 10 val 0.18399657680787337 best 6
+E03 GIN-up 8 20 val 0.3337623337623337 best 17
+E03 GIN-up 8 30 val 0.2800525730462036 best 30
+E03 GIN-up 8 40 val 0.28619528619528617 best 30
+E03 GIN-up 8 50 val 0.2827027027027027 best 43
+E03 GIN-up 8 60 val 0.33553930105654245 best 60
+E03 GIN-up 8 70 val 0.3386463386463387 best 63
+E03 GIN-up 8 80 val 0.37393162393162394 best 73
+E03 GIN-up 8 90 val 0.34898161947342277 best 73
+E03 GIN-up 8 100 val 0.35684255684255684 best 73
+E03 GIN-up 8 110 val 0.3649732620320856 best 73
+E03 GIN-up 8 120 val 0.34134037953398993 best 73
+E03 GIN-up 8 130 val 0.33839285714285716 best 128
+E03 GIN-up 8 140 val 0.3488350505894366 best 128
+{"scenario": "E03", "dataset": "IMDB-MULTI", "method": "GIN-up", "seed": 8, "max_epochs": 200, "stop_epoch": 147, "best_epoch": 145, "macro_f1": 0.21520768598878534, "micro_f1": 0.2672955974842767, "seconds": 67.15224589999707, "lappe_skipped": false}

@@ -1,0 +1,103 @@
+
+2026-12-19T10:50:58.613847 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of IMDB-MULTI...
+Loading precomputed random walk position encodings for IMDB-MULTI...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for IMDB-MULTI:
+Average #Nodes per Graph: 13.00
+Average #Edges per Graph: 65.94
+Node Feature Dimension: 1
+Average Node Degree: 10.14
+Data(y=[1500], num_nodes=19502, adj_t=[1500], x=[19502, 1], avg_degree=[1500], pos_enc=[19502, 16])
+tensor([0, 1, 2])
+Train samples per class: [100, 13, 1]
+Validation samples per class: [100, 13, 1]
+E03 GIN 4 1 val 0.3115264797507788 best 1
+E03 GIN 4 10 val 0.3115264797507788 best 4
+E03 GIN 4 20 val 0.3115264797507788 best 14
+E03 GIN 4 30 val 0.3115264797507788 best 14
+E03 GIN 4 40 val 0.3115264797507788 best 14
+E03 GIN 4 50 val 0.3115264797507788 best 47
+E03 GIN 4 60 val 0.3115264797507788 best 47
+E03 GIN 4 70 val 0.3115264797507788 best 47
+E03 GIN 4 80 val 0.3115264797507788 best 47
+E03 GIN 4 90 val 0.3115264797507788 best 47
+E03 GIN 4 100 val 0.3115264797507788 best 47
+E03 GIN 4 110 val 0.3115264797507788 best 47
+E03 GIN 4 120 val 0.3115264797507788 best 47
+E03 GIN 4 130 val 0.3115264797507788 best 47
+E03 GIN 4 140 val 0.3115264797507788 best 140
+E03 GIN 4 150 val 0.3115264797507788 best 142
+E03 GIN 4 160 val 0.3115264797507788 best 142
+E03 GIN 4 170 val 0.3115264797507788 best 163
+E03 GIN 4 180 val 0.3115264797507788 best 163
+E03 GIN 4 190 val 0.3115264797507788 best 163
+E03 GIN 4 200 val 0.3115264797507788 best 163
+{"scenario": "E03", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 4, "max_epochs": 200, "stop_epoch": 200, "best_epoch": 163, "macro_f1": 0.13493725316890787, "micro_f1": 0.2358490566037736, "seconds": 54.72823300000164, "lappe_skipped": false}
+Train samples per class: [100, 13, 1]
+Validation samples per class: [100, 13, 1]
+E03 GIN 5 1 val 0.3115264797507788 best 1
+E03 GIN 5 10 val 0.3115264797507788 best 10
+E03 GIN 5 20 val 0.306477093206951 best 15
+E03 GIN 5 30 val 0.3115264797507788 best 25
+E03 GIN 5 40 val 0.30985915492957744 best 25
+E03 GIN 5 50 val 0.3115264797507788 best 49
+E03 GIN 5 60 val 0.30985915492957744 best 49
+E03 GIN 5 70 val 0.3115264797507788 best 49
+E03 GIN 5 80 val 0.3115264797507788 best 49
+E03 GIN 5 90 val 0.30985915492957744 best 49
+E03 GIN 5 100 val 0.3115264797507788 best 49
+{"scenario": "E03", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 5, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 49, "macro_f1": 0.1272264631043257, "micro_f1": 0.2358490566037736, "seconds": 29.25045369999134, "lappe_skipped": false}
+Train samples per class: [100, 13, 1]
+Validation samples per class: [100, 13, 1]
+E03 GIN 6 1 val 0.3115264797507788 best 1
+E03 GIN 6 10 val 0.3042071197411003 best 1
+E03 GIN 6 20 val 0.3113207547169811 best 1
+E03 GIN 6 30 val 0.3115264797507788 best 1
+E03 GIN 6 40 val 0.30985915492957744 best 1
+E03 GIN 6 50 val 0.3115264797507788 best 1
+E03 GIN 6 60 val 0.3115264797507788 best 1
+E03 GIN 6 70 val 0.3115264797507788 best 1
+E03 GIN 6 80 val 0.3115264797507788 best 78
+E03 GIN 6 90 val 0.3115264797507788 best 78
+E03 GIN 6 100 val 0.3042071197411003 best 78
+{"scenario": "E03", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 6, "max_epochs": 200, "stop_epoch": 102, "best_epoch": 78, "macro_f1": 0.17659955377223321, "micro_f1": 0.2429245283018868, "seconds": 23.618373700010125, "lappe_skipped": false}
+Train samples per class: [100, 13, 1]
+Validation samples per class: [100, 13, 1]
+E03 GIN 7 1 val 0.3115264797507788 best 1
+E03 GIN 7 10 val 0.3115264797507788 best 10
+E03 GIN 7 20 val 0.3115264797507788 best 20
+E03 GIN 7 30 val 0.30985915492957744 best 20
+E03 GIN 7 40 val 0.30985915492957744 best 20
+E03 GIN 7 50 val 0.306477093206951 best 20
+E03 GIN 7 60 val 0.3081761006289308 best 20
+E03 GIN 7 70 val 0.30303030303030304 best 20
+E03 GIN 7 80 val 0.3115264797507788 best 20
+E03 GIN 7 90 val 0.30985915492957744 best 20
+E03 GIN 7 100 val 0.30985915492957744 best 20
+{"scenario": "E03", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 7, "max_epochs": 200, "stop_epoch": 103, "best_epoch": 20, "macro_f1": 0.1265768655120804, "micro_f1": 0.23270440251572327, "seconds": 28.244695400004275, "lappe_skipped": false}
+Train samples per class: [100, 13, 1]
+Validation samples per class: [100, 13, 1]
+E03 GIN 8 1 val 0.3115264797507788 best 1
+E03 GIN 8 10 val 0.3115264797507788 best 8
+E03 GIN 8 20 val 0.3115264797507788 best 20
+E03 GIN 8 30 val 0.3115264797507788 best 24
+E03 GIN 8 40 val 0.3115264797507788 best 24
+E03 GIN 8 50 val 0.3115264797507788 best 24
+E03 GIN 8 60 val 0.3115264797507788 best 24
+E03 GIN 8 70 val 0.3115264797507788 best 24
+E03 GIN 8 80 val 0.3115264797507788 best 24
+E03 GIN 8 90 val 0.3115264797507788 best 24
+E03 GIN 8 100 val 0.3115264797507788 best 24
+E03 GIN 8 110 val 0.3115264797507788 best 24
+E03 GIN 8 120 val 0.3115264797507788 best 24
+E03 GIN 8 130 val 0.3115264797507788 best 24
+E03 GIN 8 140 val 0.3115264797507788 best 24
+E03 GIN 8 150 val 0.3115264797507788 best 145
+E03 GIN 8 160 val 0.3115264797507788 best 157
+E03 GIN 8 170 val 0.3115264797507788 best 157
+E03 GIN 8 180 val 0.3115264797507788 best 175
+{"scenario": "E03", "dataset": "IMDB-MULTI", "method": "GIN", "seed": 8, "max_epochs": 200, "stop_epoch": 188, "best_epoch": 175, "macro_f1": 0.1272264631043257, "micro_f1": 0.2358490566037736, "seconds": 56.03452419998939, "lappe_skipped": false}

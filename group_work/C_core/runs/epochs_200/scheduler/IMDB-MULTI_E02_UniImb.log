@@ -1,0 +1,93 @@
+
+2026-12-19T10:34:17.563626 GPU 0 seeds=[4, 5, 6, 7, 8]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of IMDB-MULTI...
+Loading precomputed random walk position encodings for IMDB-MULTI...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for IMDB-MULTI:
+Average #Nodes per Graph: 13.00
+Average #Edges per Graph: 65.94
+Node Feature Dimension: 1
+Average Node Degree: 10.14
+Data(y=[1500], num_nodes=19502, adj_t=[1500], x=[19502, 1], avg_degree=[1500], pos_enc=[19502, 16])
+tensor([0, 1, 2])
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 4 1 val 0.16666666666666666 best 1
+E02 UniImb 4 10 val 0.21942501942501944 best 7
+E02 UniImb 4 20 val 0.20046620046620048 best 15
+E02 UniImb 4 30 val 0.20694058678926028 best 15
+E02 UniImb 4 40 val 0.20370370370370372 best 15
+E02 UniImb 4 50 val 0.20046620046620048 best 15
+E02 UniImb 4 60 val 0.21942501942501944 best 15
+E02 UniImb 4 70 val 0.21600621600621603 best 15
+E02 UniImb 4 80 val 0.43193029662374266 best 80
+E02 UniImb 4 90 val 0.333986729667829 best 80
+E02 UniImb 4 100 val 0.3174324883726593 best 80
+{"scenario": "E02", "dataset": "IMDB-MULTI", "method": "UniImb", "seed": 4, "max_epochs": 200, "stop_epoch": 105, "best_epoch": 80, "macro_f1": 0.3986145082835544, "micro_f1": 0.5016666666666667, "seconds": 59.401769799995236, "lappe_skipped": true}
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 5 1 val 0.16666666666666666 best 1
+E02 UniImb 5 10 val 0.21264367816091956 best 9
+E02 UniImb 5 20 val 0.2230499656002752 best 9
+E02 UniImb 5 30 val 0.21942501942501944 best 9
+E02 UniImb 5 40 val 0.302047340338011 best 9
+E02 UniImb 5 50 val 0.3162557249513771 best 48
+E02 UniImb 5 60 val 0.31636609005030053 best 48
+E02 UniImb 5 70 val 0.33262710420500236 best 48
+E02 UniImb 5 80 val 0.3830652413965825 best 48
+E02 UniImb 5 90 val 0.3034808381582575 best 48
+E02 UniImb 5 100 val 0.3524876090093481 best 48
+{"scenario": "E02", "dataset": "IMDB-MULTI", "method": "UniImb", "seed": 5, "max_epochs": 200, "stop_epoch": 105, "best_epoch": 48, "macro_f1": 0.44446589467580994, "micro_f1": 0.4691666666666667, "seconds": 57.637398100006976, "lappe_skipped": true}
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 6 1 val 0.16498316498316498 best 1
+E02 UniImb 6 10 val 0.3469704589683598 best 9
+E02 UniImb 6 20 val 0.5059577218607889 best 9
+E02 UniImb 6 30 val 0.21600621600621603 best 9
+E02 UniImb 6 40 val 0.30479680573040663 best 38
+E02 UniImb 6 50 val 0.36287568306010926 best 38
+E02 UniImb 6 60 val 0.21942501942501944 best 52
+E02 UniImb 6 70 val 0.30539215686274507 best 52
+E02 UniImb 6 80 val 0.39632360820708606 best 52
+E02 UniImb 6 90 val 0.38941299790356393 best 88
+E02 UniImb 6 100 val 0.3857270693512304 best 88
+E02 UniImb 6 110 val 0.3966755753133462 best 88
+E02 UniImb 6 120 val 0.40043098725300413 best 88
+E02 UniImb 6 130 val 0.3929037467700258 best 88
+{"scenario": "E02", "dataset": "IMDB-MULTI", "method": "UniImb", "seed": 6, "max_epochs": 200, "stop_epoch": 133, "best_epoch": 88, "macro_f1": 0.36576047954101076, "micro_f1": 0.44666666666666666, "seconds": 69.58502759999828, "lappe_skipped": true}
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 7 1 val 0.32414984542644115 best 1
+E02 UniImb 7 10 val 0.36645026632869016 best 9
+E02 UniImb 7 20 val 0.4042644426968547 best 19
+E02 UniImb 7 30 val 0.4041650345998172 best 19
+E02 UniImb 7 40 val 0.41929713197530155 best 39
+E02 UniImb 7 50 val 0.4486666555066374 best 39
+E02 UniImb 7 60 val 0.4277220364176886 best 56
+E02 UniImb 7 70 val 0.3798510846062635 best 56
+E02 UniImb 7 80 val 0.43681339871898706 best 56
+E02 UniImb 7 90 val 0.42036417688591604 best 90
+E02 UniImb 7 100 val 0.35113806941763936 best 90
+{"scenario": "E02", "dataset": "IMDB-MULTI", "method": "UniImb", "seed": 7, "max_epochs": 200, "stop_epoch": 103, "best_epoch": 90, "macro_f1": 0.45615792620111356, "micro_f1": 0.4841666666666667, "seconds": 58.00194740000006, "lappe_skipped": true}
+The number of Prototypes is 16
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 8
+E02 UniImb 8 1 val 0.21249014818008038 best 1
+E02 UniImb 8 10 val 0.38176860077797165 best 9
+E02 UniImb 8 20 val 0.21942501942501944 best 9
+E02 UniImb 8 30 val 0.36370895718413454 best 25
+E02 UniImb 8 40 val 0.3808902799513128 best 25
+E02 UniImb 8 50 val 0.32011506061228684 best 25
+E02 UniImb 8 60 val 0.3414667769506479 best 25
+E02 UniImb 8 70 val 0.3225923619759236 best 25
+E02 UniImb 8 80 val 0.2586733860619211 best 25
+E02 UniImb 8 90 val 0.3676578184134203 best 25
+E02 UniImb 8 100 val 0.2564207930963633 best 25
+{"scenario": "E02", "dataset": "IMDB-MULTI", "method": "UniImb", "seed": 8, "max_epochs": 200, "stop_epoch": 103, "best_epoch": 25, "macro_f1": 0.34779874213836476, "micro_f1": 0.43583333333333335, "seconds": 52.839278599989484, "lappe_skipped": true}

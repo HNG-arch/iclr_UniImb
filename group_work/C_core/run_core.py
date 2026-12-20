@@ -157,7 +157,9 @@ def configure(args, name, scenario):
 
 
 def save_json(path, obj):
-    path.write_text(json.dumps(obj, indent=2), encoding="utf-8")
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(obj, indent=2), encoding="utf-8")
+    temporary.replace(path)
 
 def make_split(dataset, args, scenario, seed):
     seed_everything(seed)

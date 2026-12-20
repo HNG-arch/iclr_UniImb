@@ -38,6 +38,7 @@ def main():
         methods=["UniImb","GIN"]+(["GIN-up"] if scenario!="E02" else [])
         for method in methods:
             stopped=[]
+            paired={50:[],200:[]}
             for seed in (1,2,3):
                 old=run_path(50,dataset,scenario,method,seed)
                 new=run_path(200,dataset,scenario,method,seed)
@@ -49,15 +50,16 @@ def main():
                 assert load(old/"split.json")==load(new/"split.json"),f"Split changed: {new}"
                 assert len(read_csv(new/"epochs.csv"))==result["stop_epoch"]
                 stopped.append(result["stop_epoch"])
+                paired[50].append(load(old/"result.json"))
+                paired[200].append(result)
                 total+=1
             row={"dataset":dataset,"scenario":scenario,"method":method,"n":3,
                  "mean_stop_epoch_200":statistics.mean(stopped)}
             for metric in ("macro","micro"):
                 for budget in (50,200):
-                    src=data[budget][dataset,scenario,method]
-                    assert int(src["n"])==3
-                    for stat in ("mean","std"):
-                        row[f"{metric}_{budget}_{stat}"]=float(src[f"{metric}_{stat}"])
+                    values=[100*item[f"{metric}_f1"] for item in paired[budget]]
+                    row[f"{metric}_{budget}_mean"]=statistics.mean(values)
+                    row[f"{metric}_{budget}_std"]=statistics.pstdev(values)
                 row[f"{metric}_change_pp"]=row[f"{metric}_200_mean"]-row[f"{metric}_50_mean"]
                 if method=="UniImb":
                     paper=float(data[50][dataset,scenario,method][f"paper_{metric}_mean"])
@@ -121,7 +123,7 @@ def main():
     lines+=["",f"IMDB-MULTI E03 的训练集各类别实际样本数为 {rare}。极少的尾类独立样本限制了模型可获得的类别信息，重复训练后仍需考虑少数类过拟合。","",
              "本轮对照使用相同的 3 个种子和数据划分，所有 144 次实验均验证过与 50 轮版索引一致。原文为 20 次重复，官方默认最大 1000 轮。结果应当作为延长训练的补充证据。","",
              "## 原始结果","","- runs/epochs_200/all_datasets/budget_comparison.csv 包含每个方法的 50、200 轮统计和相应变化。",
-             "- runs/epochs_200/all_datasets/per_seed.csv 包含全部 144 次独立训练记录。",
+             "- runs/epochs_200/all_datasets/per_seed.csv 包含后续扩充实验，本对照使用其中种子 1–3 的 144 次记录。",
              "- 每次训练的配置、样本索引、逐轮验证日志与结果 JSON 保存在对应种子文件夹。"]
     (ROOT/"C成员200轮补充实验说明.md").write_text("\n".join(lines)+"\n",encoding="utf-8-sig")
     print(f"Verified {total} additional runs and matching splits")
