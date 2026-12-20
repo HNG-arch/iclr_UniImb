@@ -1,0 +1,74 @@
+{
+  "evidence_archive": "group_work/E_improvement/proteins_reproduction/evidence.tar.gz",
+  "code_sha256": {
+    "__init__.py": "6174f34acec52300e41e4c9edc5c36e5713ecd0835aa845267bf955f54028635",
+    "aggregate_and_plot.py": "11a974b6b9c8adf7850390a3836a97bcb2f48100f8039cfd9a78260969811974",
+    "audit_reproduction.py": "fd6e9e1241e7d721a2b60a78fb1f9f3aa72f80eb9f13f975e0feb956a81a8911",
+    "balopt_mp.py": "7b8f9b3391be38a31da38a914eda0ea6b783953f854b64b4315103a6510b78e6",
+    "data_utils.py": "1b48aa1eb84355b7ad7d31e8db53354f220aada6f3a2f60dd0b6643b466d15f1",
+    "dbp_mp.py": "c6b31a181f553cf785b76ddf998fa63510bb7f237da607e157f24d91b8697a1f",
+    "eval_stability.py": "46558dc9fbd95d02918f5a687460f9d97c8b28ae1f095cc5be9cdd8504f7d157",
+    "model_mp.py": "71cd36ec76077bfc695a750e5c34e367bfc656640a5131fda086a769f0d32036",
+    "run_class_experiment.py": "a7660056cccac2675279039afa701c8556cfb7974c44b872cca612075d0f945b",
+    "run_stages.sh": "b2394d2881fa057b7b1865d2176afae553c1529134c180e981cc6138351f23a5",
+    "run_topology_experiment.py": "d5ef377a39719e72d2422b28363481b840e28f3d27d3a2badf7aa06d3946c792",
+    "splits_io.py": "b241516fa20a868dd02f44712b97b69e573dd4bc35fe5980c902309f49d62d59",
+    "tests/test_uniimb_mp.py": "dd232ad6f1b1001d3515f6bc8ddf3b2f136ab6ee722a5eb7c56f7035635ff201"
+  },
+  "reproduction_20seed_audit": {
+    "num_seeds": 20,
+    "macro_f1_mean_pct": 68.11695975547349,
+    "macro_f1_std_pct": 4.8462049770666855,
+    "micro_f1_mean_pct": 71.7933723196881,
+    "micro_f1_std_pct": 5.715890242723922,
+    "class0_recall_mean_pct": 79.14634146341464,
+    "class1_recall_mean_pct": 69.47435897435898,
+    "best_epoch_min": 3,
+    "best_epoch_max": 477,
+    "best_epoch_median": 223.0,
+    "stop_epoch_min": 502,
+    "stop_epoch_max": 539,
+    "val_loss_mean_abs_epoch_jump": 1.5645199597773516,
+    "val_loss_mean_last100_std": 3.996316997197533,
+    "test_batch_purity": {
+      "batch_size": 32,
+      "num_batches": [
+        17
+      ],
+      "single_class_batches_per_seed": [
+        16
+      ],
+      "seeds_with_16_of_17_single_class": 20
+    },
+    "val_upsampled_batch_purity": {
+      "batch_size": 32,
+      "num_batches": [
+        17
+      ],
+      "single_class_batches_per_seed": [
+        16
+      ],
+      "seeds_with_16_of_17_single_class": 20
+    }
+  },
+  "synthetic_module_audit": {
+    "load_balance_300_batches": {
+      "total_batches": 300,
+      "merged_count_min": 86,
+      "merged_count_max": 162,
+      "official_target_used": 32.0,
+      "true_merged_target": 128.0,
+      "official_all_same_sign_batches": 300,
+      "global_fixed_all_same_sign_batches": 0,
+      "per_head_all_same_sign_batches": 0
+    },
+    "batch_dependence_20_contexts": {
+      "official_target_max_abs_shift": 0.06692489981651306,
+      "mp_frozen_target_max_abs_shift": 0.0,
+      "official_bs1_runnable": false,
+      "official_bs1_error": "RuntimeError: selected index k out of range",
+      "mp_frozen_bs1_runnable": true,
+      "mp_frozen_bs1_vs_bs32_max_abs_diff": 4.76837158203125e-07
+    }
+  }
+}
