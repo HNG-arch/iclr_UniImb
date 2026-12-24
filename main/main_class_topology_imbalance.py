@@ -151,7 +151,7 @@ def train(encoder, data_loader, optimizer, args, device, epoch, scheduler, bias)
         avg_train_loss = total_loss / (i + 1)
     return avg_train_loss, topk
 
-def eval(encoder, data_loader, args, device, epoch, bias):
+def eval(encoder, data_loader, args, device, epoch, bias, *, include_confusion=False):
     encoder.eval()
     pred, truth = [], []
     probas = []
@@ -188,7 +188,7 @@ def eval(encoder, data_loader, args, device, epoch, bias):
     except ValueError:
         auroc = -1  
 
-    return {
+    metrics = {
         'loss': total_loss / (i + 1),
         'F1-macro': f1_macro,
         'F1-micro': f1_micro,
@@ -196,6 +196,12 @@ def eval(encoder, data_loader, args, device, epoch, bias):
         'Balanced Accuracy': balanced_acc,
         'AUROC': auroc
     }
+    if include_confusion:
+        from sklearn.metrics import confusion_matrix
+        metrics['confusion'] = confusion_matrix(
+            truth_np, pred_np, labels=range(args.n_class)
+        ).tolist()
+    return metrics
 
 if __name__ == '__main__':
     args = parse_args()

@@ -1,0 +1,69 @@
+
+2026-12-24T19:36:49.768815 GPU 0 seeds=[1]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of REDDIT-BINARY...
+Loading precomputed random walk position encodings for REDDIT-BINARY...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for REDDIT-BINARY:
+Average #Nodes per Graph: 429.63
+Average #Edges per Graph: 497.75
+Node Feature Dimension: 1
+Average Node Degree: 2.32
+Data(y=[2000], num_nodes=859254, adj_t=[2000], x=[859254, 1], avg_degree=[2000], pos_enc=[859254, 3])
+tensor([0, 1])
+Train samples per class: [20, 180]
+Validation samples per class: [20, 180]
+E03 GIN-up 1 1 val 0.47229551451187335 best 1
+E03 GIN-up 1 10 val 0.10273213025506604 best 6
+E03 GIN-up 1 20 val 0.15328540294095544 best 6
+E03 GIN-up 1 30 val 0.10855934124046235 best 25
+E03 GIN-up 1 40 val 0.6078883635105524 best 25
+E03 GIN-up 1 50 val 0.47229551451187335 best 25
+E03 GIN-up 1 60 val 0.16447779862414008 best 57
+E03 GIN-up 1 70 val 0.6021939605810379 best 67
+E03 GIN-up 1 80 val 0.45054945054945056 best 67
+E03 GIN-up 1 90 val 0.31246976140154314 best 67
+E03 GIN-up 1 100 val 0.3268053855569155 best 67
+E03 GIN-up 1 110 val 0.40640124067488437 best 67
+E03 GIN-up 1 120 val 0.41333333333333333 best 67
+E03 GIN-up 1 130 val 0.6468073241007528 best 126
+E03 GIN-up 1 140 val 0.44317065181788406 best 139
+E03 GIN-up 1 150 val 0.5122577332819921 best 141
+E03 GIN-up 1 160 val 0.37704571850913315 best 141
+E03 GIN-up 1 170 val 0.7585055756800909 best 161
+E03 GIN-up 1 180 val 0.6078883635105524 best 178
+E03 GIN-up 1 190 val 0.5776478232618583 best 178
+E03 GIN-up 1 200 val 0.5234739420785932 best 178
+E03 GIN-up 1 210 val 0.6709173179761415 best 178
+E03 GIN-up 1 220 val 0.6373353693452949 best 178
+E03 GIN-up 1 230 val 0.6417910447761195 best 178
+E03 GIN-up 1 240 val 0.7673742366967142 best 178
+E03 GIN-up 1 250 val 0.7522913054248204 best 178
+E03 GIN-up 1 260 val 0.69433465085639 best 178
+E03 GIN-up 1 270 val 0.6062167483557455 best 178
+E03 GIN-up 1 280 val 0.7522913054248204 best 178
+E03 GIN-up 1 290 val 0.7522913054248204 best 178
+E03 GIN-up 1 300 val 0.7120500782472613 best 294
+E03 GIN-up 1 310 val 0.7622282608695652 best 294
+E03 GIN-up 1 320 val 0.7622282608695652 best 294
+E03 GIN-up 1 330 val 0.5738008121909051 best 294
+E03 GIN-up 1 340 val 0.6885382059800664 best 294
+E03 GIN-up 1 350 val 0.7727074044933998 best 345
+E03 GIN-up 1 360 val 0.7961956521739131 best 345
+E03 GIN-up 1 370 val 0.7428479588556733 best 345
+E03 GIN-up 1 380 val 0.7120526532291238 best 380
+E03 GIN-up 1 390 val 0.7073689811119979 best 380
+E03 GIN-up 1 400 val 0.7727074044933998 best 380
+E03 GIN-up 1 410 val 0.7477477477477478 best 380
+E03 GIN-up 1 420 val 0.7282608695652174 best 380
+E03 GIN-up 1 430 val 0.7192634794814632 best 380
+E03 GIN-up 1 440 val 0.7749919639987142 best 380
+E03 GIN-up 1 450 val 0.7282608695652174 best 380
+E03 GIN-up 1 460 val 0.7428479588556733 best 380
+E03 GIN-up 1 470 val 0.7282608695652174 best 380
+E03 GIN-up 1 480 val 0.7622282608695652 best 380
+E03 GIN-up 1 490 val 0.7477477477477478 best 380
+E03 GIN-up 1 500 val 0.68 best 380
+{"scenario": "E03", "dataset": "REDDIT-BINARY", "method": "GIN-up", "seed": 1, "max_epochs": 1000, "stop_epoch": 505, "best_epoch": 380, "macro_f1": 0.5546973518284993, "micro_f1": 0.57625, "seconds": 72.81508670000039, "lappe_skipped": false}

@@ -1,0 +1,70 @@
+
+2026-12-24T19:27:16.449698 GPU 0 seeds=[1]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed eigenvalues and eigenvectors of NCI1...
+Loading precomputed average degrees of NCI1...
+Loading precomputed random walk position encodings for NCI1...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for NCI1:
+Average #Nodes per Graph: 29.87
+Average #Edges per Graph: 32.30
+Node Feature Dimension: 37
+Average Node Degree: 2.16
+Data(x=[122747, 37], y=[4110], adj_t=[4110], eigen_values=[122747], eigen_vectors=[4422013], avg_degree=[4110], pos_enc=[122747, 3])
+tensor([0, 1])
+Train samples per class: [41, 370]
+Validation samples per class: [41, 370]
+E03 GIN-up 1 1 val 0.09070796460176991 best 1
+E03 GIN-up 1 10 val 0.5096798550286922 best 5
+E03 GIN-up 1 20 val 0.5436325906509393 best 12
+E03 GIN-up 1 30 val 0.5828707539353769 best 12
+E03 GIN-up 1 40 val 0.5722113118617439 best 12
+E03 GIN-up 1 50 val 0.6008271767953992 best 12
+E03 GIN-up 1 60 val 0.5733635676492819 best 12
+E03 GIN-up 1 70 val 0.5867638905855047 best 12
+E03 GIN-up 1 80 val 0.5867616254713028 best 12
+E03 GIN-up 1 90 val 0.5990040673584978 best 12
+E03 GIN-up 1 100 val 0.6194444444444445 best 12
+E03 GIN-up 1 110 val 0.5990040673584978 best 12
+E03 GIN-up 1 120 val 0.5926256318763009 best 12
+E03 GIN-up 1 130 val 0.576182092555332 best 12
+E03 GIN-up 1 140 val 0.5926256318763009 best 12
+E03 GIN-up 1 150 val 0.5992776808887547 best 12
+E03 GIN-up 1 160 val 0.6037973091915001 best 12
+E03 GIN-up 1 170 val 0.5764684488088744 best 12
+E03 GIN-up 1 180 val 0.5655831463114457 best 12
+E03 GIN-up 1 190 val 0.5970588235294118 best 12
+E03 GIN-up 1 200 val 0.5736072206660442 best 12
+E03 GIN-up 1 210 val 0.6163302418621568 best 12
+E03 GIN-up 1 220 val 0.6036064998830957 best 12
+E03 GIN-up 1 230 val 0.6037973091915001 best 12
+E03 GIN-up 1 240 val 0.6030933366034612 best 12
+E03 GIN-up 1 250 val 0.6036064998830957 best 12
+E03 GIN-up 1 260 val 0.6079286887168661 best 12
+E03 GIN-up 1 270 val 0.6131904727430681 best 12
+E03 GIN-up 1 280 val 0.5905558876270174 best 12
+E03 GIN-up 1 290 val 0.5648519704594471 best 12
+E03 GIN-up 1 300 val 0.5808290372605726 best 12
+E03 GIN-up 1 310 val 0.5655831463114457 best 12
+E03 GIN-up 1 320 val 0.5960988683740321 best 12
+E03 GIN-up 1 330 val 0.6036064998830957 best 12
+E03 GIN-up 1 340 val 0.5860404984891989 best 12
+E03 GIN-up 1 350 val 0.5829293043184125 best 12
+E03 GIN-up 1 360 val 0.5927917958747764 best 12
+E03 GIN-up 1 370 val 0.5990013774104683 best 12
+E03 GIN-up 1 380 val 0.5872073002754821 best 12
+E03 GIN-up 1 390 val 0.5787534626038782 best 12
+E03 GIN-up 1 400 val 0.6082516339869282 best 12
+E03 GIN-up 1 410 val 0.5970851578328213 best 12
+E03 GIN-up 1 420 val 0.5997924814430522 best 12
+E03 GIN-up 1 430 val 0.5824412726732084 best 12
+E03 GIN-up 1 440 val 0.5950738916256157 best 12
+E03 GIN-up 1 450 val 0.5915945756371288 best 12
+E03 GIN-up 1 460 val 0.579582651391162 best 12
+E03 GIN-up 1 470 val 0.6083382966051221 best 12
+E03 GIN-up 1 480 val 0.6015235457063712 best 12
+E03 GIN-up 1 490 val 0.5808290372605726 best 12
+E03 GIN-up 1 500 val 0.5716200119118523 best 12
+{"scenario": "E03", "dataset": "NCI1", "method": "GIN-up", "seed": 1, "max_epochs": 1000, "stop_epoch": 504, "best_epoch": 12, "macro_f1": 0.5819507551431389, "micro_f1": 0.583029197080292, "seconds": 108.21493689999988, "lappe_skipped": false}

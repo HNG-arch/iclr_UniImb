@@ -1,0 +1,70 @@
+
+2026-12-24T19:12:23.151556 GPU 0 seeds=[1]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of DD...
+Loading precomputed random walk position encodings for DD...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for DD:
+Average #Nodes per Graph: 284.32
+Average #Edges per Graph: 715.66
+Node Feature Dimension: 89
+Average Node Degree: 5.03
+Data(x=[334925, 89], y=[1178], adj_t=[1178], avg_degree=[1178], pos_enc=[334925, 16])
+tensor([0, 1])
+Train samples per class: [30, 270]
+Validation samples per class: [30, 270]
+Reversed class quotas to retain both test classes: [270, 30] [270, 30]
+E01 GIN-up 1 1 val 0.09090909090909091 best 1
+E01 GIN-up 1 10 val 0.611707235606029 best 3
+E01 GIN-up 1 20 val 0.5999438517686693 best 3
+E01 GIN-up 1 30 val 0.6154832094334786 best 3
+E01 GIN-up 1 40 val 0.5616049434261617 best 3
+E01 GIN-up 1 50 val 0.5271867612293144 best 3
+E01 GIN-up 1 60 val 0.5738636363636364 best 3
+E01 GIN-up 1 70 val 0.6336996336996337 best 70
+E01 GIN-up 1 80 val 0.6186929147823003 best 70
+E01 GIN-up 1 90 val 0.5991856470288841 best 70
+E01 GIN-up 1 100 val 0.6111111111111112 best 70
+E01 GIN-up 1 110 val 0.5498441768304413 best 70
+E01 GIN-up 1 120 val 0.6222568653315745 best 70
+E01 GIN-up 1 130 val 0.6209994385176867 best 70
+E01 GIN-up 1 140 val 0.6186929147823003 best 70
+E01 GIN-up 1 150 val 0.6171225552757752 best 70
+E01 GIN-up 1 160 val 0.633319752583429 best 70
+E01 GIN-up 1 170 val 0.646415943426551 best 70
+E01 GIN-up 1 180 val 0.6023584258878376 best 70
+E01 GIN-up 1 190 val 0.6204022863126664 best 70
+E01 GIN-up 1 200 val 0.5964264771825739 best 70
+E01 GIN-up 1 210 val 0.5997488620310784 best 70
+E01 GIN-up 1 220 val 0.5830608240680183 best 70
+E01 GIN-up 1 230 val 0.6367583816959625 best 70
+E01 GIN-up 1 240 val 0.6023584258878376 best 70
+E01 GIN-up 1 250 val 0.5892775650310522 best 70
+E01 GIN-up 1 260 val 0.596014004847832 best 70
+E01 GIN-up 1 270 val 0.611707235606029 best 70
+E01 GIN-up 1 280 val 0.6185316231755861 best 280
+E01 GIN-up 1 290 val 0.592999592999593 best 286
+E01 GIN-up 1 300 val 0.566650616689507 best 286
+E01 GIN-up 1 310 val 0.6259010310532559 best 286
+E01 GIN-up 1 320 val 0.6421838328652226 best 286
+E01 GIN-up 1 330 val 0.5942231336445744 best 286
+E01 GIN-up 1 340 val 0.6462976276060388 best 286
+E01 GIN-up 1 350 val 0.6075866579463702 best 286
+E01 GIN-up 1 360 val 0.5830608240680183 best 286
+E01 GIN-up 1 370 val 0.552660492858264 best 286
+E01 GIN-up 1 380 val 0.6631106120157215 best 286
+E01 GIN-up 1 390 val 0.6190989188565272 best 286
+E01 GIN-up 1 400 val 0.6204022863126664 best 286
+E01 GIN-up 1 410 val 0.6566383257030739 best 286
+E01 GIN-up 1 420 val 0.5297092288242731 best 286
+E01 GIN-up 1 430 val 0.6585147114621779 best 286
+E01 GIN-up 1 440 val 0.633319752583429 best 286
+E01 GIN-up 1 450 val 0.6075073146364091 best 286
+E01 GIN-up 1 460 val 0.6249866066645238 best 286
+E01 GIN-up 1 470 val 0.6555683122847302 best 286
+E01 GIN-up 1 480 val 0.590373783922171 best 286
+E01 GIN-up 1 490 val 0.5788882650196518 best 286
+E01 GIN-up 1 500 val 0.5606985963784421 best 286
+{"scenario": "E01", "dataset": "DD", "method": "GIN-up", "seed": 1, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 286, "macro_f1": 0.33687002652519893, "micro_f1": 0.35121107266435986, "seconds": 115.32031839999945, "lappe_skipped": false}

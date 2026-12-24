@@ -1,0 +1,73 @@
+
+2026-12-24T19:15:13.160908 GPU 0 seeds=[1]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of DD...
+Loading precomputed random walk position encodings for DD...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for DD:
+Average #Nodes per Graph: 284.32
+Average #Edges per Graph: 715.66
+Node Feature Dimension: 89
+Average Node Degree: 5.03
+Data(x=[334925, 89], y=[1178], adj_t=[1178], avg_degree=[1178], pos_enc=[334925, 16])
+tensor([0, 1])
+Train samples per class: [11, 106]
+Validation samples per class: [11, 106]
+E03 GIN 1 1 val 0.47533632286995514 best 1
+E03 GIN 1 10 val 0.6388888888888888 best 10
+E03 GIN 1 20 val 0.4608294930875576 best 15
+E03 GIN 1 30 val 0.45699257425742573 best 15
+E03 GIN 1 40 val 0.4892857142857143 best 15
+E03 GIN 1 50 val 0.4686291000841043 best 15
+E03 GIN 1 60 val 0.4481132075471698 best 15
+E03 GIN 1 70 val 0.4558139534883721 best 15
+E03 GIN 1 80 val 0.4681818181818182 best 15
+E03 GIN 1 90 val 0.4507042253521127 best 15
+E03 GIN 1 100 val 0.5240384615384616 best 15
+E03 GIN 1 110 val 0.4807692307692307 best 15
+E03 GIN 1 120 val 0.4937152276942097 best 15
+E03 GIN 1 130 val 0.4807692307692307 best 15
+E03 GIN 1 140 val 0.4481132075471698 best 15
+E03 GIN 1 150 val 0.463302752293578 best 15
+E03 GIN 1 160 val 0.4532710280373832 best 15
+E03 GIN 1 170 val 0.4292682926829268 best 15
+E03 GIN 1 180 val 0.44549763033175355 best 15
+E03 GIN 1 190 val 0.4532710280373832 best 15
+E03 GIN 1 200 val 0.5130966952264382 best 15
+E03 GIN 1 210 val 0.4481132075471698 best 15
+E03 GIN 1 220 val 0.49828473413379076 best 15
+E03 GIN 1 230 val 0.44549763033175355 best 15
+E03 GIN 1 240 val 0.44019138755980863 best 15
+E03 GIN 1 250 val 0.4558139534883721 best 15
+E03 GIN 1 260 val 0.4892857142857143 best 15
+E03 GIN 1 270 val 0.4481132075471698 best 15
+E03 GIN 1 280 val 0.463302752293578 best 15
+E03 GIN 1 290 val 0.4532710280373832 best 15
+E03 GIN 1 300 val 0.5079899074852817 best 15
+E03 GIN 1 310 val 0.536986301369863 best 15
+E03 GIN 1 320 val 0.4292682926829268 best 15
+E03 GIN 1 330 val 0.463302752293578 best 15
+E03 GIN 1 340 val 0.4681818181818182 best 15
+E03 GIN 1 350 val 0.49828473413379076 best 15
+E03 GIN 1 360 val 0.4681818181818182 best 15
+E03 GIN 1 370 val 0.4657534246575342 best 15
+E03 GIN 1 380 val 0.4657534246575342 best 15
+E03 GIN 1 390 val 0.4608294930875576 best 15
+E03 GIN 1 400 val 0.4583333333333333 best 15
+E03 GIN 1 410 val 0.4481132075471698 best 15
+E03 GIN 1 420 val 0.4608294930875576 best 15
+E03 GIN 1 430 val 0.4608294930875576 best 15
+E03 GIN 1 440 val 0.4608294930875576 best 15
+E03 GIN 1 450 val 0.4608294930875576 best 15
+E03 GIN 1 460 val 0.463302752293578 best 15
+E03 GIN 1 470 val 0.4608294930875576 best 15
+E03 GIN 1 480 val 0.463302752293578 best 15
+E03 GIN 1 490 val 0.4608294930875576 best 15
+E03 GIN 1 500 val 0.4558139534883721 best 15
+E03 GIN 1 510 val 0.4375 best 15
+E03 GIN 1 520 val 0.463302752293578 best 15
+E03 GIN 1 530 val 0.463302752293578 best 15
+E03 GIN 1 540 val 0.4657534246575342 best 15
+{"scenario": "E03", "dataset": "DD", "method": "GIN", "seed": 1, "max_epochs": 1000, "stop_epoch": 540, "best_epoch": 15, "macro_f1": 0.3457294042577078, "micro_f1": 0.3591101694915254, "seconds": 35.025876899999275, "lappe_skipped": false}

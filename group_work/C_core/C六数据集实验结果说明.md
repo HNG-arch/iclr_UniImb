@@ -1,4 +1,4 @@
-﻿# UniImb 成员 C 六数据集核心实验结果
+﻿# UniImb 成员 C 六数据集核心实验结果（50 轮上限）
 
 在 Windows RTX 4060 Laptop 8GB 上完成 6 个数据集、3 类不平衡场景、8 种配置组合（每数据集）、3 个随机种子、合计 144 次有效训练。每次训练最多 50 轮。Macro-F1、Micro-F1 均报告百分比和总体标准差（ddof=0），与官方统计方式一致。原论文采用 20 次运行，官方入口默认 1000 轮。
 
@@ -82,9 +82,9 @@
 
 ## 结果图与记录
 
-![UniImb 本机与论文结果](runs/epochs_50/all_datasets/uniimb_paper_comparison.png)
+![六数据集结果对照](runs/epochs_50/all_datasets/core_results.png)
 
-[完整基线对照图](runs/epochs_50/all_datasets/core_results.png)
+[主模型与论文均值对照](runs/epochs_50/all_datasets/uniimb_paper_comparison.png)
 
 - runs/epochs_50/all_datasets/summary.csv 包含全部 48 组配置汇总。
 - runs/epochs_50/all_datasets/per_seed.csv 包含 144 次训练原始结果。

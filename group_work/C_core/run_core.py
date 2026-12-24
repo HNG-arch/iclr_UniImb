@@ -234,6 +234,10 @@ def run_one(dataset, args, scenario, method, seed, epochs, folder):
     folder.mkdir(parents=True, exist_ok=True)
     start = time.perf_counter()
     parts, split = make_split(dataset, args, scenario, seed)
+    if method != "UniImb":
+        reference = folder.parent.parent / "UniImb" / folder.name / "split.json"
+        if reference.exists() and json.loads(reference.read_text(encoding="utf-8")) != split:
+            raise ValueError(f"Baseline split differs from UniImb: {folder}")
     save_json(folder / "split.json", split)
     seed_everything(seed)
     subsets = [dataset[torch.tensor(ids)] for ids in parts]
@@ -283,7 +287,11 @@ def run_one(dataset, args, scenario, method, seed, epochs, folder):
                 val = baseline_epoch(model, loaders[1], device, args.n_class)
             if val["loss"] < best_loss:
                 best_loss, best_epoch = val["loss"], epoch
-                best_test = experiment.eval(model, loaders[2], args, device, epoch, bias) if method=="UniImb" else baseline_epoch(model, loaders[2], device, args.n_class)
+                if method == "UniImb":
+                    options = {"include_confusion": True} if scenario == "E03" else {}
+                    best_test = experiment.eval(model, loaders[2], args, device, epoch, bias, **options)
+                else:
+                    best_test = baseline_epoch(model, loaders[2], device, args.n_class)
             writer.writerow([epoch,val["loss"],val["F1-macro"],val["F1-micro"],best_epoch]); f.flush()
             val_history.append(val["loss"])
             if epoch == 1 or epoch % 10 == 0:
@@ -295,6 +303,17 @@ def run_one(dataset, args, scenario, method, seed, epochs, folder):
     result = {"scenario":scenario,"dataset":args.dataset,"method":method,"seed":seed,"max_epochs":epochs,
               "stop_epoch":epoch,"best_epoch":best_epoch,"macro_f1":best_test["F1-macro"],"micro_f1":best_test["F1-micro"],
               "seconds":time.perf_counter()-start,"lappe_skipped":bool(getattr(getattr(model,"embedding",None),"memory_error_occurred",False))}
+    if "confusion" in best_test:
+        matrix = np.asarray(best_test["confusion"])
+        if matrix.sum(axis=1).tolist() != split["test"]["class_counts"]:
+            raise ValueError(f"Test counts differ from the split: {folder}")
+        save_json(folder / "confusion.json", {
+            "best_epoch": best_epoch,
+            "labels": list(range(args.n_class)),
+            "rows": "true class", "columns": "predicted class",
+            "matrix": matrix.tolist(),
+            "predicted_counts": matrix.sum(axis=0).tolist(),
+        })
     save_json(folder / "result.json", result)
     print(json.dumps(result), flush=True)
 

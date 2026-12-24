@@ -1,0 +1,147 @@
+PLAN: Complete seed 11
+PLAN: E03 seeds 12-20
+PLAN: Baseline pilot, seed 1
+Paired comparison updated: 18/18 configurations. C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000\all_datasets\paired_200_1000.csv
+START: Complete seed 11
+Completed 193/198; remaining 5. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+Visible CUDA GPUs: 1
+GPU 0: PROTEINS_E02_UniImb seeds=[11] -> PROTEINS_E02_UniImb.log
+Completed 194/198; remaining 4. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: PROTEINS_E03_UniImb seeds=[11] -> PROTEINS_E03_UniImb.log
+Completed 195/198; remaining 3. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: REDDIT-BINARY_E01_UniImb seeds=[11] -> REDDIT-BINARY_E01_UniImb.log
+Completed 196/198; remaining 2. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: REDDIT-BINARY_E02_UniImb seeds=[11] -> REDDIT-BINARY_E02_UniImb.log
+Completed 197/198; remaining 1. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: REDDIT-BINARY_E03_UniImb seeds=[11] -> REDDIT-BINARY_E03_UniImb.log
+Completed 198/198; remaining 0. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+Completed 198/198; remaining 0. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000\all_datasets\summary.csv
+Paired comparison updated: 18/18 configurations. C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000\all_datasets\paired_200_1000.csv
+START: E03 seeds 12-20
+Completed 0/27; remaining 27. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+Visible CUDA GPUs: 1
+GPU 0: DD_E03_UniImb seeds=[12] -> DD_E03_UniImb.log
+Completed 1/27; remaining 26. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E03_UniImb seeds=[13] -> DD_E03_UniImb.log
+Completed 2/27; remaining 25. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E03_UniImb seeds=[14] -> DD_E03_UniImb.log
+Completed 3/27; remaining 24. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E03_UniImb seeds=[15] -> DD_E03_UniImb.log
+Completed 4/27; remaining 23. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E03_UniImb seeds=[16] -> DD_E03_UniImb.log
+Completed 5/27; remaining 22. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E03_UniImb seeds=[17] -> DD_E03_UniImb.log
+Completed 6/27; remaining 21. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E03_UniImb seeds=[18] -> DD_E03_UniImb.log
+Completed 7/27; remaining 20. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E03_UniImb seeds=[19] -> DD_E03_UniImb.log
+Completed 8/27; remaining 19. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E03_UniImb seeds=[20] -> DD_E03_UniImb.log
+Completed 9/27; remaining 18. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E03_UniImb seeds=[12] -> COLLAB_E03_UniImb.log
+Completed 10/27; remaining 17. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E03_UniImb seeds=[13] -> COLLAB_E03_UniImb.log
+Completed 11/27; remaining 16. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E03_UniImb seeds=[14] -> COLLAB_E03_UniImb.log
+Completed 12/27; remaining 15. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E03_UniImb seeds=[15] -> COLLAB_E03_UniImb.log
+Completed 13/27; remaining 14. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E03_UniImb seeds=[16] -> COLLAB_E03_UniImb.log
+Completed 14/27; remaining 13. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E03_UniImb seeds=[17] -> COLLAB_E03_UniImb.log
+Completed 15/27; remaining 12. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E03_UniImb seeds=[18] -> COLLAB_E03_UniImb.log
+Completed 16/27; remaining 11. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E03_UniImb seeds=[19] -> COLLAB_E03_UniImb.log
+Completed 17/27; remaining 10. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E03_UniImb seeds=[20] -> COLLAB_E03_UniImb.log
+Completed 18/27; remaining 9. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E03_UniImb seeds=[12] -> IMDB-MULTI_E03_UniImb.log
+Completed 19/27; remaining 8. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E03_UniImb seeds=[13] -> IMDB-MULTI_E03_UniImb.log
+Completed 20/27; remaining 7. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E03_UniImb seeds=[14] -> IMDB-MULTI_E03_UniImb.log
+Completed 21/27; remaining 6. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E03_UniImb seeds=[15] -> IMDB-MULTI_E03_UniImb.log
+Completed 22/27; remaining 5. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E03_UniImb seeds=[16] -> IMDB-MULTI_E03_UniImb.log
+Completed 23/27; remaining 4. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E03_UniImb seeds=[17] -> IMDB-MULTI_E03_UniImb.log
+Completed 24/27; remaining 3. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E03_UniImb seeds=[18] -> IMDB-MULTI_E03_UniImb.log
+Completed 25/27; remaining 2. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E03_UniImb seeds=[19] -> IMDB-MULTI_E03_UniImb.log
+Completed 26/27; remaining 1. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E03_UniImb seeds=[20] -> IMDB-MULTI_E03_UniImb.log
+Completed 27/27; remaining 0. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+Completed 27/27; remaining 0. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000\all_datasets\summary.csv
+Paired comparison updated: 18/18 configurations. C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000\all_datasets\paired_200_1000.csv
+START: Baseline pilot, seed 1
+Completed 0/30; remaining 30. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+Visible CUDA GPUs: 1
+GPU 0: PROTEINS_E01_GIN seeds=[1] -> PROTEINS_E01_GIN.log
+Completed 1/30; remaining 29. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: PROTEINS_E01_GIN-up seeds=[1] -> PROTEINS_E01_GIN-up.log
+Completed 2/30; remaining 28. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: PROTEINS_E02_GIN seeds=[1] -> PROTEINS_E02_GIN.log
+Completed 3/30; remaining 27. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: PROTEINS_E03_GIN seeds=[1] -> PROTEINS_E03_GIN.log
+Completed 4/30; remaining 26. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: PROTEINS_E03_GIN-up seeds=[1] -> PROTEINS_E03_GIN-up.log
+Completed 5/30; remaining 25. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E01_GIN seeds=[1] -> DD_E01_GIN.log
+Completed 6/30; remaining 24. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E01_GIN-up seeds=[1] -> DD_E01_GIN-up.log
+Completed 7/30; remaining 23. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E02_GIN seeds=[1] -> DD_E02_GIN.log
+Completed 8/30; remaining 22. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E03_GIN seeds=[1] -> DD_E03_GIN.log
+Completed 9/30; remaining 21. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: DD_E03_GIN-up seeds=[1] -> DD_E03_GIN-up.log
+Completed 10/30; remaining 20. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: NCI1_E01_GIN seeds=[1] -> NCI1_E01_GIN.log
+Completed 11/30; remaining 19. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: NCI1_E01_GIN-up seeds=[1] -> NCI1_E01_GIN-up.log
+Completed 12/30; remaining 18. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: NCI1_E02_GIN seeds=[1] -> NCI1_E02_GIN.log
+Completed 13/30; remaining 17. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: NCI1_E03_GIN seeds=[1] -> NCI1_E03_GIN.log
+Completed 14/30; remaining 16. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: NCI1_E03_GIN-up seeds=[1] -> NCI1_E03_GIN-up.log
+Completed 15/30; remaining 15. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: REDDIT-BINARY_E01_GIN seeds=[1] -> REDDIT-BINARY_E01_GIN.log
+Completed 16/30; remaining 14. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: REDDIT-BINARY_E01_GIN-up seeds=[1] -> REDDIT-BINARY_E01_GIN-up.log
+Completed 17/30; remaining 13. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: REDDIT-BINARY_E02_GIN seeds=[1] -> REDDIT-BINARY_E02_GIN.log
+Completed 18/30; remaining 12. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: REDDIT-BINARY_E03_GIN seeds=[1] -> REDDIT-BINARY_E03_GIN.log
+Completed 19/30; remaining 11. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: REDDIT-BINARY_E03_GIN-up seeds=[1] -> REDDIT-BINARY_E03_GIN-up.log
+Completed 20/30; remaining 10. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E01_GIN seeds=[1] -> COLLAB_E01_GIN.log
+Completed 21/30; remaining 9. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E01_GIN-up seeds=[1] -> COLLAB_E01_GIN-up.log
+Completed 22/30; remaining 8. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E02_GIN seeds=[1] -> COLLAB_E02_GIN.log
+Completed 23/30; remaining 7. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E03_GIN seeds=[1] -> COLLAB_E03_GIN.log
+Completed 24/30; remaining 6. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: COLLAB_E03_GIN-up seeds=[1] -> COLLAB_E03_GIN-up.log
+Completed 25/30; remaining 5. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E01_GIN seeds=[1] -> IMDB-MULTI_E01_GIN.log
+Completed 26/30; remaining 4. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E01_GIN-up seeds=[1] -> IMDB-MULTI_E01_GIN-up.log
+Completed 27/30; remaining 3. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E02_GIN seeds=[1] -> IMDB-MULTI_E02_GIN.log
+Completed 28/30; remaining 2. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E03_GIN seeds=[1] -> IMDB-MULTI_E03_GIN.log
+Completed 29/30; remaining 1. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+GPU 0: IMDB-MULTI_E03_GIN-up seeds=[1] -> IMDB-MULTI_E03_GIN-up.log
+Completed 30/30; remaining 0. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+Completed 30/30; remaining 0. Results: C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000\all_datasets\summary.csv
+Paired comparison updated: 18/18 configurations. C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\group_work\C_core\runs\epochs_1000\all_datasets\paired_200_1000.csv
+Focused follow-up finished.

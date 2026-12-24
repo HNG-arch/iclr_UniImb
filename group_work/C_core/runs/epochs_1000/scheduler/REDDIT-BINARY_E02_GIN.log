@@ -1,0 +1,67 @@
+
+2026-12-24T19:34:23.061262 GPU 0 seeds=[1]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of REDDIT-BINARY...
+Loading precomputed random walk position encodings for REDDIT-BINARY...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for REDDIT-BINARY:
+Average #Nodes per Graph: 429.63
+Average #Edges per Graph: 497.75
+Node Feature Dimension: 1
+Average Node Degree: 2.32
+Data(y=[2000], num_nodes=859254, adj_t=[2000], x=[859254, 1], avg_degree=[2000], pos_enc=[859254, 3])
+tensor([0, 1])
+E02 GIN 1 1 val 0.42621141902329834 best 1
+E02 GIN 1 10 val 0.3333333333333333 best 2
+E02 GIN 1 20 val 0.5578333835795397 best 20
+E02 GIN 1 30 val 0.3333333333333333 best 20
+E02 GIN 1 40 val 0.34434915063412697 best 20
+E02 GIN 1 50 val 0.3658265502925697 best 20
+E02 GIN 1 60 val 0.34043632673769664 best 20
+E02 GIN 1 70 val 0.5294117647058824 best 20
+E02 GIN 1 80 val 0.39673982800667434 best 79
+E02 GIN 1 90 val 0.39673982800667434 best 84
+E02 GIN 1 100 val 0.43704044117647056 best 84
+E02 GIN 1 110 val 0.5788987914972167 best 84
+E02 GIN 1 120 val 0.39673982800667434 best 84
+E02 GIN 1 130 val 0.6055226824457594 best 84
+E02 GIN 1 140 val 0.38660209846650523 best 84
+E02 GIN 1 150 val 0.5628703094140882 best 84
+E02 GIN 1 160 val 0.42028985507246375 best 84
+E02 GIN 1 170 val 0.5314093552744013 best 84
+E02 GIN 1 180 val 0.3551783129359126 best 84
+E02 GIN 1 190 val 0.5840097402597402 best 84
+E02 GIN 1 200 val 0.6083884332699565 best 84
+E02 GIN 1 210 val 0.5503871666065333 best 84
+E02 GIN 1 220 val 0.5837408159683042 best 84
+E02 GIN 1 230 val 0.39673982800667434 best 84
+E02 GIN 1 240 val 0.5195982094115078 best 84
+E02 GIN 1 250 val 0.6643271284711627 best 84
+E02 GIN 1 260 val 0.677938808373591 best 84
+E02 GIN 1 270 val 0.64024220313648 best 84
+E02 GIN 1 280 val 0.40671748907530864 best 84
+E02 GIN 1 290 val 0.39673982800667434 best 283
+E02 GIN 1 300 val 0.34434915063412697 best 283
+E02 GIN 1 310 val 0.6673051718923279 best 307
+E02 GIN 1 320 val 0.5775288109307735 best 307
+E02 GIN 1 330 val 0.6445645916247403 best 307
+E02 GIN 1 340 val 0.6249156060113525 best 307
+E02 GIN 1 350 val 0.634771732332708 best 307
+E02 GIN 1 360 val 0.39673982800667434 best 307
+E02 GIN 1 370 val 0.6659042430161137 best 369
+E02 GIN 1 380 val 0.6645891216740507 best 371
+E02 GIN 1 390 val 0.7089254055198327 best 387
+E02 GIN 1 400 val 0.6591478696741855 best 398
+E02 GIN 1 410 val 0.39673982800667434 best 398
+E02 GIN 1 420 val 0.6639835502394744 best 420
+E02 GIN 1 430 val 0.6698679471788715 best 420
+E02 GIN 1 440 val 0.7046381817726715 best 440
+E02 GIN 1 450 val 0.3333333333333333 best 440
+E02 GIN 1 460 val 0.672040162466258 best 440
+E02 GIN 1 470 val 0.6875 best 440
+E02 GIN 1 480 val 0.616 best 440
+E02 GIN 1 490 val 0.42621141902329834 best 440
+E02 GIN 1 500 val 0.39673982800667434 best 440
+{"scenario": "E02", "dataset": "REDDIT-BINARY", "method": "GIN", "seed": 1, "max_epochs": 1000, "stop_epoch": 509, "best_epoch": 440, "macro_f1": 0.6998933728672125, "micro_f1": 0.700625, "seconds": 76.1515201000002, "lappe_skipped": false}

@@ -91,6 +91,7 @@ def main():
               "",
               "## 结果图与记录","",
               f"![六数据集结果对照](runs/epochs_{args.epochs}/all_datasets/core_results.png)","",
+              f"[主模型与论文均值对照](runs/epochs_{args.epochs}/all_datasets/uniimb_paper_comparison.png)","",
               f"- runs/epochs_{args.epochs}/all_datasets/summary.csv 包含全部 48 组配置汇总。",
               f"- runs/epochs_{args.epochs}/all_datasets/per_seed.csv 包含 {sum(counts.values())} 次训练原始结果。",
               "- 每个种子文件夹保留 config.json、split.json、epochs.csv、result.json。",

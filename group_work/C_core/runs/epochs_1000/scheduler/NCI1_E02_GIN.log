@@ -1,0 +1,68 @@
+
+2026-12-24T19:24:20.569817 GPU 0 seeds=[1]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed eigenvalues and eigenvectors of NCI1...
+Loading precomputed average degrees of NCI1...
+Loading precomputed random walk position encodings for NCI1...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for NCI1:
+Average #Nodes per Graph: 29.87
+Average #Edges per Graph: 32.30
+Node Feature Dimension: 37
+Average Node Degree: 2.16
+Data(x=[122747, 37], y=[4110], adj_t=[4110], eigen_values=[122747], eigen_vectors=[4422013], avg_degree=[4110], pos_enc=[122747, 3])
+tensor([0, 1])
+E02 GIN 1 1 val 0.3333333333333333 best 1
+E02 GIN 1 10 val 0.6280074356023724 best 1
+E02 GIN 1 20 val 0.6383303384687896 best 20
+E02 GIN 1 30 val 0.5576508976181479 best 25
+E02 GIN 1 40 val 0.6197496606846629 best 25
+E02 GIN 1 50 val 0.6639080677196634 best 46
+E02 GIN 1 60 val 0.686891359290221 best 59
+E02 GIN 1 70 val 0.6812106105621283 best 62
+E02 GIN 1 80 val 0.6600660066006601 best 62
+E02 GIN 1 90 val 0.6886643699089032 best 83
+E02 GIN 1 100 val 0.6632631304636232 best 83
+E02 GIN 1 110 val 0.6841981132075472 best 83
+E02 GIN 1 120 val 0.7063089494117578 best 114
+E02 GIN 1 130 val 0.6704257712178897 best 114
+E02 GIN 1 140 val 0.701853038175908 best 114
+E02 GIN 1 150 val 0.7006786648789449 best 142
+E02 GIN 1 160 val 0.7062951070786815 best 142
+E02 GIN 1 170 val 0.6857360793287567 best 142
+E02 GIN 1 180 val 0.7087378640776699 best 142
+E02 GIN 1 190 val 0.7183404054691183 best 142
+E02 GIN 1 200 val 0.696557250514085 best 142
+E02 GIN 1 210 val 0.7063089494117578 best 142
+E02 GIN 1 220 val 0.6830388267820652 best 142
+E02 GIN 1 230 val 0.7228830359671481 best 142
+E02 GIN 1 240 val 0.7353105862798607 best 142
+E02 GIN 1 250 val 0.6978257269264438 best 142
+E02 GIN 1 260 val 0.7148925000596559 best 142
+E02 GIN 1 270 val 0.7041757902669729 best 142
+E02 GIN 1 280 val 0.7228830359671481 best 142
+E02 GIN 1 290 val 0.7044143369600664 best 142
+E02 GIN 1 300 val 0.7207931877780724 best 142
+E02 GIN 1 310 val 0.7273779983457402 best 142
+E02 GIN 1 320 val 0.7305809370636787 best 142
+E02 GIN 1 330 val 0.7061011773167554 best 142
+E02 GIN 1 340 val 0.7200011819283161 best 142
+E02 GIN 1 350 val 0.7030367481980385 best 142
+E02 GIN 1 360 val 0.7062674184976343 best 142
+E02 GIN 1 370 val 0.7200011819283161 best 142
+E02 GIN 1 380 val 0.6765629460462461 best 142
+E02 GIN 1 390 val 0.694059405940594 best 142
+E02 GIN 1 400 val 0.722771809703695 best 142
+E02 GIN 1 410 val 0.7032555459521752 best 142
+E02 GIN 1 420 val 0.7081808523196789 best 142
+E02 GIN 1 430 val 0.6819470225993695 best 142
+E02 GIN 1 440 val 0.7087310003534818 best 142
+E02 GIN 1 450 val 0.686950694913936 best 142
+E02 GIN 1 460 val 0.7135854836809237 best 142
+E02 GIN 1 470 val 0.718420060331825 best 142
+E02 GIN 1 480 val 0.7099192379374613 best 142
+E02 GIN 1 490 val 0.7107816822893009 best 142
+E02 GIN 1 500 val 0.7154141796992615 best 142
+{"scenario": "E02", "dataset": "NCI1", "method": "GIN", "seed": 1, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 142, "macro_f1": 0.6784822802858104, "micro_f1": 0.6786366402921485, "seconds": 83.19804809999914, "lappe_skipped": false}

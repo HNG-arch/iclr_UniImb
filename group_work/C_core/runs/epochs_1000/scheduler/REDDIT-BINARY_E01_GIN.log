@@ -1,0 +1,69 @@
+
+2026-12-24T19:29:11.948183 GPU 0 seeds=[1]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of REDDIT-BINARY...
+Loading precomputed random walk position encodings for REDDIT-BINARY...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for REDDIT-BINARY:
+Average #Nodes per Graph: 429.63
+Average #Edges per Graph: 497.75
+Node Feature Dimension: 1
+Average Node Degree: 2.32
+Data(y=[2000], num_nodes=859254, adj_t=[2000], x=[859254, 1], avg_degree=[2000], pos_enc=[859254, 3])
+tensor([0, 1])
+Train samples per class: [50, 450]
+Validation samples per class: [50, 450]
+E01 GIN 1 1 val 0.5301855766972046 best 1
+E01 GIN 1 10 val 0.47368421052631576 best 1
+E01 GIN 1 20 val 0.5131450827653359 best 20
+E01 GIN 1 30 val 0.6327702477131601 best 28
+E01 GIN 1 40 val 0.49379119403293453 best 39
+E01 GIN 1 50 val 0.574468085106383 best 39
+E01 GIN 1 60 val 0.6045120022009767 best 39
+E01 GIN 1 70 val 0.5897274742924982 best 39
+E01 GIN 1 80 val 0.5627988316496437 best 39
+E01 GIN 1 90 val 0.6160800535011022 best 81
+E01 GIN 1 100 val 0.6703296703296704 best 81
+E01 GIN 1 110 val 0.6612612612612613 best 107
+E01 GIN 1 120 val 0.6045120022009767 best 107
+E01 GIN 1 130 val 0.5659722222222222 best 107
+E01 GIN 1 140 val 0.5441945266134584 best 134
+E01 GIN 1 150 val 0.5767214827356401 best 150
+E01 GIN 1 160 val 0.6834240850956059 best 150
+E01 GIN 1 170 val 0.5659722222222222 best 165
+E01 GIN 1 180 val 0.6316786433747257 best 165
+E01 GIN 1 190 val 0.5607291895453548 best 185
+E01 GIN 1 200 val 0.6540989277066759 best 185
+E01 GIN 1 210 val 0.525590221577273 best 204
+E01 GIN 1 220 val 0.6159754224270353 best 204
+E01 GIN 1 230 val 0.5826655982905983 best 204
+E01 GIN 1 240 val 0.7134170653907497 best 235
+E01 GIN 1 250 val 0.5968737145207734 best 235
+E01 GIN 1 260 val 0.7266647281186391 best 235
+E01 GIN 1 270 val 0.7045045045045045 best 235
+E01 GIN 1 280 val 0.6822863560461645 best 272
+E01 GIN 1 290 val 0.7365441316606689 best 285
+E01 GIN 1 300 val 0.7256264861898665 best 285
+E01 GIN 1 310 val 0.7514743615577856 best 306
+E01 GIN 1 320 val 0.643112062812277 best 306
+E01 GIN 1 330 val 0.7118411136232654 best 306
+E01 GIN 1 340 val 0.6927803379416283 best 338
+E01 GIN 1 350 val 0.7227248847119258 best 338
+E01 GIN 1 360 val 0.7437952464164181 best 338
+E01 GIN 1 370 val 0.7195227338194939 best 338
+E01 GIN 1 380 val 0.7346836671265483 best 338
+E01 GIN 1 390 val 0.7413958712003665 best 388
+E01 GIN 1 400 val 0.6494391025641026 best 388
+E01 GIN 1 410 val 0.6755564207384336 best 401
+E01 GIN 1 420 val 0.7413958712003665 best 401
+E01 GIN 1 430 val 0.7346836671265483 best 401
+E01 GIN 1 440 val 0.6964460841544856 best 401
+E01 GIN 1 450 val 0.7120129516337428 best 401
+E01 GIN 1 460 val 0.7081413210445469 best 401
+E01 GIN 1 470 val 0.7235023041474654 best 401
+E01 GIN 1 480 val 0.6955985191279309 best 401
+E01 GIN 1 490 val 0.7120129516337428 best 401
+E01 GIN 1 500 val 0.7605363984674329 best 492
+{"scenario": "E01", "dataset": "REDDIT-BINARY", "method": "GIN", "seed": 1, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 492, "macro_f1": 0.4163449080903575, "micro_f1": 0.454, "seconds": 103.43571019999945, "lappe_skipped": false}

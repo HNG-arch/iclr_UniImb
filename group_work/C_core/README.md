@@ -4,15 +4,21 @@
 第一阶段仅处理 PROTEINS，后续扩展至全部六个数据集。运行日志的 result.json 是完成标记；epochs.csv 是逐轮验证记录；split.json 保留训练、验证、测试索引及原始类别计数。
 论文对照值来自 ICLR 2026 正式版第 7–9 页，Figure 3 未报告标准差，因此其对照 CSV 留空。
 
-## 最新结果（2026-12-20）
+## 最新结果（2026-12-24）
 
 | 训练上限 | 配置数 | 随机种子 | 完成训练 |
 |---:|---:|---:|---:|
 | 50 轮 | 48 | 3 | 144 |
 | 200 轮 | 48 | 8 | 384 |
-| 1000 轮（UniImb） | 18 | 10–11 | 193 |
+| 1000 轮（UniImb） | 18 | 11 或 20 | 225 |
+| 1000 轮（GIN、GIN-up） | 30 | 1 | 30 |
 
-合计 721 次有效训练。1000 轮主模型全部 18 组已完成前 10 个种子，其中 13 组完成第 11 个种子。
+合计 783 次有效训练。1000 轮主模型 18 组均完成种子 1–11，D&D、COLLAB、IMDB-MULTI 的 E03 另补种子 12–20。基线试跑使用种子 1。
+
+- [第 3 章核心实验及差异分析](C第3章核心实验.md)
+- [两页汇报素材与讲解要点](C汇报素材.md)
+- [附录 C 复现日志](C复现日志.md)
+- [实验结果工作簿](UniImb_核心实验结果.xlsx)
 
 - [1000 轮主模型实验报告](C六数据集1000轮主模型实验结果说明.md)
 - [1000 轮汇总](runs/epochs_1000/all_datasets/summary.csv) 和 [200 / 1000 轮同种子对照](runs/epochs_1000/all_datasets/paired_200_1000.csv)
@@ -31,9 +37,38 @@
 - 采用官方脚本的 PROTEINS 显存配置 memory_error=True（跳过 LapPE）。E02/E03 使用 TopK_1=32，E01 使用 TopK_1=16。论文表 13 E02 的 TopK_1 为 24，官方脚本为 32，本复现遵循可执行脚本。
 - 官方脚本对 E01/E03 的训练与验证集合执行上采样。GIN 对照为 PyG 五层 GIN、图级 sum pooling 与线性分类器的本地实现。GIN 的验证使用原始验证集，GIN-up 仅对训练集上采样。
 - 数据划分按每个种子生成，并验证互斥、全覆盖及两类均存在。原文未公开其精确样本索引，故实际拓扑比率和结果可能存在差异。
-- 第一阶段使用 3 个种子（1、2、3），后续增加至 8–11 个，原论文采用 20 次。不同训练轮次预算的结果放在不同目录。
+- 第一阶段使用 3 个种子（1、2、3），后续增加至 8、11 或 20 个，原论文采用 20 次。不同训练轮次预算的结果放在不同目录。
 
-## 本地运行
+## 复现环境与运行
+
+在仓库根目录使用 Windows PowerShell 和 Python 3.11.14。该实验实测使用 CUDA 12.1 版 PyTorch 及对应的 PyG 扩展，完整依赖见 [requirements.txt](requirements.txt)。原始数据目录见下方“原始数据”。在新的检出目录中运行可独立复现，现有结果目录中的已完成训练会自动跳过。
+
+```powershell
+py -3.11 -m venv .venv
+.venv/Scripts/python.exe -m pip install -r group_work/C_core/requirements.txt
+.venv/Scripts/python.exe -c "import torch, torch_geometric, torch_sparse, torch_scatter; print(torch.__version__, torch_geometric.__version__, torch.cuda.get_device_name(0))"
+```
+
+先检查 PROTEINS 数据划分，再按以下命令复现 1000 轮的提交范围。第一条训练命令覆盖全部主模型配置，第二条补齐三个混合不平衡场景，第三条执行单种子基线。
+
+```powershell
+.venv/Scripts/python.exe group_work/C_core/run_core.py --dataset PROTEINS --prepare-only --seeds 1
+.venv/Scripts/python.exe -u group_work/C_core/schedule_core.py --epochs 1000 --seeds 1 2 3 4 5 6 7 8 9 10 11 --methods UniImb
+.venv/Scripts/python.exe -u group_work/C_core/schedule_core.py --epochs 1000 --datasets DD COLLAB IMDB-MULTI --scenarios E03 --seeds 12 13 14 15 16 17 18 19 20 --methods UniImb
+.venv/Scripts/python.exe -u group_work/C_core/schedule_core.py --epochs 1000 --seeds 1 --methods GIN GIN-up
+```
+
+检查本次提交的记录时可直接运行以下命令。1000 轮核验脚本以本次 255 次训练为准，也会读取 200 轮对应划分。50 和 200 轮的复现入口为 `run_all.ps1`，分别使用 3 和 8 个种子。
+
+```powershell
+.venv/Scripts/python.exe group_work/C_core/verify_and_report.py --epochs 50 --seed-count 3
+.venv/Scripts/python.exe group_work/C_core/verify_and_report.py --epochs 200 --seed-count 8
+.venv/Scripts/python.exe group_work/C_core/verify_1000.py
+```
+
+每次运行的 `config.json` 记录实际超参数与设备，`split.json` 记录划分，`epochs.csv` 记录逐轮验证，`result.json` 记录实际停止轮次和耗时。新增的 29 组 E03 训练还提供 `confusion.json`。共享入口 `main/main_class_topology_imbalance.py` 增加了默认关闭的混淆矩阵选项。
+
+## 初期单数据集运行
 
 在仓库根目录执行（环境与数据已就绪时）：
 
@@ -162,3 +197,13 @@ python group_work/C_core/schedule_core.py --status
 `--balanced-eight --resume --max-hours 5.5` 在全部 18 个场景已经有 1000 轮结果的基础上，优先统一补到 6、7、8 个种子。每次只启动一个种子，达到时间预算后完成当前种子并暂停。已有有效结果立即跳过，阶段结束更新同种子对照表。
 
 `--extend-eleven --resume --max-hours 4.5` 首先确认并补齐全部 18 个场景的前 8 个种子。前 8 个种子齐全后开始计算新增 4.5 小时预算，依次补到 9、10、11 个种子，到时完成当前种子便暂停。已完成的额外种子继续保留。
+
+## 4.3 小时补跑计划
+
+```powershell
+.venv/Scripts/python.exe -u group_work/C_core/run_1000_followup.py --gpu 0 --pilot --resume --max-hours 4.3
+```
+
+先补齐 18 组 UniImb 的前 11 个种子，再为 D&D、COLLAB、IMDB-MULTI 的 E03 补种子 12–20，最后以种子 1 试跑 30 组 GIN 和 GIN-up 基线。所有任务的训练上限为 1000 轮。时间预算覆盖整个计划，达到预算后完成当前种子再暂停。重复执行会跳过已完成的任务。
+
+新增的 E03 主模型训练在种子目录保存 `confusion.json`，记录验证损失最低轮次的测试集混淆矩阵和预测类别计数。矩阵行表示真实类别，列表示预测类别。基线对比需使用同一场景、同一种子的主模型结果。

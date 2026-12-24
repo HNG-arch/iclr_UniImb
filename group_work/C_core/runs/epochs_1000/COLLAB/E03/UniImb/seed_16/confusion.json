@@ -1,0 +1,32 @@
+{
+  "best_epoch": 475,
+  "labels": [
+    0,
+    1,
+    2
+  ],
+  "rows": "true class",
+  "columns": "predicted class",
+  "matrix": [
+    [
+      868,
+      307,
+      425
+    ],
+    [
+      53,
+      674,
+      38
+    ],
+    [
+      190,
+      102,
+      1243
+    ]
+  ],
+  "predicted_counts": [
+    1111,
+    1083,
+    1706
+  ]
+}

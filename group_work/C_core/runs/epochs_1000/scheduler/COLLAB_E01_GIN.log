@@ -1,0 +1,69 @@
+
+2026-12-24T19:38:09.347477 GPU 0 seeds=[1]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of COLLAB...
+Loading precomputed random walk position encodings for COLLAB...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for COLLAB:
+Average #Nodes per Graph: 74.49
+Average #Edges per Graph: 2457.22
+Node Feature Dimension: 1
+Average Node Degree: 65.97
+Data(y=[5000], num_nodes=372474, adj_t=[5000], x=[372474, 1], avg_degree=[5000], pos_enc=[372474, 3])
+tensor([0, 1, 2])
+Train samples per class: [1100, 11, 112]
+Validation samples per class: [166, 166, 166]
+E01 GIN 1 1 val 0.27659391832442753 best 1
+E01 GIN 1 10 val 0.3723425526430535 best 6
+E01 GIN 1 20 val 0.2884337477867291 best 6
+E01 GIN 1 30 val 0.3723425526430535 best 6
+E01 GIN 1 40 val 0.36511822191136756 best 6
+E01 GIN 1 50 val 0.2920268820181024 best 6
+E01 GIN 1 60 val 0.3476311833309805 best 53
+E01 GIN 1 70 val 0.3577349250076523 best 53
+E01 GIN 1 80 val 0.38076311605723373 best 76
+E01 GIN 1 90 val 0.3476311833309805 best 76
+E01 GIN 1 100 val 0.260447306682835 best 76
+E01 GIN 1 110 val 0.27659391832442753 best 76
+E01 GIN 1 120 val 0.36021410849987306 best 76
+E01 GIN 1 130 val 0.2797357946875593 best 76
+E01 GIN 1 140 val 0.36021410849987306 best 76
+E01 GIN 1 150 val 0.24352723791713973 best 142
+E01 GIN 1 160 val 0.295032687982174 best 142
+E01 GIN 1 170 val 0.3476311833309805 best 142
+E01 GIN 1 180 val 0.3476311833309805 best 142
+E01 GIN 1 190 val 0.28284959297617523 best 142
+E01 GIN 1 200 val 0.27659391832442753 best 142
+E01 GIN 1 210 val 0.2689786993812991 best 142
+E01 GIN 1 220 val 0.36021410849987306 best 214
+E01 GIN 1 230 val 0.3626751216993836 best 214
+E01 GIN 1 240 val 0.3476311833309805 best 214
+E01 GIN 1 250 val 0.3626751216993836 best 214
+E01 GIN 1 260 val 0.3476311833309805 best 214
+E01 GIN 1 270 val 0.3626751216993836 best 214
+E01 GIN 1 280 val 0.3264673580833099 best 214
+E01 GIN 1 290 val 0.3501857120278173 best 214
+E01 GIN 1 300 val 0.3626751216993836 best 214
+E01 GIN 1 310 val 0.3626751216993836 best 214
+E01 GIN 1 320 val 0.3264673580833099 best 214
+E01 GIN 1 330 val 0.27659391832442753 best 214
+E01 GIN 1 340 val 0.27659391832442753 best 214
+E01 GIN 1 350 val 0.16666666666666666 best 214
+E01 GIN 1 360 val 0.27659391832442753 best 214
+E01 GIN 1 370 val 0.33455985844693775 best 214
+E01 GIN 1 380 val 0.3626751216993836 best 214
+E01 GIN 1 390 val 0.27659391832442753 best 214
+E01 GIN 1 400 val 0.36021410849987306 best 214
+E01 GIN 1 410 val 0.28899470899470897 best 214
+E01 GIN 1 420 val 0.3476311833309805 best 214
+E01 GIN 1 430 val 0.3675436620673453 best 214
+E01 GIN 1 440 val 0.36021410849987306 best 214
+E01 GIN 1 450 val 0.3476311833309805 best 214
+E01 GIN 1 460 val 0.31817716333845364 best 214
+E01 GIN 1 470 val 0.3476311833309805 best 214
+E01 GIN 1 480 val 0.27659391832442753 best 214
+E01 GIN 1 490 val 0.342463262311703 best 214
+E01 GIN 1 500 val 0.16666666666666666 best 214
+{"scenario": "E01", "dataset": "COLLAB", "method": "GIN", "seed": 1, "max_epochs": 1000, "stop_epoch": 502, "best_epoch": 214, "macro_f1": 0.37292020268344955, "micro_f1": 0.5370539798719122, "seconds": 188.95501479999984, "lappe_skipped": false}

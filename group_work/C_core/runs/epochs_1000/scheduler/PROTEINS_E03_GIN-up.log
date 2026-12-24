@@ -1,0 +1,70 @@
+
+2026-12-24T19:09:53.267537 GPU 0 seeds=[1]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed eigenvalues and eigenvectors of PROTEINS...
+Loading precomputed average degrees of PROTEINS...
+Loading precomputed random walk position encodings for PROTEINS...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for PROTEINS:
+Average #Nodes per Graph: 39.06
+Average #Edges per Graph: 72.82
+Node Feature Dimension: 3
+Average Node Degree: 3.73
+Data(x=[43471, 3], y=[1113], adj_t=[1113], eigen_values=[43471], eigen_vectors=[4028305], avg_degree=[1113], pos_enc=[43471, 1])
+tensor([0, 1])
+Train samples per class: [100, 11]
+Validation samples per class: [100, 11]
+E03 GIN-up 1 1 val 0.47393364928909953 best 1
+E03 GIN-up 1 10 val 0.4072389240506329 best 1
+E03 GIN-up 1 20 val 0.43055685104001495 best 1
+E03 GIN-up 1 30 val 0.457523136113133 best 1
+E03 GIN-up 1 40 val 0.5401129943502825 best 1
+E03 GIN-up 1 50 val 0.5546504559270516 best 1
+E03 GIN-up 1 60 val 0.5554919908466819 best 1
+E03 GIN-up 1 70 val 0.5064229249011858 best 1
+E03 GIN-up 1 80 val 0.4861111111111111 best 1
+E03 GIN-up 1 90 val 0.4290123456790123 best 1
+E03 GIN-up 1 100 val 0.53584229390681 best 1
+E03 GIN-up 1 110 val 0.47815617475060196 best 1
+E03 GIN-up 1 120 val 0.43716931216931215 best 1
+E03 GIN-up 1 130 val 0.47648564883438893 best 1
+E03 GIN-up 1 140 val 0.49199084668192217 best 135
+E03 GIN-up 1 150 val 0.45790697674418607 best 135
+E03 GIN-up 1 160 val 0.5464759959141982 best 135
+E03 GIN-up 1 170 val 0.5297297297297298 best 135
+E03 GIN-up 1 180 val 0.46313554323463485 best 135
+E03 GIN-up 1 190 val 0.512087912087912 best 135
+E03 GIN-up 1 200 val 0.47815617475060196 best 135
+E03 GIN-up 1 210 val 0.5194805194805194 best 135
+E03 GIN-up 1 220 val 0.5297297297297298 best 135
+E03 GIN-up 1 230 val 0.5621621621621622 best 135
+E03 GIN-up 1 240 val 0.5546504559270516 best 135
+E03 GIN-up 1 250 val 0.5036913798481855 best 135
+E03 GIN-up 1 260 val 0.53584229390681 best 135
+E03 GIN-up 1 270 val 0.5401129943502825 best 135
+E03 GIN-up 1 280 val 0.5678895835790964 best 135
+E03 GIN-up 1 290 val 0.5276595744680851 best 135
+E03 GIN-up 1 300 val 0.53584229390681 best 135
+E03 GIN-up 1 310 val 0.5241002988177212 best 135
+E03 GIN-up 1 320 val 0.5464759959141982 best 135
+E03 GIN-up 1 330 val 0.5816413373860182 best 135
+E03 GIN-up 1 340 val 0.573076923076923 best 135
+E03 GIN-up 1 350 val 0.5760122230710466 best 135
+E03 GIN-up 1 360 val 0.5621621621621622 best 135
+E03 GIN-up 1 370 val 0.5618421052631579 best 135
+E03 GIN-up 1 380 val 0.5181307456588355 best 135
+E03 GIN-up 1 390 val 0.5888888888888889 best 135
+E03 GIN-up 1 400 val 0.5181307456588355 best 135
+E03 GIN-up 1 410 val 0.5689964157706093 best 135
+E03 GIN-up 1 420 val 0.5554919908466819 best 135
+E03 GIN-up 1 430 val 0.5983552631578948 best 135
+E03 GIN-up 1 440 val 0.5621621621621622 best 135
+E03 GIN-up 1 450 val 0.5401129943502825 best 135
+E03 GIN-up 1 460 val 0.5301587301587302 best 452
+E03 GIN-up 1 470 val 0.555074555074555 best 452
+E03 GIN-up 1 480 val 0.5621621621621622 best 452
+E03 GIN-up 1 490 val 0.46164021164021163 best 452
+E03 GIN-up 1 500 val 0.5688228339807465 best 452
+{"scenario": "E03", "dataset": "PROTEINS", "method": "GIN-up", "seed": 1, "max_epochs": 1000, "stop_epoch": 506, "best_epoch": 452, "macro_f1": 0.6385405512810607, "micro_f1": 0.67003367003367, "seconds": 51.03092330000072, "lappe_skipped": false}

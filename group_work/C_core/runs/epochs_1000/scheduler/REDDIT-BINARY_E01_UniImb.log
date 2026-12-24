@@ -720,3 +720,76 @@ E01 UniImb 10 480 val 0.8970041646142135 best 433
 E01 UniImb 10 490 val 0.8115001415335638 best 433
 E01 UniImb 10 500 val 0.8994593145359489 best 433
 {"scenario": "E01", "dataset": "REDDIT-BINARY", "method": "UniImb", "seed": 10, "max_epochs": 1000, "stop_epoch": 508, "best_epoch": 433, "macro_f1": 0.8383033769063181, "micro_f1": 0.924, "seconds": 515.9326196000038, "lappe_skipped": true}
+
+2026-12-24T16:36:49.550776 GPU 0 seeds=[11]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed average degrees of REDDIT-BINARY...
+Loading precomputed random walk position encodings for REDDIT-BINARY...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for REDDIT-BINARY:
+Average #Nodes per Graph: 429.63
+Average #Edges per Graph: 497.75
+Node Feature Dimension: 1
+Average Node Degree: 2.32
+Data(y=[2000], num_nodes=859254, adj_t=[2000], x=[859254, 1], avg_degree=[2000], pos_enc=[859254, 3])
+tensor([0, 1])
+Train samples per class: [50, 450]
+Validation samples per class: [50, 450]
+The number of Prototypes is 32
+The number of TopK Graphs is 32
+The number of TopK Prototypes is 16
+E01 UniImb 11 1 val 0.5811647018370478 best 1
+E01 UniImb 11 10 val 0.7402713716358426 best 8
+E01 UniImb 11 20 val 0.7801200614267765 best 11
+E01 UniImb 11 30 val 0.7531694283970168 best 26
+E01 UniImb 11 40 val 0.34797932330827064 best 26
+E01 UniImb 11 50 val 0.7838904447726247 best 26
+E01 UniImb 11 60 val 0.778748638237177 best 26
+E01 UniImb 11 70 val 0.7672444962236864 best 68
+E01 UniImb 11 80 val 0.8317234171909573 best 71
+E01 UniImb 11 90 val 0.79358209848228 best 87
+E01 UniImb 11 100 val 0.8100898163456812 best 95
+E01 UniImb 11 110 val 0.806160290338712 best 95
+E01 UniImb 11 120 val 0.8060681114551084 best 95
+E01 UniImb 11 130 val 0.8245241474891305 best 127
+E01 UniImb 11 140 val 0.8100153511593311 best 127
+E01 UniImb 11 150 val 0.7985743918159438 best 127
+E01 UniImb 11 160 val 0.8208768080247191 best 159
+E01 UniImb 11 170 val 0.8677776145402649 best 159
+E01 UniImb 11 180 val 0.8313424963544414 best 159
+E01 UniImb 11 190 val 0.7340411863561844 best 184
+E01 UniImb 11 200 val 0.8510750749564092 best 195
+E01 UniImb 11 210 val 0.810532216374451 best 195
+E01 UniImb 11 220 val 0.8553240740740742 best 212
+E01 UniImb 11 230 val 0.874436848648869 best 212
+E01 UniImb 11 240 val 0.848421052631579 best 233
+E01 UniImb 11 250 val 0.8774576548118294 best 250
+E01 UniImb 11 260 val 0.8553948832035595 best 250
+E01 UniImb 11 270 val 0.8677501849151242 best 250
+E01 UniImb 11 280 val 0.8766543320998766 best 250
+E01 UniImb 11 290 val 0.9231054025574574 best 250
+E01 UniImb 11 300 val 0.9121830840658615 best 299
+E01 UniImb 11 310 val 0.897692395134705 best 299
+E01 UniImb 11 320 val 0.834311047422865 best 299
+E01 UniImb 11 330 val 0.8987357423263578 best 299
+E01 UniImb 11 340 val 0.8955137610599795 best 299
+E01 UniImb 11 350 val 0.8977454602936237 best 299
+E01 UniImb 11 360 val 0.886652673169527 best 299
+E01 UniImb 11 370 val 0.8625252875233316 best 299
+E01 UniImb 11 380 val 0.9166542162471184 best 380
+E01 UniImb 11 390 val 0.775 best 380
+E01 UniImb 11 400 val 0.8764346383765069 best 380
+E01 UniImb 11 410 val 0.8922157019375245 best 380
+E01 UniImb 11 420 val 0.8289948698460954 best 380
+E01 UniImb 11 430 val 0.9166583324999167 best 427
+E01 UniImb 11 440 val 0.8722094431665388 best 437
+E01 UniImb 11 450 val 0.8944067698228133 best 442
+E01 UniImb 11 460 val 0.9099945552261803 best 442
+E01 UniImb 11 470 val 0.8219615581287425 best 442
+E01 UniImb 11 480 val 0.9021526418786693 best 442
+E01 UniImb 11 490 val 0.9288801086553895 best 442
+E01 UniImb 11 500 val 0.9220185076075278 best 493
+E01 UniImb 11 510 val 0.9054284093058445 best 493
+{"scenario": "E01", "dataset": "REDDIT-BINARY", "method": "UniImb", "seed": 11, "max_epochs": 1000, "stop_epoch": 516, "best_epoch": 493, "macro_f1": 0.8209548662203572, "micro_f1": 0.913, "seconds": 576.0414493999999, "lappe_skipped": true}

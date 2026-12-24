@@ -68,6 +68,7 @@ def main():
     plan.add_argument("--remaining", action="store_true", help="Cover the seven previously untested configurations")
     plan.add_argument("--balanced-eight", action="store_true", help="Progressively bring every configuration to eight seeds")
     plan.add_argument("--extend-eleven", action="store_true", help="Finish eight seeds first, then extend toward eleven")
+    plan.add_argument("--pilot", action="store_true", help="Complete seed 11, extend three E03 groups, then pilot the baselines")
     parser.add_argument("--wait", action="store_true", help="Wait for a previous follow-up process to pause")
     parser.add_argument("--max-hours", type=float, help="Gracefully pause after this many hours")
     parser.add_argument("--dry-run", action="store_true")
@@ -100,7 +101,15 @@ def main():
         seed_counts = (8, 9, 10, 11) if args.extend_eleven else (6, 7, 8)
         stages = [(f"All 18 configurations, seeds 1–{seed_count}", ordered_datasets, SCENARIOS, seed_count)
                   for seed_count in seed_counts]
-    focused = args.short or args.additional or args.remaining or args.balanced_eight or args.extend_eleven
+    if args.pilot:
+        if args.max_hours is None:
+            args.max_hours = 4.3
+        stages = [
+            ("Complete seed 11", DATASETS, SCENARIOS, 11),
+            ("E03 seeds 12-20", ("DD", "COLLAB", "IMDB-MULTI"), ("E03",), 20),
+            ("Baseline pilot, seed 1", DATASETS, SCENARIOS, 1),
+        ]
+    focused = args.short or args.additional or args.remaining or args.balanced_eight or args.extend_eleven or args.pilot
     for label, _, _, _ in stages:
         print(f"PLAN: {label}", flush=True)
     if args.dry_run:
@@ -133,10 +142,12 @@ def main():
                 print("Paused. Completed runs retained.", flush=True)
                 return
             print(f"START: {label}", flush=True)
+            methods = ["GIN", "GIN-up"] if args.pilot and seed_count == 1 else ["UniImb"]
+            first_seed = 12 if args.pilot and seed_count == 20 else 1
             command = [sys.executable, "-u", str(HERE / "schedule_core.py"), "--epochs", "1000",
-                       "--methods", "UniImb", "--gpus", str(args.gpu), "--batch-seeds", "1" if focused else "2",
+                       "--methods", *methods, "--gpus", str(args.gpu), "--batch-seeds", "1" if focused else "2",
                        "--datasets", *datasets, "--scenarios", *scenarios,
-                       "--seeds", *map(str, range(1, seed_count + 1))]
+                       "--seeds", *map(str, range(first_seed, seed_count + 1))]
             if deadline is None:
                 code = subprocess.run(command, cwd=REPO).returncode
             else:
@@ -155,7 +166,7 @@ def main():
             if code:
                 failed = True
                 print(f"Stage exited with code {code}: {label}.", flush=True)
-                if seed_count == 20 or (args.extend_eleven and seed_count == 8):
+                if args.pilot or seed_count == 20 or (args.extend_eleven and seed_count == 8):
                     raise SystemExit(code)
             if args.extend_eleven and seed_count == 8:
                 if args.max_hours:

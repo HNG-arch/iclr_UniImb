@@ -1,0 +1,68 @@
+
+2026-12-24T19:08:26.656976 GPU 0 seeds=[1]
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Loading precomputed eigenvalues and eigenvectors of PROTEINS...
+Loading precomputed average degrees of PROTEINS...
+Loading precomputed random walk position encodings for PROTEINS...
+C:\Users\sunny\Documents\ChatGPT\机器学习\UniImb-C\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+Dataset Statistics for PROTEINS:
+Average #Nodes per Graph: 39.06
+Average #Edges per Graph: 72.82
+Node Feature Dimension: 3
+Average Node Degree: 3.73
+Data(x=[43471, 3], y=[1113], adj_t=[1113], eigen_values=[43471], eigen_vectors=[4028305], avg_degree=[1113], pos_enc=[43471, 1])
+tensor([0, 1])
+E02 GIN 1 1 val 0.3333333333333333 best 1
+E02 GIN 1 10 val 0.6285240464344942 best 2
+E02 GIN 1 20 val 0.5771457337024918 best 2
+E02 GIN 1 30 val 0.408130081300813 best 2
+E02 GIN 1 40 val 0.6123319649038075 best 2
+E02 GIN 1 50 val 0.5809523809523809 best 2
+E02 GIN 1 60 val 0.508903803131991 best 2
+E02 GIN 1 70 val 0.5891547049441785 best 2
+E02 GIN 1 80 val 0.4790697674418605 best 2
+E02 GIN 1 90 val 0.6785714285714286 best 2
+E02 GIN 1 100 val 0.556036036036036 best 2
+E02 GIN 1 110 val 0.5664516129032258 best 2
+E02 GIN 1 120 val 0.5991677070328756 best 2
+E02 GIN 1 130 val 0.6020821283979179 best 2
+E02 GIN 1 140 val 0.5956029848351119 best 2
+E02 GIN 1 150 val 0.5956029848351119 best 2
+E02 GIN 1 160 val 0.6252957976336189 best 2
+E02 GIN 1 170 val 0.6443850267379679 best 2
+E02 GIN 1 180 val 0.649522586857097 best 2
+E02 GIN 1 190 val 0.625 best 2
+E02 GIN 1 200 val 0.6206451612903225 best 2
+E02 GIN 1 210 val 0.6664251791032763 best 2
+E02 GIN 1 220 val 0.6230769230769231 best 2
+E02 GIN 1 230 val 0.5583522107559359 best 2
+E02 GIN 1 240 val 0.625 best 2
+E02 GIN 1 250 val 0.5712918660287081 best 2
+E02 GIN 1 260 val 0.6606060606060606 best 2
+E02 GIN 1 270 val 0.6160408195806426 best 2
+E02 GIN 1 280 val 0.63718820861678 best 2
+E02 GIN 1 290 val 0.6230813428547977 best 2
+E02 GIN 1 300 val 0.6051282051282051 best 2
+E02 GIN 1 310 val 0.6435740514075887 best 2
+E02 GIN 1 320 val 0.6230813428547977 best 2
+E02 GIN 1 330 val 0.6483941077034533 best 2
+E02 GIN 1 340 val 0.6205899363794101 best 2
+E02 GIN 1 350 val 0.6066411238825031 best 2
+E02 GIN 1 360 val 0.6331975397395958 best 2
+E02 GIN 1 370 val 0.5981822530495098 best 2
+E02 GIN 1 380 val 0.6454257650783343 best 2
+E02 GIN 1 390 val 0.5989583333333333 best 2
+E02 GIN 1 400 val 0.6454257650783343 best 2
+E02 GIN 1 410 val 0.6070175438596491 best 2
+E02 GIN 1 420 val 0.6245210727969349 best 2
+E02 GIN 1 430 val 0.6607142857142857 best 2
+E02 GIN 1 440 val 0.625 best 2
+E02 GIN 1 450 val 0.649522586857097 best 2
+E02 GIN 1 460 val 0.6310935441370225 best 2
+E02 GIN 1 470 val 0.6579877852780456 best 2
+E02 GIN 1 480 val 0.6160408195806426 best 2
+E02 GIN 1 490 val 0.5891547049441785 best 2
+E02 GIN 1 500 val 0.6160408195806426 best 2
+{"scenario": "E02", "dataset": "PROTEINS", "method": "GIN", "seed": 1, "max_epochs": 1000, "stop_epoch": 503, "best_epoch": 2, "macro_f1": 0.5622263332312974, "micro_f1": 0.6670416197975253, "seconds": 38.20406550000007, "lappe_skipped": false}
