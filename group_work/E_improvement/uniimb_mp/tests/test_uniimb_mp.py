@@ -572,5 +572,110 @@ class TestUniImbMP(unittest.TestCase):
         self.assertEqual(analyze_batch_label_purity([0] * 123 + [1] * 390, 32)["single_class_batches"], 16)
 
 
+class TestStage5(unittest.TestCase):
+    def setUp(self):
+        seed_all(91)
+        self.args = SimpleNamespace(dim=32, n_class=2, TopK_1=16, TopK_2=8, head=4,
+                                    Prototypes=16, Pertu=0, bb="gin", batch_size=32, val_num_perms=5)
+        self.graphs = [SyntheticGraph(i, torch.randn(32), int(i >= 40)) for i in range(80)]
+
+    def build(self, mode):
+        m = UniImbMP(self.args, memory_mode=mode, ema_train_read="ste_blend",
+                     embedding_module=MockEmbedding(32), aug_module=MockStochasticAug())
+        if mode == "ema":
+            m.DBP.balopt(torch.stack([g.x for g in self.graphs]))
+        return m.eval()
+
+    def test_shared_intervention(self):
+        from uniimb_mp.eval_homophily_intervention import sample_batches, predict_shared, reduce_seed
+        levels = [0, 8, 16, 24, 31]
+        labels = [int(g.y) for g in self.graphs]
+        records = list(sample_batches(list(range(80)), labels, 1, levels, 2, 3))
+        self.assertEqual(records, list(sample_batches(list(range(80)), labels, 1, levels, 2, 3)))
+        self.assertEqual(len(records), 60)
+        models = {k: (self.build(v), torch.zeros(16)) for k,v in (("A","batch"),("E_ema_ste","ema"))}
+        seen = []
+        for m,_ in models.values():
+            m.register_forward_pre_hook(lambda _, args: seen.append(args[0].id.tolist()))
+        for row in records:
+            ids = [row["target_id"]] + row["peer_ids"]
+            self.assertEqual(len(set(ids)), 32)
+            self.assertEqual(sum(labels[i] == row["label"] for i in ids[1:]), row["k_same"])
+            batch = next(iter(make_synthetic_loader([self.graphs[i] for i in ids], 32)))
+            row.update(predict_shared(models, batch, torch.device("cpu"), row["label"]))
+            self.assertEqual(seen[-2:], [ids,ids])
+        _, flips = reduce_seed(records, levels, 3, 32)
+        self.assertEqual(flips[1]["any_flip_rate"], 0)
+        self.assertLessEqual(flips[1]["max_abs_delta_p_true"], 1e-6)
+
+    def test_fixed_validation_rng_and_loss(self):
+        from uniimb_mp.run_class_experiment import validation_loaders, evaluate_validation
+        snapshots = []
+        for mode in ("official", "shuffled_fixed_k"):
+            seed_all(42)
+            self.args.val_eval_mode = mode
+            tr = make_synthetic_loader(self.graphs, 32, shuffle=True)
+            with mock.patch("uniimb_mp.run_class_experiment.make_loader", side_effect=make_synthetic_loader):
+                val = validation_loaders(self.graphs, self.args, 42, False, True)
+            m = self.build("ema")
+            out = evaluate_validation(m, val, self.args, torch.device("cpu"), torch.zeros(16))
+            self.assertEqual(len(val), 1 if mode == "official" else 5)
+            snapshots.append((model_init_fingerprint(m), next(iter(tr))["graph_ids"], out["loss"]))
+            if mode != "official":
+                rng = np.random.default_rng(50042)
+                for loader in val:
+                    ids = rng.permutation(80).tolist()
+                    for _ in range(2):
+                        self.assertEqual([i for b in loader for i in b["graph_ids"]], ids)
+        self.assertEqual(snapshots[0][:2], snapshots[1][:2])
+        self.assertLess(abs(snapshots[0][2]-snapshots[1][2]), 1e-5)
+
+    def test_drop_only_infeasible_tail(self):
+        from uniimb_mp.data_utils import make_loader
+        from uniimb_mp.run_class_experiment import training_tail
+        for n,k,alpha,batches,drop in [(162,16,1,10,2),(90,8,1,6,0),(88,16,1,6,0),
+                                      (88,16,0,5,8),(160,16,1,10,0)]:
+            d = training_tail(n,16,alpha,k,"drop_short_tail")
+            self.assertEqual(d["dropped_tail_graphs_per_epoch"],drop)
+            loader = make_loader(list(range(n)),16,shuffle=False,pad_to_batch_size=False,drop_last=d["train_drop_last"])
+            self.assertEqual(len(loader),batches)
+            self.assertEqual(sum(map(len,loader.batch_sampler)),n-drop)
+        self.assertFalse(training_tail(162,16,1,16,"real_last_batch")["train_drop_last"])
+
+    def test_sqrtk_scale_gradients_and_independence(self):
+        for agg in ("softmax_sqrtk","sigmoid_mean_sqrtk"):
+            m = BalOptMP(32,32,16,4,8,16,memory_mode="ema",ema_train_read="ste_blend",proto_agg=agg)
+            self.assertEqual(m.emb.requires_grad, agg != "softmax_sqrtk")
+            x = torch.randn(64,32)
+            m(x)[0].square().mean().backward()
+            for name,param in m.named_parameters():
+                if param.requires_grad:
+                    self.assertIsNotNone(param.grad,name)
+                    self.assertTrue(torch.isfinite(param.grad).all())
+                    self.assertGreater(float(param.grad.abs().max()),0,name)
+            m.eval()
+            torch.testing.assert_close(m(x)[0][:1],m(x[:1])[0],atol=1e-6,rtol=0)
+            attn, values = torch.zeros(128,4,16), torch.ones(128,4,8)
+            expected = m.aggregate_prototypes(attn[:64],values[:64])
+            info = m.set_frozen_memory_from_bank(attn,values,ref_batch_size=32)
+            self.assertEqual(info["k_global"],32)
+            torch.testing.assert_close(expected,torch.full_like(expected,4.0))
+            torch.testing.assert_close(expected,m.proto_memory)
+
+    def test_exact_ranks_and_validation_arithmetic(self):
+        from uniimb_mp.stage5_metrics import paired
+        from uniimb_mp.run_class_experiment import evaluate_validation
+        self.assertEqual(paired([0,0])["wilcoxon_exact_p"],1.0)
+        self.assertEqual(paired([0,1,1,2])["wilcoxon_exact_p"],.25)
+        obs = [{"loss":v,"F1-macro":v/10,"F1-micro":v/20,
+                "eval_balopt":{"eval_proto_to_x_norm_ratio_mean":.2,"eval_v_proto_norm_mean":1}} for v in range(5)]
+        with mock.patch("uniimb_mp.run_class_experiment.evaluate_model", side_effect=obs):
+            result = evaluate_validation(None,range(5),None,None,None)
+        self.assertAlmostEqual(result["loss"],2)
+        self.assertAlmostEqual(result["F1-macro"],.2)
+        self.assertAlmostEqual(result["F1-micro"],.1)
+        self.assertAlmostEqual(result["val_loss_perm_std"],np.sqrt(2))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

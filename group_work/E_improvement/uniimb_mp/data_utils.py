@@ -130,6 +130,7 @@ def make_loader(
     shuffle: bool,
     pad_to_batch_size: bool,
     generator_seed: Optional[int] = None,
+    drop_last: bool = False,
 ) -> DataLoader:
     """Create DataLoader with optional isolated ``torch.Generator`` to avoid global RNG drift."""
     ds = FlexibleGraphDataset(graphs, batch_size=batch_size, pad_to_batch_size=pad_to_batch_size)
@@ -143,6 +144,7 @@ def make_loader(
         shuffle=shuffle,
         collate_fn=ds.collate_batch,
         generator=gen,
+        drop_last=drop_last,
     )
 
 

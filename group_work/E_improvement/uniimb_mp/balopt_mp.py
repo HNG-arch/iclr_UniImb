@@ -224,7 +224,7 @@ class BalOptMP(nn.Module):
     """Balanced prototype attention with head-wise routing and persistent prototype memory."""
 
     VALID_MEMORY_MODES = ("batch", "frozen_train", "ema")
-    VALID_PROTO_AGGS = ("sigmoid_sum", "sigmoid_mean", "softmax")
+    VALID_PROTO_AGGS = ("sigmoid_sum", "sigmoid_mean", "softmax", "softmax_sqrtk", "sigmoid_mean_sqrtk")
     VALID_EMA_TRAIN_READS = ("batch", "ste_blend")
 
     def __init__(
@@ -268,7 +268,7 @@ class BalOptMP(nn.Module):
         self.value = nn.Linear(dim, dim)
 
         self.emb = nn.Parameter(torch.full((head, Prototypes), 0).unsqueeze(0).float())
-        if proto_agg == "softmax":
+        if proto_agg in ("softmax", "softmax_sqrtk"):
             # ``softmax`` perception does not use ``emb``; freeze explicitly so unused grad is clear.
             self.emb.requires_grad_(False)
         self.alpha = nn.Parameter(torch.tensor([math.log(9) for _ in range(head)]).unsqueeze(-1))
@@ -340,19 +340,20 @@ class BalOptMP(nn.Module):
                 v = v * scale_factor
             return v
 
-        if self.proto_agg == "sigmoid_mean":
+        if self.proto_agg in ("sigmoid_mean", "sigmoid_mean_sqrtk"):
             logits = attn.masked_fill(~mask2, float("-inf")) + self.emb
             weights = F.sigmoid(logits)
             denom = weights.sum(dim=0, keepdim=True).clamp(min=1e-8)
             weights = weights / denom
-            return torch.einsum("nhr, nhd -> rhd", weights, x_val)
-
-        if self.proto_agg == "softmax":
+        elif self.proto_agg in ("softmax", "softmax_sqrtk"):
             logits = attn.masked_fill(~mask2, float("-inf"))
             weights = F.softmax(logits, dim=0)
-            return torch.einsum("nhr, nhd -> rhd", weights, x_val)
-
-        raise ValueError(f"Unsupported proto_agg: {self.proto_agg}")
+        else:
+            raise ValueError(self.proto_agg)
+        if self.proto_agg.endswith("_sqrtk"):
+            weights = weights * math.sqrt(float(k1))
+        v = torch.einsum("nhr, nhd -> rhd", weights, x_val)
+        return v * scale_factor if scale_factor != 1.0 else v
 
     @torch.no_grad()
     def set_frozen_memory_from_bank(
@@ -386,6 +387,8 @@ class BalOptMP(nn.Module):
         ref_n = max(1, int(ref_batch_size) * int(mixup_factor))
         k_global = max(1, min(n_total, int(round(self.TopK_1 * n_total / ref_n))))
         scale = (self.TopK_1 / float(k_global)) if self.proto_agg == "sigmoid_sum" else 1.0
+        if self.proto_agg.endswith("_sqrtk"):
+            scale = math.sqrt(self.TopK_1 / float(k_global))
 
         v_bank = self.aggregate_prototypes(
             attn_all,

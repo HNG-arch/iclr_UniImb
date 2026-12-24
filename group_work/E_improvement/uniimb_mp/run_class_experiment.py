@@ -32,7 +32,7 @@ if str(REPO_ROOT) not in sys.path:
 if str(THIS_DIR.parent) not in sys.path:
     sys.path.insert(0, str(THIS_DIR.parent))
 
-from uniimb_mp.balopt_mp import compute_activation_metrics, update_routing_bias
+from uniimb_mp.balopt_mp import BalOptMP, compute_activation_metrics, update_routing_bias
 from uniimb_mp.data_utils import (
     batch_to_device,
     build_valid_mixup_index,
@@ -268,6 +268,39 @@ def evaluate_model(
     }
 
 
+def training_tail(n, batch_size, alpha, topk, mode):
+    tail = n % batch_size
+    drop = mode == "drop_short_tail" and 0 < tail * (2 if alpha > 0 else 1) < topk
+    if drop and n == tail:
+        raise ValueError("Dropping the tail would remove the entire training set")
+    return dict(train_drop_last=drop, dropped_tail_graphs_per_epoch=tail if drop else 0)
+
+
+def validation_loaders(graphs, args, seed, eval_pad, isolate_eval):
+    common = dict(batch_size=args.batch_size, shuffle=False, pad_to_batch_size=eval_pad)
+    if args.val_eval_mode == "official":
+        return [make_loader(graphs, generator_seed=20000 + seed if isolate_eval else None, **common)]
+    if args.val_num_perms < 1:
+        raise ValueError("val_num_perms must be positive")
+    with isolate_rng_state(True):
+        rng = np.random.default_rng(50000 + seed)
+        return [
+            make_loader([graphs[i] for i in rng.permutation(len(graphs))],
+                        generator_seed=20000 + seed * 100 + k, **common)
+            for k in range(args.val_num_perms)
+        ]
+
+
+def evaluate_validation(model, loaders, args, device, bias):
+    results = [evaluate_model(model, loader, args, device, bias) for loader in loaders]
+    metrics = {key: float(np.mean([r[key] for r in results])) for key in ("loss", "F1-macro", "F1-micro")}
+    diag = dict(results[0]["eval_balopt"])
+    for key in ("eval_proto_to_x_norm_ratio_mean", "eval_v_proto_norm_mean"):
+        diag[key] = float(np.mean([r["eval_balopt"][key] for r in results]))
+    losses = [r["loss"] for r in results]
+    return dict(metrics, eval_balopt=diag, val_loss_perm_std=float(np.std(losses)), losses=losses)
+
+
 def resolve_variant_config(args) -> Dict[str, object]:
     cfg = dict(VARIANT_PRESETS[args.variant])
     if args.eval_pertu is not None:
@@ -334,15 +367,17 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--eval_pertu", type=int, default=None, choices=[0, 1])
     parser.add_argument("--balance_mode", type=str, default=None, choices=["official", "global_fixed", "per_head"])
     parser.add_argument("--memory_mode", type=str, default=None, choices=["batch", "frozen_train", "ema"])
-    parser.add_argument("--proto_agg", type=str, default=None, choices=["sigmoid_sum", "sigmoid_mean", "softmax"])
+    parser.add_argument("--proto_agg", type=str, default=None, choices=BalOptMP.VALID_PROTO_AGGS)
+    parser.add_argument("--val_eval_mode", choices=["official", "shuffled_fixed_k"], default="official")
+    parser.add_argument("--val_num_perms", type=int, default=5)
     parser.add_argument(
         "--train_pad_mode",
         type=str,
         default=None,
-        choices=["official_pad", "real_last_batch", "masked_pad"],
+        choices=["official_pad", "real_last_batch", "masked_pad", "drop_short_tail"],
         help=(
             "Training tail-batch handling: official_pad (official repeat padding), "
-            "real_last_batch (default for ablations; no padding), or masked_pad "
+            "real_last_batch (default for ablations), drop_short_tail (only if TopK is infeasible), or masked_pad "
             "(experimental: masks DBP/EMA/loss only; GNN BatchNorm still sees padded nodes)."
         ),
     )
@@ -426,7 +461,10 @@ def main() -> None:
     train_pad_mode = str(cfg["train_pad_mode"])
     train_pad = train_pad_mode in ("official_pad", "masked_pad")
     eval_pad = cfg["memory_mode"] == "batch"
-    isolate_eval = bool(cfg["isolate_eval_rng"])
+    isolate_eval = bool(cfg["isolate_eval_rng"]) or args.val_eval_mode == "shuffled_fixed_k"
+    if args.val_eval_mode == "shuffled_fixed_k":
+        meta["validation_rng"] = dict(generator="numpy.default_rng", seed_offset=50000,
+                                      loader_seed="20000 + seed * 100 + k", k=args.val_num_perms)
 
     for seed in seeds:
         t0 = time.time()
@@ -487,7 +525,14 @@ def main() -> None:
         test_list = list(test_raw)
 
         # Isolated generators for non-training loaders prevent DataLoader iteration from shifting global RNG
-        train_loader = make_loader(train_up, args.batch_size, shuffle=True, pad_to_batch_size=train_pad)
+        tail_info = training_tail(len(train_up), args.batch_size, args.alpha, args.TopK_1, train_pad_mode)
+        if seed == seeds[0]:
+            meta.update(tail_info)
+            (out_dir / "config.json").write_text(strict_json_dumps(meta, indent=2) + "\n", encoding="utf-8")
+        else:
+            assert all(meta[key] == value for key, value in tail_info.items())
+        train_loader = make_loader(train_up, args.batch_size, shuffle=True, pad_to_batch_size=train_pad,
+                                   drop_last=tail_info["train_drop_last"])
         train_mem_loader = make_loader(
             train_up,
             args.batch_size,
@@ -495,13 +540,7 @@ def main() -> None:
             pad_to_batch_size=False,
             generator_seed=10000 + seed if isolate_eval else None,
         )
-        val_loader = make_loader(
-            val_up,
-            args.batch_size,
-            shuffle=False,
-            pad_to_batch_size=eval_pad,
-            generator_seed=20000 + seed if isolate_eval else None,
-        )
+        val_loaders = validation_loaders(val_up, args, seed, eval_pad, isolate_eval)
         test_loader = make_loader(
             test_list,
             args.batch_size,
@@ -560,12 +599,13 @@ def main() -> None:
                         batch_to_gpu_fn=batch_to_device,
                     )
 
-                val_eval = evaluate_model(model, val_loader, args, device, bias)
+                val_eval = evaluate_validation(model, val_loaders, args, device, bias)
                 act_metrics = compute_activation_metrics(epoch_head_counts)
 
                 is_best = val_eval["loss"] < best_val_loss
                 if is_best:
                     best_val_loss = float(val_eval["loss"])
+                    best_val_macro = val_eval["F1-macro"]
                     best_epoch = epoch + 1
                     best_test_eval = evaluate_model(model, test_loader, args, device, bias)
                     best_bias = bias.detach().cpu().clone()
@@ -601,6 +641,8 @@ def main() -> None:
                     "epoch": epoch + 1,
                     "train_loss": train_loss,
                     "val_loss": float(val_eval["loss"]),
+                    "val_loss_perm_std": val_eval["val_loss_perm_std"],
+                    "val_losses": val_eval["losses"],
                     "val_macro": float(val_eval["F1-macro"]),
                     "val_micro": float(val_eval["F1-micro"]),
                     "is_best": is_best,
@@ -660,6 +702,9 @@ def main() -> None:
         cm = collections.Counter(zip(truth, pred))
         elapsed = time.time() - t0
         run_row = {
+            **tail_info,
+            "val_macro": best_val_macro,
+            "val_eval_mode": args.val_eval_mode,
             "seed": seed,
             "variant": args.variant,
             "best_epoch": best_epoch,

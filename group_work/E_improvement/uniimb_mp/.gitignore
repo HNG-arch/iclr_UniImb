@@ -1,0 +1,17 @@
+# Local Python & OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Model checkpoints (never commit binary weights)
+*.pt
+*.pth
+checkpoints/
+
+# Keep Stages 1-5 raw experiment logs local (103 MB, nested run folders)
+runs/
+
+# Server-specific execution wrappers & internal task spec
+stage5_guarded.py
+stage5_wave.sh
+STAGE5_UPGRADE_SPEC.md
