@@ -1,0 +1,60 @@
+{
+  "experiment": {
+    "imbalance_type": "topology",
+    "variants": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5"
+    ],
+    "runs": 1,
+    "seed": 1,
+    "epochs": 1000
+  },
+  "common": {
+    "lr": 0.001,
+    "weight_decay": 0.0005,
+    "dim": 128,
+    "n_hidden": 128,
+    "head": 4,
+    "bb": "gin",
+    "split_mode": "high",
+    "gnn_layers": 5
+  },
+  "datasets": {
+    "PROTEINS": {
+      "batch_size": 32,
+      "Prototypes": 16,
+      "TopK_1": 24,
+      "TopK_2": 8,
+      "pos_enc": 1,
+      "Pertu": 1
+    },
+    "DD": {
+      "batch_size": 64,
+      "Prototypes": 8,
+      "TopK_1": 32,
+      "TopK_2": 4,
+      "pos_enc": 16,
+      "Pertu": 1
+    },
+    "NCI1": {
+      "batch_size": 64,
+      "Prototypes": 8,
+      "TopK_1": 32,
+      "TopK_2": 4,
+      "pos_enc": 3,
+      "Pertu": 1
+    },
+    "COLLAB": {
+      "batch_size": 64,
+      "Prototypes": 16,
+      "TopK_1": 32,
+      "TopK_2": 8,
+      "pos_enc": 32,
+      "Pertu": 1
+    }
+  }
+}
