@@ -61,7 +61,7 @@ A0–A5 共用同一训练循环、数据划分、优化器与评估流程，配
 | NCI1     | Topology | 64         | 8              | 32     | 4      | ✅  |
 | COLLAB   | Topology | 64         | 16             | 32     | 8      | ✅  |
 
-## 4. 与官方代码的差异（如实披露）
+## 4. 与官方代码的差异
 
 1. **新增 `ablation/` 框架**：官方 `main_class_imbalance.py` 只跑完整模型，因此新增 `AblationUniImb` 与 `runner.py`；前向调用、数据加载（`dataset1.py`）、偏置更新公式、评估 `alpha=0`、按 `val_loss` 选模均与官方逐项核对一致。
 2. **`model/Pertu.py` 两行 0.2 限幅**：见 `PERTU_CLAMP.md`，属于数值稳定性适配，非论文原始实现。官方文件本身未改动，限幅结果另作稳定性改进说明，不混进正式 A0–A5 对照表。
