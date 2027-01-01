@@ -1,12 +1,4 @@
-"""Generate publication-grade grayscale/monochrome academic figures for Group E (UniImb-MP)
-covering the complete 6-question research arc across Stages 1-5:
-  fig1_stage1_stability_3col.png            : Stage 1 shared-checkpoint 3-column stability diagnosis
-  fig2_homophily_dose_response.png          : WP1 20-seed controlled same-batch homophily intervention
-  fig3_val_shuffle_2x2_fairness.png         : WP2 20-seed 2x2 fairness matrix (Val x Test order)
-  fig4_head_activation_heatmap.png          : Seed-2 per-head prototype activation replay heatmap
-  fig5_counterfactual_and_norm_screen.png   : 20-seed counterfactual beta check + WP5 norm-agg screen
-  fig6_cross_dataset_and_topology.png       : Cross-dataset (PROTEINS/MUTAG/PTC_MR) & 5-seed topology summary
-"""
+"""Generate Nature (NPG) palette, cleanly chunked Chinese scientific figures for UniImb-MP from runs/."""
 
 from __future__ import annotations
 
@@ -20,6 +12,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
+from matplotlib.patches import FancyBboxPatch
 import numpy as np
 
 THIS_DIR = Path(__file__).resolve().parent
@@ -29,26 +23,94 @@ if str(THIS_DIR.parent) not in sys.path:
 
 from uniimb_mp.analyze_stage1 import summarize_stability_column
 
+# Nature Publishing Group (NPG / ggsci) high-contrast scientific palette
+NPG_RED = "#E64B35"     # Cinnabar / Coral Red: original baseline / defect metrics
+NPG_CYAN = "#4DBBD5"    # Sky Cyan: shuffled control / intermediate comparison
+NPG_TEAL = "#00A087"    # Persian Teal: UniImb-MP (improved, stable)
+NPG_BLUE = "#3C5488"    # Oxford Blue: secondary structural metric / strong reference
+NPG_SALMON = "#F39B7F"  # Soft Salmon: secondary warm highlight
+NPG_SLATE = "#8491B4"   # Slate Blue-Gray: neutral accent
 
-# Clean academic monochrome/grayscale styling
-plt.rcParams.update(
-    {
-        "font.family": "DejaVu Sans",
-        "axes.edgecolor": "black",
-        "axes.linewidth": 0.9,
-        "xtick.color": "black",
-        "ytick.color": "black",
-        "text.color": "black",
-        "axes.labelcolor": "black",
-    }
-)
+INK_DARK = "#1F2937"
+INK_MUTED = "#4B5563"
+SPINE_GRAY = "#9CA3AF"
+GRID_GRAY = "#E5E7EB"
+BAND_BG = "#F3F6FA"
+CARD_BG = "#FAFBFC"
+
+
+def setup_cjk_style() -> None:
+    names = {f.name for f in font_manager.fontManager.ttflist}
+    chosen = []
+    for n in ("PingFang SC", "Hiragino Sans GB", "Heiti SC", "STHeiti", "Songti SC", "Arial Unicode MS"):
+        if n in names:
+            chosen.append(n)
+            break
+    chosen.append("DejaVu Sans")
+    plt.rcParams.update(
+        {
+            "font.sans-serif": chosen,
+            "axes.unicode_minus": False,
+            "axes.edgecolor": SPINE_GRAY,
+            "axes.linewidth": 0.85,
+            "xtick.color": INK_DARK,
+            "ytick.color": INK_DARK,
+            "text.color": INK_DARK,
+            "axes.labelcolor": INK_DARK,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "xtick.major.size": 3.5,
+            "ytick.major.size": 3.5,
+            "xtick.major.width": 0.8,
+            "ytick.major.width": 0.8,
+            "hatch.linewidth": 0.7,
+        }
+    )
+
+
+def style_panel(ax, panel_tag: str, title: str, grid_axis: str = "y", framed: bool = True, title_x: float = 0.068) -> None:
+    if framed:
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(True)
+            ax.spines[side].set_color("#E2E8F0")
+            ax.spines[side].set_linewidth(0.8)
+        for side in ("left", "bottom"):
+            ax.spines[side].set_color("#64748B")
+            ax.spines[side].set_linewidth(0.95)
+    else:
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.spines["left"].set_color("#64748B")
+        ax.spines["bottom"].set_color("#64748B")
+
+    ax.set_facecolor("#FFFFFF")
+    if grid_axis:
+        ax.grid(axis=grid_axis, color=GRID_GRAY, linestyle="--", linewidth=0.65, alpha=0.9)
+        ax.set_axisbelow(True)
+
+    # Nature-style panel tag + clear title
+    ax.text(
+        0.0, 1.055, panel_tag, transform=ax.transAxes,
+        fontsize=10.5, fontweight="bold", color="#FFFFFF", ha="left", va="bottom",
+        bbox=dict(boxstyle="round,pad=0.22,rounding_size=0.18", facecolor=NPG_BLUE, edgecolor="none"),
+    )
+    ax.text(
+        title_x, 1.055, title, transform=ax.transAxes,
+        fontsize=10.2, fontweight="bold", color=INK_DARK, ha="left", va="bottom",
+    )
+
+
+def add_group_bands(ax, n_groups: int, centers: np.ndarray, half_w: float = 0.46) -> None:
+    for i in range(n_groups):
+        if i % 2 == 1:
+            ax.axvspan(centers[i] - half_w, centers[i] + half_w, color=BAND_BG, zorder=0)
 
 
 def plot_fig1_stage1_stability(stage1_dir: Path, out_png: Path) -> bool:
     files = [
-        ("Original\n(Pertu ON,\nBatch)", stage1_dir / "stability_col1_original.json"),
-        ("Original-Clean\n(Pertu OFF,\nBatch)", stage1_dir / "stability_col2_original_clean.json"),
-        ("Frozen-Posthoc\n(Pertu OFF,\nTrain Mem)", stage1_dir / "stability_col3_frozen_posthoc.json"),
+        ("原实现\n开扰动·批原型", stage1_dir / "stability_col1_original.json"),
+        ("仅关扰动\n关扰动·批原型", stage1_dir / "stability_col2_original_clean.json"),
+        ("事后冻结\n关扰动·冻结原型", stage1_dir / "stability_col3_frozen_posthoc.json"),
     ]
     if not all(p.exists() for _, p in files):
         return False
@@ -58,60 +120,56 @@ def plot_fig1_stage1_stability(stage1_dir: Path, out_png: Path) -> bool:
         labels.append(lbl)
         summaries.append(summarize_stability_column(json.loads(p.read_text(encoding="utf-8"))))
 
-    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.85), constrained_layout=True)
+    fig, axes = plt.subplots(1, 3, figsize=(10.8, 3.65), constrained_layout=True)
     x = np.arange(len(labels))
-    bar_colors = ["#BDBDBD", "#737373", "#252525"]
-    hatches = ["", "//", ""]
+    w = 0.34
 
     ax = axes[0]
-    w = 0.34
+    add_group_bands(ax, len(labels), x, half_w=0.45)
     perm_flip = [s["perm_sample_any_flip_mean_pct"] for s in summaries]
     ctx_flip = [s["ctx_target_flip_mean_pct"] for s in summaries]
-    b1 = ax.bar(x - w / 2, perm_flip, width=w, color="#D9D9D9", edgecolor="black", label="20-Perm Flip (%)")
-    b2 = ax.bar(x + w / 2, ctx_flip, width=w, color="#525252", edgecolor="black", hatch="//", label="Context-Swap Flip (%)")
+    b1 = ax.bar(x - w / 2, perm_flip, width=w, color=NPG_CYAN, edgecolor="white", lw=0.7, label="20 次打乱改判率")
+    b2 = ax.bar(x + w / 2, ctx_flip, width=w, color=NPG_RED, edgecolor="white", lw=0.7, label="换同批邻居改判率")
     for bars in (b1, b2):
         for rect in bars:
             h = rect.get_height()
-            ax.text(rect.get_x() + rect.get_width() / 2, h + 0.6, f"{h:.2f}%", ha="center", va="bottom", fontsize=7.5)
-    ax.set_title("(a) Prediction Flip Rates (Lower is Better)", fontsize=9.5, pad=8)
-    ax.set_ylabel("Flip Rate (%)", fontsize=9)
+            ax.text(rect.get_x() + rect.get_width() / 2, h + 0.6, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+    style_panel(ax, "A", "预测改判率（越低越稳）", title_x=0.105)
+    ax.set_ylabel("改判率（%）", fontsize=9.2)
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=7.6)
-    ax.set_ylim(0, max(max(perm_flip), max(ctx_flip)) * 1.28 + 2.0)
-    ax.legend(frameon=True, edgecolor="black", fontsize=7.5, loc="upper right")
-    ax.grid(axis="y", linestyle=":", alpha=0.5, color="#888888")
+    ax.set_xticklabels(labels, fontsize=8.0)
+    ax.set_ylim(0, max(max(perm_flip), max(ctx_flip)) * 1.34 + 2.0)
+    ax.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.0, loc="upper right")
 
     ax = axes[1]
+    add_group_bands(ax, len(labels), x, half_w=0.45)
     ctx_shift = [s["ctx_max_prob_shift_mean"] for s in summaries]
-    bars = ax.bar(x, ctx_shift, width=0.48, color=bar_colors, edgecolor="black")
-    for rect, h_pat in zip(bars, hatches):
-        if h_pat:
-            rect.set_hatch(h_pat)
+    bars = ax.bar(x, ctx_shift, width=0.44, color=[NPG_RED, NPG_CYAN, NPG_TEAL], edgecolor="white", lw=0.7)
+    for rect in bars:
         h = rect.get_height()
-        ax.text(rect.get_x() + rect.get_width() / 2, h + 0.008, f"{h:.4f}", ha="center", va="bottom", fontsize=8)
-    ax.set_title("(b) Context-Swap Max Prob. Shift", fontsize=9.5, pad=8)
-    ax.set_ylabel("Max |Δp| (3-Seed Mean)", fontsize=9)
+        ax.text(rect.get_x() + rect.get_width() / 2, h + 0.008, f"{h:.3f}", ha="center", va="bottom", fontsize=8.4, fontweight="bold")
+    style_panel(ax, "B", "换邻居最大概率偏移", title_x=0.105)
+    ax.set_ylabel("最大概率差 |Δp|", fontsize=9.2)
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=7.6)
-    ax.set_ylim(0, max(ctx_shift) * 1.25 + 0.025)
-    ax.grid(axis="y", linestyle=":", alpha=0.5, color="#888888")
+    ax.set_xticklabels(labels, fontsize=8.0)
+    ax.set_ylim(0, max(ctx_shift) * 1.25 + 0.02)
 
     ax = axes[2]
+    add_group_bands(ax, len(labels), x, half_w=0.45)
     off_f1 = [s["official_macro_mean_pct"] for s in summaries]
     shuf_f1 = [s["perm_macro_mean_pct"] for s in summaries]
-    b1 = ax.bar(x - w / 2, off_f1, width=w, color="#D9D9D9", edgecolor="black", label="Official Order")
-    b2 = ax.bar(x + w / 2, shuf_f1, width=w, color="#404040", edgecolor="black", label="20-Perm Mean")
+    b1 = ax.bar(x - w / 2, off_f1, width=w, color=NPG_BLUE, edgecolor="white", lw=0.7, label="官方顺序")
+    b2 = ax.bar(x + w / 2, shuf_f1, width=w, color=NPG_TEAL, edgecolor="white", lw=0.7, hatch="///", label="20 次打乱均值")
     for bars in (b1, b2):
         for rect in bars:
             h = rect.get_height()
-            ax.text(rect.get_x() + rect.get_width() / 2, h + 0.5, f"{h:.2f}", ha="center", va="bottom", fontsize=7.5)
-    ax.set_title("(c) Test-Order Sensitivity (Macro-F1)", fontsize=9.5, pad=8)
-    ax.set_ylabel("Macro-F1 (%)", fontsize=9)
+            ax.text(rect.get_x() + rect.get_width() / 2, h + 0.4, f"{h:.1f}", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+    style_panel(ax, "C", "顺序对 Macro-F1 影响", title_x=0.105)
+    ax.set_ylabel("Macro-F1（%）", fontsize=9.2)
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=7.6)
-    ax.set_ylim(50, max(off_f1) + 7.5)
-    ax.legend(frameon=True, edgecolor="black", fontsize=7.5, loc="upper right")
-    ax.grid(axis="y", linestyle=":", alpha=0.5, color="#888888")
+    ax.set_xticklabels(labels, fontsize=8.0)
+    ax.set_ylim(50, max(off_f1) + 8.0)
+    ax.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.0, loc="upper right")
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, dpi=300)
@@ -129,75 +187,69 @@ def plot_fig2_homophily_dose_response(homophily_dir: Path, out_png: Path) -> boo
 
     m_a = data["models"]["A"]["levels"]
     m_e = data["models"]["E_ema_ste"]["levels"]
-    d_a = data["models"]["A"]["endpoint_delta"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.15), constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.05), constrained_layout=True)
 
-    # Panel (a): True-class predicted probability vs same-class peer ratio
+    # Panel A: True-class probability
     ax = axes[0]
+    ax.axvspan(42.0, 58.0, color="#EEF6F5", zorder=0)
     pa_all = np.array([m_a[str(k)]["p_true_all"]["mean"] * 100.0 for k in ks])
     pa_se = np.array([m_a[str(k)]["p_true_all"]["sd"] * 100.0 / np.sqrt(20.0) for k in ks])
-    pa_c0 = np.array([m_a[str(k)]["p_true_c0"]["mean"] * 100.0 for k in ks])
-    pa_c1 = np.array([m_a[str(k)]["p_true_c1"]["mean"] * 100.0 for k in ks])
     pe_all = np.array([m_e[str(k)]["p_true_all"]["mean"] * 100.0 for k in ks])
     pe_se = np.array([m_e[str(k)]["p_true_all"]["sd"] * 100.0 / np.sqrt(20.0) for k in ks])
 
-    ax.fill_between(ratios_pct, pa_all - pa_se, pa_all + pa_se, color="#BDBDBD", alpha=0.35)
-    ax.fill_between(ratios_pct, pe_all - pe_se, pe_all + pe_se, color="#252525", alpha=0.14)
-    ax.plot(
-        ratios_pct, pa_all, "-o", color="#525252", linewidth=2.0, markersize=5.5,
-        label=f"Variant A Overall (Δ={d_a['p_true_all']['mean']*100:+.2f} pp, 20/20, p={d_a['p_true_all']['wilcoxon_exact_p']:.2e})",
-    )
-    ax.plot(ratios_pct, pa_c0, "--^", color="#737373", linewidth=1.2, markersize=4.2, label="Variant A Class 0 (+5.92 pp)")
-    ax.plot(ratios_pct, pa_c1, ":v", color="#737373", linewidth=1.2, markersize=4.2, label="Variant A Class 1 (+6.10 pp)")
-    ax.plot(
-        ratios_pct, pe_all, "-s", color="#111111", linewidth=2.2, markersize=5.5,
-        label="UniImb-MP E_ema_ste (Δ=0.00 pp, max span 2.4e-7)",
-    )
-    for x_v, y_v in zip(ratios_pct, pa_all):
-        ax.text(x_v, y_v - 0.85, f"{y_v:.2f}", ha="center", va="top", fontsize=7.2, color="#333333")
-    ax.text(ratios_pct[1], pe_all[1] + 0.45, f"{pe_all[1]:.2f}% (flat)", ha="center", va="bottom", fontsize=7.4, fontweight="bold")
-    ax.set_title("(a) True-Class Probability vs. Peer Homophily (20 Seeds)", fontsize=9.4, pad=8)
-    ax.set_xlabel("Same-Class Peers in 32-Graph Batch (% of 31 Peers)", fontsize=8.6)
-    ax.set_ylabel("Predicted True-Class Probability (% ± SEM)", fontsize=8.6)
+    ax.fill_between(ratios_pct, pa_all - pa_se, pa_all + pa_se, color=NPG_RED, alpha=0.14, linewidth=0, zorder=2)
+    ax.fill_between(ratios_pct, pe_all - pe_se, pe_all + pe_se, color=NPG_TEAL, alpha=0.14, linewidth=0, zorder=2)
+    ax.plot(ratios_pct, pa_all, "-o", color=NPG_RED, lw=2.3, ms=6.6, markeredgecolor="white", markeredgewidth=1.0,
+            label="原动态原型（+6.01 个百分点）", zorder=4)
+    ax.plot(ratios_pct, pe_all, "-s", color=NPG_TEAL, lw=2.3, ms=6.0, markeredgecolor="white", markeredgewidth=1.0,
+            label=f"UniImb-MP（恒定 {pe_all[0]:.2f}%）", zorder=4)
+    for idx, (x_v, y_v) in enumerate(zip(ratios_pct, pa_all)):
+        dy = -0.68 if idx <= 1 else 0.56
+        va = "top" if idx <= 1 else "bottom"
+        ax.text(x_v, y_v + dy, f"{y_v:.2f}%", ha="center", va=va, fontsize=8.3, fontweight="bold", color="#B91C1C")
+    style_panel(ax, "A", "真实类别预测概率变化（20 种子）")
+    ax.set_xlabel("同批 31 张邻居图中的同类图数", fontsize=9.3)
+    ax.set_ylabel("真实类别预测概率（%）", fontsize=9.3)
     ax.set_xticks(ratios_pct)
-    ax.set_xticklabels([f"{k}/31\n({r:.0f}%)" for k, r in zip(ks, ratios_pct)], fontsize=7.6)
-    ax.set_ylim(53.0, 69.5)
-    ax.legend(frameon=True, edgecolor="black", fontsize=7.2, loc="upper left")
-    ax.grid(True, linestyle=":", alpha=0.5, color="#888888")
+    ax.set_xticklabels([f"{k}/31\n({r:.0f}%)" for k, r in zip(ks, ratios_pct)], fontsize=8.5)
+    ax.set_xlim(-8.5, 108.5)
+    ax.set_ylim(55.0, 67.6)
+    ax.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.5, loc="upper left")
 
-    # Panel (b): Classification accuracy vs same-class peer ratio
+    # Panel B: Target accuracy
     ax = axes[1]
+    ax.axvspan(42.0, 58.0, color="#EEF6F5", zorder=0)
     aa_all = np.array([m_a[str(k)]["acc_all"]["mean"] * 100.0 for k in ks])
     aa_se = np.array([m_a[str(k)]["acc_all"]["sd"] * 100.0 / np.sqrt(20.0) for k in ks])
     ae_all = np.array([m_e[str(k)]["acc_all"]["mean"] * 100.0 for k in ks])
     ae_se = np.array([m_e[str(k)]["acc_all"]["sd"] * 100.0 / np.sqrt(20.0) for k in ks])
 
-    ax.fill_between(ratios_pct, aa_all - aa_se, aa_all + aa_se, color="#BDBDBD", alpha=0.35)
-    ax.fill_between(ratios_pct, ae_all - ae_se, ae_all + ae_se, color="#252525", alpha=0.14)
-    ax.plot(
-        ratios_pct, aa_all, "-o", color="#525252", linewidth=2.1, markersize=5.8,
-        label=f"Variant A (Δ={d_a['acc_all']['mean']*100:+.2f} pp, 19/0/1, p={d_a['acc_all']['wilcoxon_exact_p']:.2e})",
+    ax.fill_between(ratios_pct, aa_all - aa_se, aa_all + aa_se, color=NPG_RED, alpha=0.14, linewidth=0, zorder=2)
+    ax.fill_between(ratios_pct, ae_all - ae_se, ae_all + ae_se, color=NPG_TEAL, alpha=0.14, linewidth=0, zorder=2)
+    ax.plot(ratios_pct, aa_all, "-o", color=NPG_RED, lw=2.3, ms=6.6, markeredgecolor="white", markeredgewidth=1.0,
+            label="原动态原型（+12.46 个百分点，293 次改判）", zorder=4)
+    ax.plot(ratios_pct, ae_all, "-s", color=NPG_TEAL, lw=2.3, ms=6.0, markeredgecolor="white", markeredgewidth=1.0,
+            label=f"UniImb-MP（恒定 {ae_all[0]:.2f}%，0 次改判）", zorder=4)
+    ax.plot([50.0, 50.0], [59.0, 72.5], color=NPG_TEAL, linestyle="--", linewidth=0.95, alpha=0.75, zorder=1)
+    ax.text(
+        50.0, 60.5, "50/50 混合批\n改进版略高", ha="center", va="bottom", fontsize=8.1,
+        color="#0F766E", fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#FFFFFF", edgecolor="#99D6CC", linewidth=0.8),
     )
-    ax.plot(
-        ratios_pct, ae_all, "-s", color="#111111", linewidth=2.2, markersize=5.8,
-        label="UniImb-MP E_ema_ste (Δ=0.00 pp, 0/1,600 flips)",
-    )
-    ax.axvline(50.0, color="#666666", linestyle="--", linewidth=0.9)
-    ax.text(51.5, 60.8, "Balanced 50/50\n(E > A)", ha="left", va="bottom", fontsize=7.4, style="italic")
     for idx, (x_v, y_v) in enumerate(zip(ratios_pct, aa_all)):
-        dy = -1.25 if idx <= 2 else 0.95
+        dy = -1.25 if idx <= 2 else 0.92
         va = "top" if idx <= 2 else "bottom"
-        ax.text(x_v, y_v + dy, f"{y_v:.2f}%", ha="center", va=va, fontsize=7.4, color="#333333")
-    ax.text(ratios_pct[1], ae_all[1] + 0.8, f"E_ema_ste: {ae_all[0]:.2f}% (constant)", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
-    ax.set_title("(b) Target Accuracy vs. Peer Homophily (40,000 Shared Batches)", fontsize=9.4, pad=8)
-    ax.set_xlabel("Same-Class Peers in 32-Graph Batch (% of 31 Peers)", fontsize=8.6)
-    ax.set_ylabel("Target Classification Accuracy (% ± SEM)", fontsize=8.6)
+        bbox_kw = dict(boxstyle="round,pad=0.12", facecolor="#EEF6F5", edgecolor="none") if idx == 2 else None
+        ax.text(x_v, y_v + dy, f"{y_v:.2f}%", ha="center", va=va, fontsize=8.3, fontweight="bold", color="#B91C1C", bbox=bbox_kw, zorder=5)
+    style_panel(ax, "B", "目标图分类准确率变化（40000 批次）")
+    ax.set_xlabel("同批 31 张邻居图中的同类图数", fontsize=9.3)
+    ax.set_ylabel("目标图分类准确率（%）", fontsize=9.3)
     ax.set_xticks(ratios_pct)
-    ax.set_xticklabels([f"{k}/31\n({r:.0f}%)" for k, r in zip(ks, ratios_pct)], fontsize=7.6)
-    ax.set_ylim(59.0, 79.5)
-    ax.legend(frameon=True, edgecolor="black", fontsize=7.4, loc="upper left")
-    ax.grid(True, linestyle=":", alpha=0.5, color="#888888")
+    ax.set_xticklabels([f"{k}/31\n({r:.0f}%)" for k, r in zip(ks, ratios_pct)], fontsize=8.5)
+    ax.set_xlim(-8.5, 108.5)
+    ax.set_ylim(59.0, 79.8)
+    ax.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.3, loc="upper left")
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, dpi=300)
@@ -214,73 +266,61 @@ def plot_fig3_val_shuffle_2x2(val_dir: Path, out_png: Path) -> bool:
     cmps = data["comparisons_pp"]
 
     protocols = [
-        ("A_oo", "A\n(Ord Val,\nOrd Test)"),
-        ("A_os", "A\n(Ord Val,\nShuf Test)"),
-        ("A_so", "A\n(Shuf Val,\nOrd Test)"),
-        ("A_ss", "A\n(Shuf Val,\nShuf Test)"),
-        ("E_reference", "UniImb-MP\n(E_ema_ste,\nOrder-Free)"),
+        ("A_oo", "原序验证\n原序测试"),
+        ("A_os", "原序验证\n打乱测试"),
+        ("A_so", "打乱验证\n原序测试"),
+        ("A_ss", "打乱验证\n打乱测试"),
+        ("E_reference", "UniImb-MP\n固定库"),
     ]
 
-    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.1), constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.0), constrained_layout=True)
 
-    # Panel (a): 2x2 Matrix Macro-F1, Micro-F1, Balanced Acc
     ax = axes[0]
+    ax.axvspan(2.5, 4.6, color="#EEF6F5", zorder=0)
     x = np.arange(len(protocols))
-    w = 0.26
+    w = 0.34
     mac_m = [mets[k]["macro_f1"]["mean"] * 100.0 for k, _ in protocols]
     mac_s = [mets[k]["macro_f1"]["sd"] * 100.0 for k, _ in protocols]
-    mic_m = [mets[k]["micro_f1"]["mean"] * 100.0 for k, _ in protocols]
-    mic_s = [mets[k]["micro_f1"]["sd"] * 100.0 for k, _ in protocols]
     bal_m = [mets[k]["balanced_acc"]["mean"] * 100.0 for k, _ in protocols]
     bal_s = [mets[k]["balanced_acc"]["sd"] * 100.0 for k, _ in protocols]
 
-    b1 = ax.bar(x - w, mac_m, yerr=mac_s, capsize=2.3, width=w, color="#E0E0E0", edgecolor="black", label="Macro-F1")
-    b2 = ax.bar(x, mic_m, yerr=mic_s, capsize=2.3, width=w, color="#808080", edgecolor="black", label="Micro-F1")
-    b3 = ax.bar(x + w, bal_m, yerr=bal_s, capsize=2.3, width=w, color="#252525", edgecolor="black", label="Balanced Acc")
-    for bars, errs in ((b1, mac_s), (b2, mic_s), (b3, bal_s)):
+    b1 = ax.bar(x - w / 2, mac_m, yerr=mac_s, capsize=2.5, error_kw={"elinewidth": 0.9, "ecolor": INK_MUTED},
+                width=w, color=NPG_BLUE, edgecolor="white", lw=0.7, label="Macro-F1")
+    b2 = ax.bar(x + w / 2, bal_m, yerr=bal_s, capsize=2.5, error_kw={"elinewidth": 0.9, "ecolor": INK_MUTED},
+                width=w, color=NPG_CYAN, edgecolor="white", lw=0.7, label="平衡准确率")
+    for bars, errs in ((b1, mac_s), (b2, bal_s)):
         for rect, err in zip(bars, errs):
             h = rect.get_height()
-            ax.text(rect.get_x() + rect.get_width() / 2, h + err + 0.6, f"{h:.1f}", ha="center", va="bottom", fontsize=6.6)
-    ax.axvline(2.5, color="#555555", linestyle=":", linewidth=1.1)
-    ax.text(1.0, 86.2, "Partially / Fully Ordered", ha="center", va="top", fontsize=7.4, style="italic")
-    ax.text(3.5, 86.2, "Fully Order-Free", ha="center", va="top", fontsize=7.4, style="italic")
-    ax.set_title("(a) 20-Seed PROTEINS 2×2 Validation × Test Order Matrix", fontsize=9.4, pad=8)
-    ax.set_ylabel("Score (% ± SD across 20 Seeds)", fontsize=8.6)
+            ax.text(rect.get_x() + rect.get_width() / 2, h + err + 0.6, f"{h:.1f}", ha="center", va="bottom", fontsize=7.9, fontweight="bold")
+    ax.axvline(2.5, color=NPG_TEAL, linestyle="--", linewidth=1.0)
+    ax.text(3.5, 84.5, "完全无序对比区", ha="center", va="top", fontsize=8.0, color="#0F766E", fontweight="bold")
+    style_panel(ax, "A", "验证与测试打乱对比（20 种子）")
+    ax.set_ylabel("得分（%）", fontsize=9.2)
     ax.set_xticks(x)
-    ax.set_xticklabels([lbl for _, lbl in protocols], fontsize=7.4)
-    ax.set_ylim(52, 88.5)
-    ax.legend(frameon=True, edgecolor="black", fontsize=7.4, loc="upper right", bbox_to_anchor=(0.99, 0.90), ncol=3)
-    ax.grid(axis="y", linestyle=":", alpha=0.5, color="#888888")
+    ax.set_xticklabels([lbl for _, lbl in protocols], fontsize=8.1)
+    ax.set_xlim(-0.55, 4.55)
+    ax.set_ylim(52, 87.5)
+    ax.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.2, loc="upper left", ncol=2)
 
-    # Panel (b): Per-seed E_ema_ste minus A_ss (fully fair comparison)
     ax = axes[1]
     cmp_ss = cmps["A_ss_minus_E_reference"]["macro_f1"]
-    # Plot E_ema_ste minus A_ss so positive means UniImb-MP beats fully fair A_ss
     deltas = -np.array(cmp_ss["delta"], dtype=float)
     seeds = np.arange(1, len(deltas) + 1)
     xs = np.arange(len(seeds))
-    colors = ["#252525" if d >= 0 else "#BDBDBD" for d in deltas]
-    ax.bar(xs, deltas, color=colors, edgecolor="black", width=0.68)
-    ax.axhline(0.0, color="black", linewidth=0.9)
+    colors = [NPG_TEAL if d >= 0 else NPG_RED for d in deltas]
+    ax.bar(xs, deltas, color=colors, edgecolor="white", lw=0.5, width=0.68)
+    ax.axhline(0.0, color=INK_MUTED, linewidth=0.9)
     mean_d = float(deltas.mean())
-    wtl = cmp_ss["wins_ties_losses"]
-    # Invert W/T/L for E - A_ss
-    ax.axhline(
-        mean_d, color="black", linestyle="--", linewidth=1.1,
-        label=(
-            f"Mean Δ={mean_d:+.2f} pp (SD: 3.97% vs 5.07%)\n"
-            f"W/T/L={wtl[2]}/{wtl[1]}/{wtl[0]}, Exact Wilcoxon p={cmp_ss['wilcoxon_exact_p']:.3f} (n.s.)"
-        ),
-    )
-    ax.set_title("(b) Fully Fair 20-Seed Comparison (UniImb-MP E_ema_ste − A_ss)", fontsize=9.4, pad=8)
-    ax.set_xlabel("Random Seed (Fixed PROTEINS Splits)", fontsize=8.5)
-    ax.set_ylabel("Δ Macro-F1 (percentage points)", fontsize=8.6)
+    ax.axhline(mean_d, color=NPG_BLUE, linestyle="--", linewidth=1.2,
+               label=f"均值差 {mean_d:+.2f} 个百分点（p = {cmp_ss['wilcoxon_exact_p']:.3f}）")
+    style_panel(ax, "B", "双打乱下逐种子差值（改进 - 原模型）")
+    ax.set_xlabel("随机种子编号", fontsize=9.2)
+    ax.set_ylabel("Macro-F1 差值（百分点）", fontsize=9.2)
     ax.set_xticks(xs)
-    ax.set_xticklabels([str(s) for s in seeds], fontsize=7.4)
-    lim = max(abs(deltas.min()), abs(deltas.max())) + 5.5
+    ax.set_xticklabels([str(s) for s in seeds], fontsize=7.9)
+    lim = max(abs(deltas.min()), abs(deltas.max())) + 4.8
     ax.set_ylim(-lim, lim)
-    ax.legend(frameon=True, edgecolor="black", fontsize=7.4, loc="upper right")
-    ax.grid(axis="y", linestyle=":", alpha=0.5, color="#888888")
+    ax.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.3, loc="upper right")
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, dpi=300)
@@ -308,30 +348,65 @@ def plot_fig4_head_activation_heatmap(
     pe = pe / np.maximum(pe.sum(axis=1, keepdims=True), 1.0)
 
     vmax = max(0.14, float(pa.max()), float(pe.max()))
-    fig, axes = plt.subplots(1, 2, figsize=(10.8, 3.5), constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.6), constrained_layout=True)
 
-    for ax, probs, act, title in (
-        (axes[0], pa, act_a, "Variant A (Official Global Bias, Seed 2 Replay)"),
-        (axes[1], pe, act_e, "UniImb-MP (E_ema_ste, Per-Head Bias, Seed 2 Replay)"),
-    ):
-        im = ax.imshow(probs, aspect="auto", cmap="Greys", vmin=0.0, vmax=vmax)
+    cmap = plt.get_cmap("YlGnBu").copy()
+    cmap.set_under("#F1F5F9")  # Soft neutral gray tile for exact 0-activation dead slots
+
+    panels = (
+        (axes[0], pa, act_a, "A", "原全局偏置（种子 2）", NPG_RED, "#FEF2F2", "#FECACA"),
+        (axes[1], pe, act_e, "B", "改进逐头偏置（种子 2）", NPG_TEAL, "#ECFDF5", "#A7F3D0"),
+    )
+    for ax, probs, act, tag, title, badge_ink, badge_bg, badge_bd in panels:
+        # Use pcolormesh with crisp white tile borders so every 4x16 cell is a distinct block
+        H, K = probs.shape
+        im = ax.pcolormesh(
+            np.arange(K + 1), np.arange(H + 1), probs,
+            cmap=cmap, vmin=1e-6, vmax=vmax,
+            edgecolors="white", linewidth=1.3,
+        )
+        ax.invert_yaxis()
+        # Mark exact zero-activation (dead) slots with subtle crisp '×'
+        for h in range(H):
+            for k in range(K):
+                if probs[h, k] <= 1e-12:
+                    ax.text(k + 0.5, h + 0.5, "×", ha="center", va="center", fontsize=8.5, color="#94A3B8", fontweight="bold")
+
+        for spine in ax.spines.values():
+            spine.set_visible(True)
+            spine.set_color("#94A3B8")
+            spine.set_linewidth(0.85)
+
         dead_global = int(act["inactive_prototypes_global"])
         dead_slots = sum(int(v) for v in act["inactive_prototypes_per_head"])
-        ax.set_title(
-            f"{title}\nGlobal Ent={act['global_entropy_norm']:.3f} (Dead={dead_global}/16) | "
-            f"H-Min Ent={act['per_head_entropy_min']:.3f} (Dead Slots={dead_slots}/64)",
-            fontsize=8.3,
-            pad=7,
-        )
-        ax.set_xlabel("Prototype Index (0–15)", fontsize=8.5)
-        ax.set_ylabel("Attention Head", fontsize=8.5)
-        ax.set_yticks(range(probs.shape[0]))
-        ax.set_yticklabels([f"Head {h}" for h in range(probs.shape[0])], fontsize=8)
-        ax.set_xticks(range(0, probs.shape[1], 2))
-        ax.set_xticklabels([str(i) for i in range(0, probs.shape[1], 2)], fontsize=8)
 
-    cbar = fig.colorbar(im, ax=axes, fraction=0.025, pad=0.02)
-    cbar.set_label("Per-Head Activation Probability (Uniform = 0.0625)", fontsize=8.5)
+        ax.text(
+            0.0, 1.15, tag, transform=ax.transAxes,
+            fontsize=10.2, fontweight="bold", color="#FFFFFF", ha="left", va="bottom",
+            bbox=dict(boxstyle="round,pad=0.20,rounding_size=0.18", facecolor=NPG_BLUE, edgecolor="none"),
+        )
+        ax.text(
+            0.065, 1.15, title, transform=ax.transAxes,
+            fontsize=10.0, fontweight="bold", color=INK_DARK, ha="left", va="bottom",
+        )
+        ax.text(
+            0.5, 1.03,
+            f"未激活原型 {dead_global}/16 个  |  逐头空位（×）{dead_slots}/64 个",
+            transform=ax.transAxes, fontsize=8.3, fontweight="bold", color=badge_ink,
+            ha="center", va="bottom",
+            bbox=dict(boxstyle="round,pad=0.24", facecolor=badge_bg, edgecolor=badge_bd, linewidth=0.8),
+        )
+        ax.set_xlabel("原型编号（0 - 15）", fontsize=9.2)
+        ax.set_ylabel("注意力头", fontsize=9.2)
+        ax.set_yticks(np.arange(H) + 0.5)
+        ax.set_yticklabels([f"头 {h}" for h in range(H)], fontsize=8.8)
+        ax.set_xticks(np.arange(0, K, 2) + 0.5)
+        ax.set_xticklabels([str(i) for i in range(0, K, 2)], fontsize=8.6)
+        ax.tick_params(length=0)
+
+    cbar = fig.colorbar(im, ax=axes, fraction=0.023, pad=0.02, extend="min")
+    cbar.outline.set_edgecolor("#94A3B8")
+    cbar.set_label("单头激活概率（均匀值 0.0625，× 表示 0 激活）", fontsize=8.7)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, dpi=300)
@@ -356,79 +431,64 @@ def plot_fig5_counterfactual_and_norm_screen(runs_root: Path, out_png: Path) -> 
     soft_sum = json.loads(p_beta_soft_sum.read_text(encoding="utf-8"))
     norm_data = json.loads(p_norm.read_text(encoding="utf-8"))["candidates"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.15), constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.95), constrained_layout=True)
 
-    # Panel (a): 20-seed counterfactual beta=-1e9 check
     ax = axes[0]
     seeds = [int(r["seed"]) for r in ste_rows]
     d_ste = np.array([float(r["delta_macro_pp"]) for r in ste_rows], dtype=float)
     d_soft = np.array([float(r["delta_macro_pp"]) for r in soft_rows], dtype=float)
-    ste_helped = sum(int(r["helped"]) for r in ste_rows)
-    ste_hurt = sum(int(r["hurt"]) for r in ste_rows)
-    soft_helped = sum(int(r["helped"]) for r in soft_rows)
-    soft_hurt = sum(int(r["hurt"]) for r in soft_rows)
-
     xs = np.arange(len(seeds))
     w = 0.38
-    ax.bar(
-        xs - w / 2, d_ste, width=w, color="#252525", edgecolor="black",
-        label=f"E_ema_ste (Sigmoid-Sum): {ste_sum['macro_f1']['mean_diff_pp']:+.2f} pp, p={ste_sum['macro_f1']['wilcoxon_p']:.3f} ({ste_helped}+/{ste_hurt}-)",
-    )
-    ax.bar(
-        xs + w / 2, d_soft, width=w, color="#D9D9D9", edgecolor="black",
-        label=f"E_ema_ste_softmax: {soft_sum['macro_f1']['mean_diff_pp']:+.2f} pp, p={soft_sum['macro_f1']['wilcoxon_p']:.3f} ({soft_helped}+/{soft_hurt}-)",
-    )
-    ax.axhline(0.0, color="black", linewidth=0.9)
-    ax.axhline(ste_sum["macro_f1"]["mean_diff_pp"], color="#252525", linestyle="--", linewidth=1.0)
-    ax.axhline(soft_sum["macro_f1"]["mean_diff_pp"], color="#737373", linestyle=":", linewidth=1.0)
-    ax.set_title("(a) 20-Seed Counterfactual Prototype Efficacy (ON − OFF, β → −∞)", fontsize=9.3, pad=8)
-    ax.set_xlabel("Random Seed", fontsize=8.5)
-    ax.set_ylabel("Δ Macro-F1 from Prototypes (pp)", fontsize=8.6)
+    ax.bar(xs - w / 2, d_ste, width=w, color=NPG_TEAL, edgecolor="white", lw=0.4,
+           label=f"Sigmoid 求和（均值 {ste_sum['macro_f1']['mean_diff_pp']:+.2f}）")
+    ax.bar(xs + w / 2, d_soft, width=w, color=NPG_SALMON, edgecolor="white", lw=0.4,
+           label=f"Softmax（均值 {soft_sum['macro_f1']['mean_diff_pp']:+.2f}）")
+    ax.axhline(0.0, color=INK_MUTED, linewidth=0.85)
+    style_panel(ax, "A", "关掉原型分支后的 Macro-F1 变化")
+    ax.set_xlabel("随机种子编号", fontsize=9.0)
+    ax.set_ylabel("开启 - 关掉原型（百分点）", fontsize=9.0)
     ax.set_xticks(xs)
-    ax.set_xticklabels([str(s) for s in seeds], fontsize=7.4)
-    ax.set_ylim(min(d_ste.min(), d_soft.min()) - 1.0, max(d_ste.max(), d_soft.max()) + 2.3)
-    ax.legend(frameon=True, edgecolor="black", fontsize=7.2, loc="upper right")
-    ax.grid(axis="y", linestyle=":", alpha=0.5, color="#888888")
+    ax.set_xticklabels([str(s) for s in seeds], fontsize=7.8)
+    ax.set_ylim(min(d_ste.min(), d_soft.min()) - 0.8, max(d_ste.max(), d_soft.max()) + 2.2)
+    ax.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.2, loc="upper right")
 
-    # Panel (b): WP5 3-seed single-factor normalized aggregation screen (Gate 2 amplitude vs beta gain)
     ax = axes[1]
     order = [
-        ("sigmoid_sum", "Sigmoid-Sum\n(Primary)\nGate2: PASS"),
-        ("sigmoid_mean", "Sigmoid-Mean\nGate1: PASS\nGate2: FAIL"),
-        ("softmax_sqrtk", "Softmax-√K\nGate1: FAIL\nGate2: FAIL"),
-        ("sigmoid_mean_sqrtk", "SigMean-√K\nGate1: PASS\nGate2: FAIL"),
+        ("sigmoid_sum", "Sigmoid 求和\n（采用）"),
+        ("sigmoid_mean", "Sigmoid 均值"),
+        ("softmax_sqrtk", "Softmax-√K"),
+        ("sigmoid_mean_sqrtk", "SigMean-√K"),
     ]
     xn = np.arange(len(order))
-    ratios = [norm_data[k]["proto_ratio_on"] * 100.0 for k, _ in order]  # in %
+    add_group_bands(ax, len(order), xn, half_w=0.45)
+    ratios = [norm_data[k]["proto_ratio_on"] * 100.0 for k, _ in order]
     gains = [norm_data[k]["delta_macro_pp"] for k, _ in order]
 
     ax2 = ax.twinx()
-    b_r = ax.bar(xn - 0.19, ratios, width=0.36, color="#D9D9D9", edgecolor="black", label="Test Proto/x Norm Ratio (%)")
-    b_g = ax2.bar(xn + 0.19, gains, width=0.36, color="#252525", edgecolor="black", hatch="//", label="Counterfactual ΔMacro (pp)")
-    ax.axhline(15.0, color="#666666", linestyle=":", linewidth=1.0)
-    ax.text(3.38, 15.4, "Gate 2 Ratio ≥15%", ha="right", va="bottom", fontsize=7.0, style="italic", color="#444444")
-    ax2.axhline(0.0, color="black", linewidth=0.8)
-
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(True)
+    ax2.spines["right"].set_color("#64748B")
+    b_r = ax.bar(xn - 0.19, ratios, width=0.36, color=NPG_CYAN, edgecolor="white", lw=0.7, label="原型相对主干幅度（%）")
+    b_g = ax2.bar(xn + 0.19, gains, width=0.36, color=NPG_RED, edgecolor="white", lw=0.7, label="原型分支贡献（百分点）")
+    ax2.axhline(0.0, color=INK_MUTED, linewidth=0.8)
     for rect in b_r:
         h = rect.get_height()
-        ax.text(rect.get_x() + rect.get_width() / 2, h + 0.6, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.2)
+        ax.text(rect.get_x() + rect.get_width() / 2, h + 0.6, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=NPG_BLUE)
     for rect in b_g:
         h = rect.get_height()
         dy = 0.06 if h >= 0 else -0.08
         va = "bottom" if h >= 0 else "top"
-        ax2.text(rect.get_x() + rect.get_width() / 2, h + dy, f"{h:+.2f}", ha="center", va=va, fontsize=7.2, fontweight="bold")
-
-    ax.set_title("(b) WP5 Normalized Aggregation Screen (Seeds 1–3, Shuffled Val)", fontsize=9.3, pad=8)
-    ax.set_ylabel("Test Proto-to-x Norm Ratio (%)", fontsize=8.5)
-    ax2.set_ylabel("Counterfactual ΔMacro-F1 (pp)", fontsize=8.5)
+        ax2.text(rect.get_x() + rect.get_width() / 2, h + dy, f"{h:+.2f}", ha="center", va=va, fontsize=8.1, fontweight="bold", color="#B91C1C")
+    style_panel(ax, "B", "四种原型聚合方式对比（前 3 种子）")
+    ax.set_ylabel("原型相对主干幅度（%）", fontsize=9.0)
+    ax2.set_ylabel("开启 - 关掉原型（百分点）", fontsize=9.0)
     ax.set_xticks(xn)
-    ax.set_xticklabels([lbl for _, lbl in order], fontsize=7.4)
-    ax.set_ylim(0, 29.0)
-    ax2.set_ylim(-0.65, 2.0)
+    ax.set_xticklabels([lbl for _, lbl in order], fontsize=8.1)
+    ax.set_ylim(0, 29.5)
+    ax2.set_ylim(-0.65, 2.05)
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, frameon=True, edgecolor="black", fontsize=7.2, loc="upper right")
-    ax.grid(axis="y", linestyle=":", alpha=0.45, color="#888888")
+    ax.legend(h1 + h2, l1 + l2, frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.0, loc="upper right")
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, dpi=300)
@@ -437,6 +497,7 @@ def plot_fig5_counterfactual_and_norm_screen(runs_root: Path, out_png: Path) -> 
 
 
 def plot_fig6_cross_dataset_and_topology(runs_root: Path, out_png: Path) -> bool:
+    """Clean 3-block scientific layout (no confusing dual-axis): A top full-width, B & C bottom."""
     p_val = runs_root / "stage5" / "val_shuffle_2x2" / "val_shuffle_2x2_summary.json"
     p_topo = runs_root / "stage5" / "topology_5seed_shuffled" / "paired_topo_5seed.json"
     p_mut = runs_root / "stage5" / "cross_dataset" / "MUTAG" / "paired_5seed.json"
@@ -449,12 +510,11 @@ def plot_fig6_cross_dataset_and_topology(runs_root: Path, out_png: Path) -> bool
     d_mut = json.loads(p_mut.read_text(encoding="utf-8"))
     d_ptc = json.loads(p_ptc.read_text(encoding="utf-8"))
 
-    # Compute exact same-sign epoch rates and perm flip rates for A vs E_ema_ste across all 4 regimes
     def same_sign_pct(jsonl_path: Path) -> float:
         rows = [json.loads(l) for l in jsonl_path.read_text(encoding="utf-8").splitlines() if l.strip()]
         return float(np.mean([r["same_sign_ratio"] * 100.0 for r in rows]))
 
-    regimes = ["PROTEINS\nClass (20s)", "PROTEINS\nTopo (5s)", "MUTAG\nClass (5s)", "PTC_MR\nClass (5s)"]
+    regimes = ["PROTEINS\n类别（20 种子）", "PROTEINS\n拓扑（5 种子）", "MUTAG\n类别（5 种子）", "PTC_MR\n类别（5 种子）"]
     a_ord = [
         d_val["metrics"]["A_oo"]["macro_f1"]["mean"] * 100.0,
         d_topo["metrics"]["A_ordered"]["macro_f1"]["mean"] * 100.0,
@@ -480,64 +540,72 @@ def plot_fig6_cross_dataset_and_topology(runs_root: Path, out_png: Path) -> bool
         same_sign_pct(runs_root / "stage5" / "cross_dataset" / "MUTAG" / "A" / "runs.jsonl"),
         same_sign_pct(runs_root / "stage5" / "cross_dataset" / "PTC_MR" / "A" / "runs.jsonl"),
     ]
-    # Exact prediction change rate (%) in 20-perm shuffled eval vs official order
     a_diff_pct = [
-        10603.0 / 205200.0 * 100.0,  # Stage 3b A_shuffled exact verified count
+        10603.0 / 205200.0 * 100.0,
         d_topo["models"]["A"]["diff_vs_off"] / d_topo["models"]["A"]["matched_predictions"] * 100.0,
         d_mut["models"]["A"]["diff_vs_off"] / d_mut["models"]["A"]["matched_predictions"] * 100.0,
         d_ptc["models"]["A"]["diff_vs_off"] / d_ptc["models"]["A"]["matched_predictions"] * 100.0,
     ]
 
-    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.05), constrained_layout=True)
-    x = np.arange(len(regimes))
+    fig = plt.figure(figsize=(10.4, 5.7), constrained_layout=True)
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.08, 1.0], hspace=0.14, wspace=0.10)
 
-    # Panel (a): Cross-scenario Macro-F1 (A ordered vs A shuffled vs E_ema_ste)
-    ax = axes[0]
-    w = 0.26
-    b1 = ax.bar(x - w, a_ord, width=w, color="#E0E0E0", edgecolor="black", label="Variant A (Ordered)")
-    b2 = ax.bar(x, a_shuf, width=w, color="#808080", edgecolor="black", label="Variant A (20-Perm Shuf.)")
-    b3 = ax.bar(x + w, e_shuf, width=w, color="#252525", edgecolor="black", label="UniImb-MP (E_ema_ste)")
+    # Block A (Top full-width): 4-scenario Macro-F1 in crisp NPG Red / Cyan / Teal
+    ax_a = fig.add_subplot(gs[0, :])
+    x_a = np.arange(len(regimes)) * 1.25
+    add_group_bands(ax_a, len(regimes), x_a, half_w=0.56)
+    w = 0.28
+    b1 = ax_a.bar(x_a - w - 0.03, a_ord, width=w, color=NPG_RED, edgecolor="white", lw=0.8, label="原动态原型（官方顺序）")
+    b2 = ax_a.bar(x_a, a_shuf, width=w, color=NPG_CYAN, edgecolor="white", lw=0.8, hatch="///", label="原动态原型（打乱测试）")
+    b3 = ax_a.bar(x_a + w + 0.03, e_shuf, width=w, color=NPG_TEAL, edgecolor="white", lw=0.8, label="UniImb-MP（固定原型库）")
     for bars in (b1, b2, b3):
         for rect in bars:
             h = rect.get_height()
-            ax.text(rect.get_x() + rect.get_width() / 2, h + 1.0, f"{h:.1f}", ha="center", va="bottom", fontsize=6.9)
-    ax.set_title("(a) Cross-Dataset & Cross-Imbalance Macro-F1 (%)", fontsize=9.4, pad=8)
-    ax.set_ylabel("Macro-F1 (%)", fontsize=8.8)
-    ax.set_xticks(x)
-    ax.set_xticklabels(regimes, fontsize=7.8)
-    ax.set_ylim(25, 95)
-    ax.legend(frameon=True, edgecolor="black", fontsize=7.4, loc="upper right")
-    ax.grid(axis="y", linestyle=":", alpha=0.5, color="#888888")
+            ax_a.text(rect.get_x() + rect.get_width() / 2, h + 1.2, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold")
+    style_panel(ax_a, "A", "四个场景 Macro-F1 对比（官方顺序 vs 打乱测试 vs UniImb-MP）", title_x=0.030)
+    ax_a.set_ylabel("Macro-F1（%）", fontsize=9.3)
+    ax_a.set_xticks(x_a)
+    ax_a.set_xticklabels([r.replace("\n", " · ") for r in regimes], fontsize=9.0, fontweight="bold")
+    ax_a.set_xlim(-0.62, x_a[-1] + 0.62)
+    ax_a.set_ylim(24, 102)
+    ax_a.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.6, loc="upper right", ncol=3)
 
-    # Panel (b): Universal Failure of Official Bias & Order Flipping vs Zero in E_ema_ste
-    ax = axes[1]
-    w2 = 0.34
-    ax2 = ax.twinx()
-    b_ss = ax.bar(x - w2 / 2, a_ss, width=w2, color="#BDBDBD", edgecolor="black", label="A: All-Same-Sign Bias Epochs (%)")
-    b_df = ax2.bar(x + w2 / 2, a_diff_pct, width=w2, color="#404040", edgecolor="black", hatch="//", label="A: 20-Perm Pred Change Rate (%)")
-    for rect in b_ss:
+    # Block B (Bottom-left): Load-balance dead epochs (single clean y-axis)
+    ax_b = fig.add_subplot(gs[1, 0])
+    x = np.arange(len(regimes))
+    add_group_bands(ax_b, len(regimes), x, half_w=0.46)
+    bars_b = ax_b.bar(x, a_ss, width=0.48, color=NPG_BLUE, edgecolor="white", lw=0.8, label="原动态原型")
+    for rect in bars_b:
         h = rect.get_height()
-        ax.text(rect.get_x() + rect.get_width() / 2, h + 1.4, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.3)
-    for rect in b_df:
-        h = rect.get_height()
-        ax2.text(rect.get_x() + rect.get_width() / 2, h + 0.14, f"{h:.2f}%", ha="center", va="bottom", fontsize=7.3, fontweight="bold")
-    ax.text(
-        0.5, 0.96,
-        "UniImb-MP (E_ema_ste) across all 4 regimes: 0.0% same-sign | 0.00% pred change | bs=1 runnable",
-        transform=ax.transAxes, ha="center", va="top", fontsize=7.1,
-        bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor="black", linewidth=0.8),
+        ax_b.text(rect.get_x() + rect.get_width() / 2, h + 1.8, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=NPG_BLUE)
+    ax_b.text(
+        0.04, 0.91, "UniImb-MP 四个场景均为 0.0%", transform=ax_b.transAxes,
+        fontsize=8.3, fontweight="bold", color="#0F766E", ha="left", va="top",
+        bbox=dict(boxstyle="round,pad=0.28", facecolor="#ECFDF5", edgecolor="#A7F3D0", linewidth=0.9),
     )
-    ax.set_title("(b) Scope of Official Bias Failure & Order Sensitivity", fontsize=9.4, pad=8)
-    ax.set_ylabel("All-Same-Sign Bias Epochs (%)", fontsize=8.5)
-    ax2.set_ylabel("Aligned Prediction Change Rate (%)", fontsize=8.5)
-    ax.set_xticks(x)
-    ax.set_xticklabels(regimes, fontsize=7.8)
-    ax.set_ylim(0, 114)
-    ax2.set_ylim(0, 7.9)
-    h1, l1 = ax.get_legend_handles_labels()
-    h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, frameon=True, edgecolor="black", fontsize=7.0, loc="upper center", bbox_to_anchor=(0.50, 0.87), ncol=2)
-    ax.grid(axis="y", linestyle=":", alpha=0.45, color="#888888")
+    style_panel(ax_b, "B", "原实现负载均衡空转轮次占比")
+    ax_b.set_ylabel("同向减分轮次占比（%）", fontsize=9.2)
+    ax_b.set_xticks(x)
+    ax_b.set_xticklabels(regimes, fontsize=8.3)
+    ax_b.set_ylim(0, 96)
+
+    # Block C (Bottom-right): Shuffle prediction flip rate (single clean y-axis)
+    ax_c = fig.add_subplot(gs[1, 1])
+    add_group_bands(ax_c, len(regimes), x, half_w=0.46)
+    bars_c = ax_c.bar(x, a_diff_pct, width=0.48, color=NPG_RED, edgecolor="white", lw=0.8, label="原动态原型")
+    for rect in bars_c:
+        h = rect.get_height()
+        ax_c.text(rect.get_x() + rect.get_width() / 2, h + 0.14, f"{h:.2f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#B91C1C")
+    ax_c.text(
+        0.96, 0.91, "UniImb-MP 四个场景均为 0.00%", transform=ax_c.transAxes,
+        fontsize=8.3, fontweight="bold", color="#0F766E", ha="right", va="top",
+        bbox=dict(boxstyle="round,pad=0.28", facecolor="#ECFDF5", edgecolor="#A7F3D0", linewidth=0.9),
+    )
+    style_panel(ax_c, "C", "原实现 20 次打乱测试改判率")
+    ax_c.set_ylabel("重排改判率（%）", fontsize=9.2)
+    ax_c.set_xticks(x)
+    ax_c.set_xticklabels(regimes, fontsize=8.3)
+    ax_c.set_ylim(0, 6.7)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, dpi=300)
@@ -546,7 +614,8 @@ def plot_fig6_cross_dataset_and_topology(runs_root: Path, out_png: Path) -> bool
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build complete 6-figure academic suite for UniImb-MP (Stages 1-5)")
+    setup_cjk_style()
+    parser = argparse.ArgumentParser(description="Build Nature NPG Chinese scientific figures for UniImb-MP")
     parser.add_argument("--runs_root", type=Path, default=THIS_DIR / "runs")
     parser.add_argument("--figures_dir", type=Path, default=THIS_DIR / "figures")
     args = parser.parse_args()
@@ -574,7 +643,7 @@ def main() -> None:
     if plot_fig6_cross_dataset_and_topology(rr, fd / "fig6_cross_dataset_and_topology.png"):
         made.append("fig6_cross_dataset_and_topology.png")
 
-    print("Generated figures:", made)
+    print("Generated NPG figures:", made)
 
 
 if __name__ == "__main__":
