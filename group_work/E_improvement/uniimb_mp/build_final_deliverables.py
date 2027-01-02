@@ -201,7 +201,7 @@ def plot_fig2_homophily_dose_response(homophily_dir: Path, out_png: Path) -> boo
     ax.fill_between(ratios_pct, pa_all - pa_se, pa_all + pa_se, color=NPG_RED, alpha=0.14, linewidth=0, zorder=2)
     ax.fill_between(ratios_pct, pe_all - pe_se, pe_all + pe_se, color=NPG_TEAL, alpha=0.14, linewidth=0, zorder=2)
     ax.plot(ratios_pct, pa_all, "-o", color=NPG_RED, lw=2.3, ms=6.6, markeredgecolor="white", markeredgewidth=1.0,
-            label="原动态原型（+6.01 个百分点）", zorder=4)
+            label="对照 A·批原型（+6.01 个百分点）", zorder=4)
     ax.plot(ratios_pct, pe_all, "-s", color=NPG_TEAL, lw=2.3, ms=6.0, markeredgecolor="white", markeredgewidth=1.0,
             label=f"UniImb-MP（恒定 {pe_all[0]:.2f}%）", zorder=4)
     for idx, (x_v, y_v) in enumerate(zip(ratios_pct, pa_all)):
@@ -228,7 +228,7 @@ def plot_fig2_homophily_dose_response(homophily_dir: Path, out_png: Path) -> boo
     ax.fill_between(ratios_pct, aa_all - aa_se, aa_all + aa_se, color=NPG_RED, alpha=0.14, linewidth=0, zorder=2)
     ax.fill_between(ratios_pct, ae_all - ae_se, ae_all + ae_se, color=NPG_TEAL, alpha=0.14, linewidth=0, zorder=2)
     ax.plot(ratios_pct, aa_all, "-o", color=NPG_RED, lw=2.3, ms=6.6, markeredgecolor="white", markeredgewidth=1.0,
-            label="原动态原型（+12.46 个百分点，293 次改判）", zorder=4)
+            label="对照 A·批原型（+12.46 个百分点，293 次改判）", zorder=4)
     ax.plot(ratios_pct, ae_all, "-s", color=NPG_TEAL, lw=2.3, ms=6.0, markeredgecolor="white", markeredgewidth=1.0,
             label=f"UniImb-MP（恒定 {ae_all[0]:.2f}%，0 次改判）", zorder=4)
     ax.plot([50.0, 50.0], [59.0, 72.5], color=NPG_TEAL, linestyle="--", linewidth=0.95, alpha=0.75, zorder=1)
@@ -313,7 +313,7 @@ def plot_fig3_val_shuffle_2x2(val_dir: Path, out_png: Path) -> bool:
     mean_d = float(deltas.mean())
     ax.axhline(mean_d, color=NPG_BLUE, linestyle="--", linewidth=1.2,
                label=f"均值差 {mean_d:+.2f} 个百分点（p = {cmp_ss['wilcoxon_exact_p']:.3f}）")
-    style_panel(ax, "B", "双打乱下逐种子差值（改进 - 原模型）")
+    style_panel(ax, "B", "双打乱下逐种子差值（UniImb-MP - 对照 A）")
     ax.set_xlabel("随机种子编号", fontsize=9.2)
     ax.set_ylabel("Macro-F1 差值（百分点）", fontsize=9.2)
     ax.set_xticks(xs)
@@ -354,8 +354,8 @@ def plot_fig4_head_activation_heatmap(
     cmap.set_under("#F1F5F9")  # Soft neutral gray tile for exact 0-activation dead slots
 
     panels = (
-        (axes[0], pa, act_a, "A", "原全局偏置（种子 2）", NPG_RED, "#FEF2F2", "#FECACA"),
-        (axes[1], pe, act_e, "B", "改进逐头偏置（种子 2）", NPG_TEAL, "#ECFDF5", "#A7F3D0"),
+        (axes[0], pa, act_a, "A", "对照 A·全局偏置（种子 2）", NPG_RED, "#FEF2F2", "#FECACA"),
+        (axes[1], pe, act_e, "B", "UniImb-MP·逐头偏置（种子 2）", NPG_TEAL, "#ECFDF5", "#A7F3D0"),
     )
     for ax, probs, act, tag, title, badge_ink, badge_bg, badge_bd in panels:
         # Use pcolormesh with crisp white tile borders so every 4x16 cell is a distinct block
@@ -555,8 +555,8 @@ def plot_fig6_cross_dataset_and_topology(runs_root: Path, out_png: Path) -> bool
     x_a = np.arange(len(regimes)) * 1.25
     add_group_bands(ax_a, len(regimes), x_a, half_w=0.56)
     w = 0.28
-    b1 = ax_a.bar(x_a - w - 0.03, a_ord, width=w, color=NPG_RED, edgecolor="white", lw=0.8, label="原动态原型（官方顺序）")
-    b2 = ax_a.bar(x_a, a_shuf, width=w, color=NPG_CYAN, edgecolor="white", lw=0.8, hatch="///", label="原动态原型（打乱测试）")
+    b1 = ax_a.bar(x_a - w - 0.03, a_ord, width=w, color=NPG_RED, edgecolor="white", lw=0.8, label="对照 A（官方顺序）")
+    b2 = ax_a.bar(x_a, a_shuf, width=w, color=NPG_CYAN, edgecolor="white", lw=0.8, hatch="///", label="对照 A（打乱测试）")
     b3 = ax_a.bar(x_a + w + 0.03, e_shuf, width=w, color=NPG_TEAL, edgecolor="white", lw=0.8, label="UniImb-MP（固定原型库）")
     for bars in (b1, b2, b3):
         for rect in bars:
@@ -574,7 +574,7 @@ def plot_fig6_cross_dataset_and_topology(runs_root: Path, out_png: Path) -> bool
     ax_b = fig.add_subplot(gs[1, 0])
     x = np.arange(len(regimes))
     add_group_bands(ax_b, len(regimes), x, half_w=0.46)
-    bars_b = ax_b.bar(x, a_ss, width=0.48, color=NPG_BLUE, edgecolor="white", lw=0.8, label="原动态原型")
+    bars_b = ax_b.bar(x, a_ss, width=0.48, color=NPG_BLUE, edgecolor="white", lw=0.8, label="对照 A")
     for rect in bars_b:
         h = rect.get_height()
         ax_b.text(rect.get_x() + rect.get_width() / 2, h + 1.8, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=NPG_BLUE)
@@ -583,7 +583,7 @@ def plot_fig6_cross_dataset_and_topology(runs_root: Path, out_png: Path) -> bool
         fontsize=8.3, fontweight="bold", color="#0F766E", ha="left", va="top",
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#ECFDF5", edgecolor="#A7F3D0", linewidth=0.9),
     )
-    style_panel(ax_b, "B", "原实现负载均衡空转轮次占比")
+    style_panel(ax_b, "B", "对照 A 负载均衡空转轮次占比")
     ax_b.set_ylabel("同向减分轮次占比（%）", fontsize=9.2)
     ax_b.set_xticks(x)
     ax_b.set_xticklabels(regimes, fontsize=8.3)
@@ -592,7 +592,7 @@ def plot_fig6_cross_dataset_and_topology(runs_root: Path, out_png: Path) -> bool
     # Block C (Bottom-right): Shuffle prediction flip rate (single clean y-axis)
     ax_c = fig.add_subplot(gs[1, 1])
     add_group_bands(ax_c, len(regimes), x, half_w=0.46)
-    bars_c = ax_c.bar(x, a_diff_pct, width=0.48, color=NPG_RED, edgecolor="white", lw=0.8, label="原动态原型")
+    bars_c = ax_c.bar(x, a_diff_pct, width=0.48, color=NPG_RED, edgecolor="white", lw=0.8, label="对照 A")
     for rect in bars_c:
         h = rect.get_height()
         ax_c.text(rect.get_x() + rect.get_width() / 2, h + 0.14, f"{h:.2f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#B91C1C")
@@ -601,7 +601,7 @@ def plot_fig6_cross_dataset_and_topology(runs_root: Path, out_png: Path) -> bool
         fontsize=8.3, fontweight="bold", color="#0F766E", ha="right", va="top",
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#ECFDF5", edgecolor="#A7F3D0", linewidth=0.9),
     )
-    style_panel(ax_c, "C", "原实现 20 次打乱测试改判率")
+    style_panel(ax_c, "C", "对照 A 20 次打乱测试改判率")
     ax_c.set_ylabel("重排改判率（%）", fontsize=9.2)
     ax_c.set_xticks(x)
     ax_c.set_xticklabels(regimes, fontsize=8.3)
