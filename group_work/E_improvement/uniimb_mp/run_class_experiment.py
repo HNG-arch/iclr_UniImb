@@ -393,6 +393,19 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def resolve_binary_quotas(c_train_num, c_val_num, n_data, n_class: int):
+    """Reverse binary class quotas if upstream convention exhausts a class (e.g. DD: 540 > 487)."""
+    tr = list(c_train_num)
+    va = list(c_val_num)
+    reversed_flag = False
+    if n_class == 2 and any(t + v >= int(c) for t, v, c in zip(tr, va, n_data)):
+        tr, va = tr[::-1], va[::-1]
+        reversed_flag = True
+    if any(t + v >= int(c) or min(t, v) < 1 for t, v, c in zip(tr, va, n_data)):
+        raise ValueError(f"Infeasible class quotas: train={tr}, val={va}, n_data={list(n_data)}")
+    return tr, va, reversed_flag
+
+
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
@@ -424,7 +437,7 @@ def main() -> None:
     from generator import get_class_num, shuffle as official_shuffle, upsample
 
     dataset, args.n_feat, args.n_class = load_tu_dataset_local(
-        args.dataset, pos_enc_dim=args.pos_enc, data_root=args.data_root
+        args.dataset, pos_enc_dim=args.pos_enc, data_root=args.data_root, skip_lappe=bool(args.memory_error)
     )
     labels = [int(data.y.item()) for data in dataset]
     args.y = torch.tensor(labels, dtype=torch.long)
@@ -433,9 +446,18 @@ def main() -> None:
     if args.dataset in ["IMDB-MULTI", "COLLAB", "ENZYMES", "Synthie"]:
         args.num_train = int(len(dataset) * 0.25)
         args.num_val = int(len(dataset) * 0.1 / args.n_class)
-    args.c_train_num, args.c_val_num = get_class_num(
+    raw_train_num, raw_val_num = get_class_num(
         args.imb_ratio, args.num_train, args.num_val, args.dataset, args.n_class, n_data
     )
+    args.c_train_num, args.c_val_num, quota_reversed = resolve_binary_quotas(
+        raw_train_num, raw_val_num, n_data, args.n_class
+    )
+    if quota_reversed:
+        print(
+            f"Adjusted binary quotas for {args.dataset} to retain both test classes: "
+            f"train={args.c_train_num}, val={args.c_val_num}",
+            flush=True,
+        )
 
     use_fixed_splits = str(args.splits_source).lower() != "none"
     splits_map = load_splits_map(args.splits_source) if use_fixed_splits else {}
@@ -447,6 +469,7 @@ def main() -> None:
         "seeds": seeds,
         "use_fixed_splits": use_fixed_splits,
         "splits_source": str(args.splits_source),
+        "quota_reversed": quota_reversed,
         "git_revision": git_revision(),
         "code_sha256": compute_code_digests(),
         "device": str(device),

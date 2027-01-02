@@ -74,13 +74,22 @@ def summarize(rows, keys):
 
 
 def metrics(y, p, head=None):
-    y, p = np.asarray(y), np.asarray(p)
-    assert y.shape == p.shape and set(y) == {0, 1} and set(p) <= {0, 1}
+    y, p = np.asarray(y, dtype=int), np.asarray(p, dtype=int)
+    classes = sorted(int(c) for c in np.unique(y))
+    assert y.shape == p.shape and len(classes) >= 2 and set(p.tolist()) <= set(classes)
     hit = y == p
-    recall = [float(hit[y == i].mean()) for i in (0, 1)]
-    macro = sum(int(((y == i) & hit).sum()) / (int((y == i).sum()) + int((p == i).sum())) for i in (0, 1))
-    out = dict(macro_f1=macro, micro_f1=float(hit.mean()), balanced_acc=sum(recall)/2,
-               recall_c0=recall[0], recall_c1=recall[1])
+    recalls = [float(hit[y == c].mean()) for c in classes]
+    f1s = []
+    for c in classes:
+        denom = int((y == c).sum()) + int((p == c).sum())
+        f1s.append(2.0 * int(((y == c) & hit).sum()) / denom if denom > 0 else 0.0)
+    out = dict(
+        macro_f1=float(np.mean(f1s)),
+        micro_f1=float(hit.mean()),
+        balanced_acc=float(np.mean(recalls)),
+    )
+    for c, rec in zip(classes, recalls):
+        out[f"recall_c{c}"] = rec
     if head is not None:
         assert head.any() and (~head).any()
         out.update(head_micro_f1=float(hit[head].mean()), tail_micro_f1=float(hit[~head].mean()))

@@ -43,10 +43,13 @@ from uniimb_mp.model_mp import VARIANT_PRESETS, UniImbMP
 from uniimb_mp.run_class_experiment import (
     append_jsonl,
     evaluate_model,
+    evaluate_validation,
     git_revision,
     init_routing_bias,
     resolve_variant_config,
     train_one_epoch,
+    training_tail,
+    validation_loaders,
 )
 from uniimb_mp.splits_io import analyze_batch_label_purity, parse_seed_spec
 
@@ -120,14 +123,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--balance_mode", type=str, default=None, choices=["official", "global_fixed", "per_head"])
     parser.add_argument("--memory_mode", type=str, default=None, choices=["batch", "frozen_train", "ema"])
     parser.add_argument("--proto_agg", type=str, default=None, choices=["sigmoid_sum", "sigmoid_mean", "softmax"])
+    parser.add_argument("--val_eval_mode", choices=["official", "shuffled_fixed_k"], default="official")
+    parser.add_argument("--val_num_perms", type=int, default=5)
     parser.add_argument(
         "--train_pad_mode",
         type=str,
         default=None,
-        choices=["official_pad", "real_last_batch", "masked_pad"],
+        choices=["official_pad", "real_last_batch", "masked_pad", "drop_short_tail"],
         help=(
             "Training tail-batch handling: official_pad, real_last_batch (recommended), "
-            "or masked_pad (experimental; GNN BatchNorm still sees padded nodes)."
+            "drop_short_tail (only if TopK is infeasible), or masked_pad."
         ),
     )
     parser.add_argument("--isolate_eval_rng", type=int, default=None, choices=[0, 1])
@@ -170,7 +175,7 @@ def main() -> None:
     from generator import cal_imbalance_ratio
 
     dataset, args.n_feat, args.n_class = load_tu_dataset_local(
-        args.dataset, pos_enc_dim=args.pos_enc, data_root=args.data_root
+        args.dataset, pos_enc_dim=args.pos_enc, data_root=args.data_root, skip_lappe=bool(args.memory_error)
     )
     split_file = (
         args.split_file
@@ -220,11 +225,22 @@ def main() -> None:
     train_pad_mode = str(cfg["train_pad_mode"])
     train_pad = train_pad_mode in ("official_pad", "masked_pad")
     eval_pad = cfg["memory_mode"] == "batch"
-    isolate_eval = bool(cfg["isolate_eval_rng"])
+    isolate_eval = bool(cfg["isolate_eval_rng"]) or args.val_eval_mode == "shuffled_fixed_k"
+    if args.val_eval_mode == "shuffled_fixed_k":
+        meta["validation_rng"] = dict(
+            generator="numpy.default_rng",
+            seed_offset=50000,
+            loader_seed="20000 + seed * 100 + k",
+            k=args.val_num_perms,
+        )
 
     train_list = list(train_raw)
     val_list = list(val_raw)
     test_list = list(test_raw)
+
+    tail_info = training_tail(len(train_list), args.batch_size, args.alpha, args.TopK_1, train_pad_mode)
+    meta.update(tail_info)
+    (out_dir / "config.json").write_text(strict_json_dumps(meta, indent=2) + "\n", encoding="utf-8")
 
     csv_rows: List[dict] = []
     macros, micros, bal_accs, aurocs = [], [], [], []
@@ -233,7 +249,13 @@ def main() -> None:
         t0 = time.time()
         seed_all(seed)
 
-        train_loader = make_loader(train_list, args.batch_size, shuffle=True, pad_to_batch_size=train_pad)
+        train_loader = make_loader(
+            train_list,
+            args.batch_size,
+            shuffle=True,
+            pad_to_batch_size=train_pad,
+            drop_last=tail_info["train_drop_last"],
+        )
         train_mem_loader = make_loader(
             train_list,
             args.batch_size,
@@ -241,13 +263,7 @@ def main() -> None:
             pad_to_batch_size=False,
             generator_seed=10000 + seed if isolate_eval else None,
         )
-        val_loader = make_loader(
-            val_list,
-            args.batch_size,
-            shuffle=False,
-            pad_to_batch_size=eval_pad,
-            generator_seed=20000 + seed if isolate_eval else None,
-        )
+        val_loaders = validation_loaders(val_list, args, seed, eval_pad, isolate_eval)
         test_loader = make_loader(
             test_list,
             args.batch_size,
@@ -306,7 +322,7 @@ def main() -> None:
                         batch_to_gpu_fn=batch_to_device,
                     )
 
-                val_eval = evaluate_model(model, val_loader, args, device, bias)
+                val_eval = evaluate_validation(model, val_loaders, args, device, bias)
                 act_metrics = compute_activation_metrics(epoch_head_counts)
 
                 is_best = val_eval["loss"] < best_val_loss
@@ -419,6 +435,8 @@ def main() -> None:
         append_jsonl(
             runs_log,
             {
+                **tail_info,
+                "val_eval_mode": args.val_eval_mode,
                 "seed": seed,
                 "variant": args.variant,
                 "best_epoch": best_epoch,

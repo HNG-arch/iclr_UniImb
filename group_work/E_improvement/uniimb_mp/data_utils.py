@@ -159,23 +159,97 @@ def batch_to_device(batch: dict, device: torch.device) -> dict:
     return batch
 
 
+def _symmetric_rwpe(graph, dimension: int) -> torch.Tensor:
+    adjacency = graph.adj_t.to_dense().to(torch.float64)
+    degrees = adjacency.sum(dim=1).clamp_min(1).rsqrt()
+    symmetric = adjacency * degrees[:, None] * degrees[None, :]
+    eigenvalues, eigenvectors = torch.linalg.eigh(symmetric)
+    powers = eigenvalues[:, None] ** torch.arange(1, dimension + 1, dtype=torch.int64)
+    return (eigenvectors.square() @ powers).float()
+
+
 def load_tu_dataset_local(
     dataset_name: str,
     *,
     pos_enc_dim: int,
     data_root: Path | None = None,
+    skip_lappe: bool = False,
 ):
-    """Load TUDataset via official ``dataset1.TUDataset`` without hardcoded ``/nips_UniImb`` path."""
+    """Load TUDataset via official ``dataset1.TUDataset`` without hardcoded ``/nips_UniImb`` path.
+
+    When ``skip_lappe=True`` (matching ``--memory_error`` runs where LapPE is unused), skips
+    dense Laplacian eigendecomposition to avoid OOM/stalls on large datasets (DD, REDDIT-B, COLLAB).
+    For COLLAB, uses a typed-array edge reader and symmetric eigendecomposition for high-dim RWPE.
+    """
     ensure_repo_on_path()
     import torch_geometric.transforms as T
+    from torch_geometric.data import Data
+    from torch_geometric.utils import coalesce, remove_self_loops
     from dataset1 import TUDataset
 
+    class _FastLocalTUDataset(TUDataset):
+        def __init__(self, *args, _skip_lappe: bool = False, **kwargs):
+            self._skip_lappe = bool(_skip_lappe)
+            super().__init__(*args, **kwargs)
+
+        def _load_eigenvalues_and_eigenvectors(self):
+            if not self._skip_lappe:
+                super()._load_eigenvalues_and_eigenvectors()
+
+        def _load_or_compute_rwpe(self):
+            if self.name != "COLLAB" or self.pos_enc_dim < 16:
+                return super()._load_or_compute_rwpe()
+            processed = Path(self.processed_dir)
+            pos_file = processed / f"rwpe_{self.pos_enc_dim}.pt"
+            slices_file = processed / "slices.pt"
+            if pos_file.exists() and slices_file.exists():
+                return super()._load_or_compute_rwpe()
+            print(f"Computing {self.name} RWPE (dim={self.pos_enc_dim}) via symmetric eigh...", flush=True)
+            encodings, offsets = [], [0]
+            for i in range(len(self)):
+                vals = _symmetric_rwpe(self.get(i), self.pos_enc_dim)
+                encodings.append(vals)
+                offsets.append(offsets[-1] + vals.size(0))
+            self.data.pos_enc = torch.cat(encodings, dim=0)
+            self.slices["pos_enc"] = torch.tensor(offsets, dtype=torch.long)
+            torch.save(self.data.pos_enc, pos_file)
+            torch.save(self.slices, slices_file)
+
+        def process(self):
+            if self.name != "COLLAB":
+                return super().process()
+            raw = Path(self.raw_dir)
+            nodes = np.loadtxt(raw / "COLLAB_graph_indicator.txt", dtype=np.int32) - 1
+            raw_labels = np.loadtxt(raw / "COLLAB_graph_labels.txt", dtype=np.int32)
+            labels = np.unique(raw_labels, return_inverse=True)[1]
+            edges = np.loadtxt(raw / "COLLAB_A.txt", delimiter=",", dtype=np.int32) - 1
+            graph_ids = nodes[edges[:, 0]]
+            if not np.array_equal(graph_ids, nodes[edges[:, 1]]):
+                raise ValueError("Unexpected edge across graph boundaries in COLLAB")
+            if np.any(graph_ids[1:] < graph_ids[:-1]):
+                edges = edges[np.argsort(graph_ids, kind="stable")]
+            node_offsets = np.r_[0, np.cumsum(np.bincount(nodes, minlength=len(labels)))]
+            edge_offsets = np.r_[0, np.cumsum(np.bincount(graph_ids, minlength=len(labels)))]
+            graphs = []
+            for i, label in enumerate(labels):
+                size = int(node_offsets[i + 1] - node_offsets[i])
+                edge_index = torch.from_numpy(
+                    edges[edge_offsets[i] : edge_offsets[i + 1]].astype(np.int64).T - node_offsets[i]
+                )
+                edge_index, _ = remove_self_loops(edge_index)
+                edge_index = coalesce(edge_index, num_nodes=size)
+                g = Data(edge_index=edge_index, y=torch.tensor([label]), num_nodes=size)
+                graphs.append(self.pre_transform(g) if self.pre_transform else g)
+            self.data, self.slices = self.collate(graphs)
+            torch.save((self.data, self.slices), self.processed_paths[0])
+
     tu_root = Path(data_root) if data_root is not None else (REPO_ROOT / "data" / "TU")
-    dataset = TUDataset(
+    dataset = _FastLocalTUDataset(
         str(tu_root),
         name=dataset_name,
         pre_transform=T.ToSparseTensor(),
         pos_enc_dim=pos_enc_dim,
+        _skip_lappe=skip_lappe,
     )
     n_feat = max(dataset.num_features, 1)
     n_class = dataset.num_classes

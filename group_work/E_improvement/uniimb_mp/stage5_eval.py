@@ -90,8 +90,10 @@ def counterfactual(seed, model, graphs, predict, official, ids):
         row[name + "_on_pct"] = 100 * on_m[key]
         row[name + "_off_pct"] = 100 * off_m[key]
         row["delta_" + name + "_pp"] = 100 * (on_m[key] - off_m[key])
+    probs_on = official[0][:, 1].tolist() if official[0].shape[1] == 2 else official[0].tolist()
+    probs_off = off[0][:, 1].tolist() if off[0].shape[1] == 2 else off[0].tolist()
     return row, dict(row, graph_ids=ids, truth=y.tolist(), pred_on=official[1].tolist(), pred_off=off[1].tolist(),
-                     prob_class1_on=official[0][:, 1].tolist(), prob_class1_off=off[0][:, 1].tolist())
+                     prob_class1_on=probs_on, prob_class1_off=probs_off)
 
 
 def evaluate(args):
@@ -99,7 +101,15 @@ def evaluate(args):
     device = resolve_device_strict(args.device)
     records = keyed(src / "runs.jsonl")
     seeds = sorted(records) if not args.screen else [1, 2, 3]
-    dataset, _, _ = load_tu_dataset_local(args.dataset, pos_enc_dim=args.pos_enc, data_root=args.data_root)
+    cfg_file = src / "config.json"
+    skip_lappe = bool(args.skip_lappe)
+    if not skip_lappe and cfg_file.exists():
+        import json as _json
+        cfg_meta = _json.loads(cfg_file.read_text(encoding="utf-8"))
+        skip_lappe = bool(cfg_meta.get("args", {}).get("memory_error", False))
+    dataset, _, _ = load_tu_dataset_local(
+        args.dataset, pos_enc_dim=args.pos_enc, data_root=args.data_root, skip_lappe=skip_lappe
+    )
     audit, stability, shuffled, beta, raw = [], [], [], [], []
     shuf = out / (args.name + "_shuffled" if not args.fairness else "A_valshuf_testshuf")
     if not args.screen:
@@ -108,8 +118,8 @@ def evaluate(args):
         path = src / "checkpoints" / f"best_seed{seed}.pt"
         with replay(path, seed, records[seed], dataset, device, audit) as (ck, model, bias, graphs, official, predict):
             split = ck["split"]
-            assert ck["args"]["dataset"] == args.dataset and ck["args"]["pos_enc"] == args.pos_enc
-            assert len(graphs) == (889 if args.topology else {"PROTEINS": 513, "MUTAG": 88, "PTC_MR": 164}[args.dataset])
+            assert ck["args"]["dataset"] == args.dataset and int(ck["args"]["pos_enc"]) == int(args.pos_enc)
+            assert len(graphs) == len(split["test"]) and len(graphs) > 0
             if args.topology:
                 head = np.asarray([int(g.num_nodes) > split["boundary_size"] for g in graphs])
                 if seed == seeds[0]:
@@ -158,6 +168,6 @@ if __name__ == "__main__":
     p.add_argument("--name", required=True)
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--pos_enc", type=int, default=1)
-    for flag in ("beta", "topology", "stability", "fairness", "screen"):
+    for flag in ("beta", "topology", "stability", "fairness", "screen", "skip_lappe"):
         p.add_argument("--" + flag, action="store_true")
     evaluate(p.parse_args())

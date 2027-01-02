@@ -276,7 +276,10 @@ def run_stability_suite(
     )
 
     dataset, n_feat, n_class = load_tu_dataset_local(
-        saved_args.dataset, pos_enc_dim=int(saved_args.pos_enc), data_root=data_root
+        saved_args.dataset,
+        pos_enc_dim=int(saved_args.pos_enc),
+        data_root=data_root,
+        skip_lappe=bool(getattr(saved_args, "memory_error", False)),
     )
     assert n_feat == int(saved_args.n_feat) and n_class == int(saved_args.n_class)
 

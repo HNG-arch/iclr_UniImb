@@ -676,6 +676,58 @@ class TestStage5(unittest.TestCase):
         self.assertAlmostEqual(result["F1-micro"],.1)
         self.assertAlmostEqual(result["val_loss_perm_std"],np.sqrt(2))
 
+    def test_multiclass_metrics_and_dd_quota_reversal(self):
+        from sklearn.metrics import balanced_accuracy_score, f1_score
+        from uniimb_mp.run_class_experiment import resolve_binary_quotas
+        from uniimb_mp.stage5_metrics import metrics
+
+        y3 = np.array([0, 0, 1, 1, 2, 2, 2])
+        p3 = np.array([0, 1, 1, 1, 2, 0, 1])
+        m3 = metrics(y3, p3, head=np.array([True, True, False, False, True, False, False]))
+        self.assertAlmostEqual(m3["macro_f1"], float(f1_score(y3, p3, average="macro")), places=12)
+        self.assertAlmostEqual(m3["micro_f1"], float((y3 == p3).mean()), places=12)
+        self.assertAlmostEqual(m3["balanced_acc"], float(balanced_accuracy_score(y3, p3)), places=12)
+        self.assertIn("recall_c2", m3)
+
+        # Collapsed prediction (class 2 never predicted) must not divide by zero
+        p3_col = np.array([0, 0, 1, 1, 0, 1, 0])
+        m3_col = metrics(y3, p3_col)
+        self.assertAlmostEqual(m3_col["macro_f1"], float(f1_score(y3, p3_col, average="macro", zero_division=0)), places=12)
+
+        # DD quota overflow: class 0 has 691, class 1 has 487; official [30, 270] needs 540 from class 1 -> reverse
+        tr, va, rev = resolve_binary_quotas([30, 270], [30, 270], [691, 487], 2)
+        self.assertTrue(rev)
+        self.assertEqual((tr, va), ([270, 30], [270, 30]))
+        # PROTEINS: class 0 has 663, class 1 has 450; [270, 30] already valid -> unchanged
+        tr2, va2, rev2 = resolve_binary_quotas([270, 30], [270, 30], [663, 450], 2)
+        self.assertFalse(rev2)
+        self.assertEqual((tr2, va2), ([270, 30], [270, 30]))
+
+    def test_table23_audit_cli_parity(self):
+        from uniimb_mp.run_class_experiment import build_parser as build_cls_parser
+        from uniimb_mp.run_full_table23_audit import TABLE23_CONFIGS, build_train_and_eval_cmds
+        from uniimb_mp.run_topology_experiment import build_parser as build_topo_parser
+
+        cls_parser = build_cls_parser()
+        topo_parser = build_topo_parser()
+        for task, ds_map in TABLE23_CONFIGS.items():
+            parser = cls_parser if task == "class" else topo_parser
+            for ds in ds_map:
+                for tag in ("A", "A_valshuf", "E_ema_ste"):
+                    train_cmd, eval_cmd, _, _ = build_train_and_eval_cmds(
+                        task, ds, tag,
+                        seeds="1-5", epochs=1000, early_stopping=200,
+                        data_root=Path("/tmp/data"), output_root=Path("/tmp/out"), device="cuda:0",
+                    )
+                    parsed = parser.parse_args(train_cmd[2:])
+                    self.assertEqual(parsed.dataset, ds)
+                    self.assertEqual(parsed.train_pad_mode, "drop_short_tail")
+                    if ds in ("COLLAB", "IMDB-MULTI"):
+                        self.assertEqual(parsed.Pertu, 0)
+                    if tag == "A_valshuf":
+                        self.assertEqual(parsed.val_eval_mode, "shuffled_fixed_k")
+                        self.assertIn("--fairness", eval_cmd)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
